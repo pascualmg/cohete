@@ -1,11 +1,11 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112928';
+import '../molecule/PortfolioHero.js?v=2026112929';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112928';
+import '../molecule/ExperienceList.js?v=2026112929';
 import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112928';
-import '../molecule/RecruiterCorner.js?v=2026112928';
+import '../molecule/AboutThisPortfolio.js?v=2026112929';
+import '../molecule/RecruiterCorner.js?v=2026112929';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.1/src/pm-repos.js';
@@ -39,7 +39,7 @@ const own = sheet(`
         margin: 0 auto;
         padding: 8px 4px 40px;
     }
-    section { margin-top: clamp(48px, 8vw, 88px); }
+    section { margin-top: clamp(48px, 8vw, 88px); scroll-margin-top: 72px; }
     .head { margin-bottom: 22px; }
     .head h2 { font-size: clamp(24px, 3.4vw, 32px); margin-top: 6px; letter-spacing: -.01em; }
     .head p.sub { margin-top: 8px; max-width: 62ch; }
@@ -97,7 +97,7 @@ const tpl = template(`
     <recruiter-corner></recruiter-corner>
 
     <section class="reveal" style="margin-top:28px">
-        <pm-faces src="/cv-data/gente.json?v=2026112928" heading="Hall of the fame"></pm-faces>
+        <pm-faces src="/cv-data/gente.json?v=2026112929" heading="Hall of the fame"></pm-faces>
     </section>
 
     <section class="focus reveal">
@@ -140,7 +140,7 @@ const tpl = template(`
         </div>
     </section>
 
-    <section class="reveal">
+    <section class="reveal" id="construido">
         <div class="head">
             <p class="eyebrow">Del laboratorio</p>
             <h2>Cosas que he construido</h2>
@@ -199,7 +199,7 @@ $response = $handler($request, $params);
             <p class="eyebrow">Del blog</p>
             <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112928" limit="6"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112929" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
@@ -217,7 +217,7 @@ $response = $handler($request, $params);
         <pm-repos user="pascualmg" limit="6" only="cohete-framework,web-components,claude-doom,zellij-pro,hhkb-ultimate,pensando-en-haskell" heading="Más en mi GitHub" style="display:block;margin-top:28px"></pm-repos>
     </section>
 
-    <section class="reveal">
+    <section class="reveal" id="trayectoria">
         <div class="head">
             <p class="eyebrow">03 · Trayectoria</p>
             <h2>Experiencia</h2>
@@ -313,9 +313,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112928'),
-                getJson('/cv-data/timeline.json?v=2026112928'),
-                getJson('/cv-data/skills.json?v=2026112928'),
+                getJson('/cv-data/contact.json?v=2026112929'),
+                getJson('/cv-data/timeline.json?v=2026112929'),
+                getJson('/cv-data/skills.json?v=2026112929'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

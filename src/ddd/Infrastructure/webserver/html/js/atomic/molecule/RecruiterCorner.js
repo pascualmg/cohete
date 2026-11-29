@@ -53,6 +53,7 @@ const own = sheet(`
         background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--pm-pop) 18%, transparent), transparent 60%), var(--pm-surface);
     }
     .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .quick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 `);
 
 const tpl = template(`
@@ -66,6 +67,12 @@ const tpl = template(`
                hoy <b>Team Lead</b>. Saco tareas, lidero técnicamente y traigo <b>mi propia metodología
                y mis propias herramientas</b> para que el equipo entero rinda más. Disfruto igual
                domando un legacy que arrancando un <b>greenfield</b> desde cero.</p>
+
+            <nav class="quick" aria-label="Accesos rápidos">
+                <a class="btn primary" href="/cv" target="_blank" rel="noopener">📄 Mi CV (PDF)</a>
+                <a class="btn" href="#trayectoria" data-goto="trayectoria">🧭 Mi trayectoria</a>
+                <a class="btn" href="#construido" data-goto="construido">🛠️ Lo que he construido</a>
+            </nav>
 
             <div class="grid">
                 <section class="card">
@@ -128,6 +135,14 @@ class RecruiterCorner extends HTMLElement {
         // El enlace "¿Recruiter?" de la barra pone #reclutadores: abrir también sin recargar.
         this.onHash = () => { if (location.hash === HASH) this.open(); };
         addEventListener('hashchange', this.onHash);
+        // Accesos rápidos a secciones del portfolio: cierro el panel y bajo hasta ellas.
+        this.shadowRoot.querySelectorAll('[data-goto]').forEach(a => a.addEventListener('click', (e) => {
+            const target = this.getRootNode().getElementById?.(a.dataset.goto);
+            if (!target) return;
+            e.preventDefault();
+            this.close();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }));
     }
 
     disconnectedCallback() { document.removeEventListener('keydown', this.onKey); removeEventListener('hashchange', this.onHash); }

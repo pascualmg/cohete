@@ -322,7 +322,7 @@ class BlogAuthorPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112928';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112929';
         import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.2/src/pm-latest-posts.js';
         import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.2/src/pm-reader.js';
         import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.2/src/pm-share.js';
@@ -459,7 +459,7 @@ class BlogAuthorPostController implements HttpRequestHandler
 <script src="https://cdnjs.cloudflare.com/ajax/libs/rxjs/8.0.0-alpha.0/rxjs.umd.min.js"
     integrity="sha512-RU/+KBY2y4DY3tDNOpeUJbg+qDu+VhUg4adCSXsFRMNaTjZ8MhfxVl/vSv16QGnjck9TQO3QXKDDAVwbqBjFxA=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-<script type="module" src="/js/atomic/molecule/McpConnect.js?v=2026112928"></script>
+<script type="module" src="/js/atomic/molecule/McpConnect.js?v=2026112929"></script>
 <mcp-connect></mcp-connect>
 <script type="module" src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.4.0/src/pm-chat.js"></script>
 <pm-chat floating heading="Chat del blog"></pm-chat>
