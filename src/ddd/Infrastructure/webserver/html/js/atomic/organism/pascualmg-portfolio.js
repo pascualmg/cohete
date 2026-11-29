@@ -1,11 +1,11 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112924';
+import '../molecule/PortfolioHero.js?v=2026112925';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112924';
+import '../molecule/ExperienceList.js?v=2026112925';
 import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112924';
-import '../molecule/RecruiterCorner.js?v=2026112924';
+import '../molecule/AboutThisPortfolio.js?v=2026112925';
+import '../molecule/RecruiterCorner.js?v=2026112925';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.0/src/pm-repos.js';
@@ -43,6 +43,7 @@ const own = sheet(`
     .head { margin-bottom: 22px; }
     .head h2 { font-size: clamp(24px, 3.4vw, 32px); margin-top: 6px; letter-spacing: -.01em; }
     .head p.sub { margin-top: 8px; max-width: 62ch; }
+    p.sub.muted { color: var(--base, #b2b2b2); opacity: .85; }
     .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
     .focus .card { display: flex; flex-direction: column; gap: 10px; }
     .focus .icon { font-size: 28px; }
@@ -74,7 +75,7 @@ const tpl = template(`
     <recruiter-corner></recruiter-corner>
 
     <section class="reveal" style="margin-top:28px">
-        <pm-faces src="/cv-data/gente.json?v=2026112924" heading="Hall of the fame"></pm-faces>
+        <pm-faces src="/cv-data/gente.json?v=2026112925" heading="Hall of the fame"></pm-faces>
     </section>
 
     <section class="focus reveal">
@@ -149,7 +150,7 @@ const tpl = template(`
             <p class="eyebrow">Del blog</p>
             <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112924" limit="6"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112925" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
@@ -263,9 +264,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112924'),
-                getJson('/cv-data/timeline.json?v=2026112924'),
-                getJson('/cv-data/skills.json?v=2026112924'),
+                getJson('/cv-data/contact.json?v=2026112925'),
+                getJson('/cv-data/timeline.json?v=2026112925'),
+                getJson('/cv-data/skills.json?v=2026112925'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

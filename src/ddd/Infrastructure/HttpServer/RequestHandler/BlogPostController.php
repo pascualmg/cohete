@@ -258,7 +258,7 @@ class BlogPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112924';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112925';
     </script>
 </body>
 </html>
