@@ -1,122 +1,79 @@
-import './pascualmg-portfolio.js?v=2026112915';
-import './ThemeToogler.js?v=2026112915';
+import './pascualmg-portfolio.js?v=2026112916';
+import './ThemeToogler.js?v=2026112916';
 import '../molecule/SocialLinks.js';
+
+// <spa-pascualmg> — el marco de la web: una barra fina arriba con lo importante a un toque
+// (el blog, el CV, el laboratorio), el portfolio en medio y las redes abajo.
+// Sin hamburguesa ni barra lateral: con cuatro enlaces no hacen falta y esconden el blog.
+// El botón de tema (<theme-toggler>) va fijo arriba a la derecha; la barra le deja hueco.
+const NAV = [
+    { href: '/blog', text: 'Blog', primary: true },
+    { href: '/cv', text: 'CV' },
+    { href: 'https://pascualmg.github.io/web-components/lab/', text: 'Lab' },
+    { href: '#reclutadores', text: '¿Recruiter?' },
+];
 
 class PascualmgSpa extends HTMLElement {
     constructor() {
         super();
         this.attachShadow({ mode: 'open' });
         this.shadowRoot.innerHTML = `
-                <style>
-                * {
-                    margin: 0;
-                    padding: 0;
-                    box-sizing: border-box;
-                }
-
+            <style>
+                * { margin: 0; padding: 0; box-sizing: border-box; }
                 :host {
-                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
                     display: grid;
-                    grid-template-columns: 1fr;
                     grid-template-rows: auto 1fr auto;
-                    grid-template-areas:
-                        "header"
-                        "main"
-                        "footer";
                     min-height: 100vh;
+                    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
                     background-color: var(--bg1);
                     color: var(--base);
                 }
-
-                .header {
-                    grid-area: header;
-                    display: flex;
-                    justify-content: space-between;
-                    align-items: center;
-                    padding: 15px;
-                    background-color: var(--bg2);
+                .topbar {
+                    position: sticky; top: 0; z-index: 900;
+                    display: flex; align-items: center; gap: 14px;
+                    padding: 10px 70px 10px 16px;           /* hueco a la derecha para el botón de tema */
+                    min-height: 64px;
+                    background: color-mix(in srgb, var(--bg2, #212026) 88%, transparent);
+                    backdrop-filter: blur(8px);
+                    border-bottom: 1px solid color-mix(in srgb, var(--border, #5d4d7a) 60%, transparent);
                 }
-
-                .app-title {
-                    font-size: 24px;
-                    font-weight: bold;
-                    text-align: center;
-                    flex-grow: 1;
+                .brand {
+                    font: 700 16px/1 'JetBrains Mono', ui-monospace, monospace;
+                    color: var(--cursor, #e3dedd); text-decoration: none; white-space: nowrap;
                 }
-
-                .menu-button {
-                    background: none;
-                    border: none;
-                    cursor: pointer;
-                    font-size: 24px;
-                    color: var(--base);
-                    margin-right: 15px;
-                    z-index: 101;
+                .brand span { color: var(--head1, #4f97d7); }
+                nav { display: flex; gap: 6px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+                nav::-webkit-scrollbar { display: none; }
+                nav a {
+                    padding: 8px 14px; border-radius: 999px; white-space: nowrap;
+                    font-weight: 600; font-size: 14px; text-decoration: none;
+                    color: var(--base, #b2b2b2); border: 1px solid transparent;
                 }
-
-                .main-content {
-                    grid-area: main;
-                    padding: 20px;
+                nav a:hover { color: var(--cursor, #e3dedd); border-color: var(--border, #5d4d7a); }
+                nav a.primary {
+                    color: #fff;
+                    background: linear-gradient(135deg, var(--keyword, #4f97d7), var(--func, #bc6ec5));
                 }
-
-                .footer {
-                    grid-area: footer;
-                    padding: 15px;
-                    text-align: center;
-                    background-color: var(--bg2);
-                }
-
-                .sidebar {
-                    position: fixed;
-                    top: 0;
-                    left: 0;
-                    bottom: 0;
-                    width: 250px;
-                    padding: 60px 20px 20px;
-                    background-color: var(--bg3);
-                    transform: translateX(-100%);
-                    transition: transform 0.3s ease-in-out;
-                    z-index: 100;
-                    border-top-right-radius: 20px;
-                    border-bottom-right-radius: 20px;
-                    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-                }
-
-                .sidebar.open {
-                    transform: translateX(0);
-                }
-
-                .sidebar ul {
-                    list-style-type: none;
-                }
-
-                .sidebar ul li {
-                    margin-bottom: 15px;
-                    padding: 10px;
-                    cursor: pointer;
-                    transition: background-color 0.3s ease;
-                    border-radius: 5px;
-                }
-
-                .sidebar ul li:hover {
-                    background-color: var(--bg2);
+                nav a:focus-visible, .brand:focus-visible { outline: 2px solid var(--head1, #4f97d7); outline-offset: 2px; }
+                .main-content { padding: 20px; }
+                .footer { padding: 15px; text-align: center; background-color: var(--bg2); }
+                @media (max-width: 520px) {
+                    .topbar { gap: 8px; padding-left: 12px; }
+                    .brand { font-size: 14px; }
+                    nav a { padding: 7px 10px; font-size: 13px; }
+                    nav a.secondary-mobile { display: none; }
                 }
             </style>
 
-            <header class="header">
-                <button class="menu-button" id="menu-button">&#9776;</button>
-                <div class="app-title">Pascualmg.dev</div>
+            <header class="topbar">
+                <a class="brand" href="/" aria-label="Inicio: portfolio de Pascual">pascualmg<span>.dev</span></a>
+                <nav aria-label="Principal">
+                    ${NAV.map(l => `<a href="${l.href}"${l.primary ? ' class="primary"' : (l.text === '¿Recruiter?' ? ' class="secondary-mobile"' : '')}>${l.text}</a>`).join('')}
+                </nav>
                 <theme-toggler></theme-toggler>
             </header>
 
-            <aside class="sidebar" id="sidebar">
-                <ul>
-                    <li data-custom-component-name="pascualmg-portfolio">Sobre mi</li>
-                    <li data-href="/blog">Blog</li>
-                </ul>
-            </aside>
-
-            <main class="main-content" id="main-content">
+            <main class="main-content">
                 <pascualmg-portfolio></pascualmg-portfolio>
             </main>
 
@@ -131,63 +88,6 @@ class PascualmgSpa extends HTMLElement {
                 </social-links>
             </footer>
         `;
-
-        this.toggleMenu = this.toggleMenu.bind(this);
-        this.LoadCustomComponent = this.LoadCustomComponent.bind(this);
-    }
-
-    connectedCallback() {
-        const menuButton = this.shadowRoot.querySelector('#menu-button');
-        const sidebar = this.shadowRoot.querySelector('#sidebar');
-
-        menuButton.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
-        });
-
-        this.shadowRoot.querySelectorAll('.sidebar ul li').forEach(item => {
-            item.addEventListener('click', (event) => {
-                const href = event.target.getAttribute('data-href');
-                if (href) {
-                    window.location.href = href;
-                    return;
-                }
-                const customComponentName = event.target.getAttribute('data-custom-component-name');
-                const mainContent = this.shadowRoot.querySelector('#main-content');
-
-                if (customComponentName) {
-                    mainContent.innerHTML = `<${customComponentName}></${customComponentName}>`;
-                    sidebar.classList.remove('open');
-                }
-            });
-        });
-    }
-
-    disconnectedCallback() {
-        const menuButton = this.shadowRoot.querySelector('#menu-button');
-        const sidebar = this.shadowRoot.querySelector('#sidebar');
-
-        menuButton.removeEventListener('click', this.toggleMenu);
-        this.shadowRoot.querySelectorAll('.sidebar ul li').forEach(item => {
-            item.removeEventListener('click', this.LoadCustomComponent);
-        });
-    }
-
-    toggleMenu() {
-        const sidebar = this.shadowRoot.querySelector('#sidebar');
-        sidebar.classList.toggle('open');
-    }
-
-    LoadCustomComponent(event) {
-        const customComponentName = event.target.getAttribute('data-custom-component-name');
-        const mainContent = this.shadowRoot.querySelector('#main-content');
-
-        if (customComponentName) {
-            mainContent.innerHTML = `<${customComponentName}></${customComponentName}>`;
-            const sidebar = this.shadowRoot.querySelector('#sidebar');
-            sidebar.classList.remove('open');
-        } else {
-            console.error('Custom component name not found');
-        }
     }
 }
 

@@ -1,14 +1,14 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112915';
+import '../molecule/PortfolioHero.js?v=2026112916';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112915';
+import '../molecule/ExperienceList.js?v=2026112916';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
-import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112915';
-import '../molecule/RecruiterCorner.js?v=2026112915';
+import '../molecule/AboutThisPortfolio.js?v=2026112916';
+import '../molecule/RecruiterCorner.js?v=2026112916';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.5.0/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.5.0/src/pm-card.js';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.5.0/src/pm-modal.js';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -142,13 +142,14 @@ const tpl = template(`
     <section class="reveal">
         <div class="head">
             <p class="eyebrow">Del blog</p>
-            <h2>Lo último que he escrito</h2>
+            <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts limit="3" author="pascual"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112916" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
-        <p class="sub muted" style="margin-top:14px"><a href="/blog">Todo el blog →</a></p>
+        <p style="margin-top:18px"><a class="btn primary" href="/blog">Ir al blog →</a></p>
+
     </section>
 
     <section class="reveal">
@@ -235,9 +236,9 @@ const tpl = template(`
     <section class="reveal">
         <hall-of-the-fame src="/cv-data/gente.json"></hall-of-the-fame>
         <div class="about">
-            <yast-modal button-text="Este portfolio es mi laboratorio">
-                <about-this-portfolio slot="content"></about-this-portfolio>
-            </yast-modal>
+            <pm-modal button-text="Este portfolio es mi laboratorio">
+                <about-this-portfolio></about-this-portfolio>
+            </pm-modal>
         </div>
     </section>
 `);
@@ -257,9 +258,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112915'),
-                getJson('/cv-data/timeline.json?v=2026112915'),
-                getJson('/cv-data/skills.json?v=2026112915'),
+                getJson('/cv-data/contact.json?v=2026112916'),
+                getJson('/cv-data/timeline.json?v=2026112916'),
+                getJson('/cv-data/skills.json?v=2026112916'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

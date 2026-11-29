@@ -125,9 +125,12 @@ class RecruiterCorner extends HTMLElement {
         this.shadowRoot.querySelector('.close').addEventListener('click', () => this.close());
         this.overlay.addEventListener('click', (e) => { if (e.target === this.overlay) this.close(); });
         if (location.hash === HASH) this.open();
+        // El enlace "¿Recruiter?" de la barra pone #reclutadores: abrir también sin recargar.
+        this.onHash = () => { if (location.hash === HASH) this.open(); };
+        addEventListener('hashchange', this.onHash);
     }
 
-    disconnectedCallback() { document.removeEventListener('keydown', this.onKey); }
+    disconnectedCallback() { document.removeEventListener('keydown', this.onKey); removeEventListener('hashchange', this.onHash); }
 
     open() {
         this.overlay.classList.add('open');
