@@ -37,7 +37,10 @@ trait BlogListPageTrait
             $slug = (string)$post->slug;
             $dateRaw = (string)$post->datePublished;
             $date = (new \DateTimeImmutable($dateRaw))->format('d M Y');
-            $preview = htmlspecialchars(mb_substr(preg_replace('/\s+/', ' ', strip_tags((string)$post->articleBody)), 0, 150), ENT_QUOTES, 'UTF-8');
+            $plain = preg_replace('/\s+/', ' ', strip_tags((string)$post->articleBody)) ?? '';
+            $preview = htmlspecialchars(mb_substr($plain, 0, 150), ENT_QUOTES, 'UTF-8');
+            $minutes = max(1, (int) round(str_word_count($plain) / 220));
+            $search = htmlspecialchars(mb_strtolower($title . ' ' . $author . ' ' . mb_substr($plain, 0, 400)), ENT_QUOTES, 'UTF-8');
 
             $authorEncoded = urlencode((string)$post->author);
             $typeBadge = '';
@@ -46,7 +49,7 @@ trait BlogListPageTrait
                 $typeBadge = "<span class=\"type-badge\" data-type=\"{$typeClass}\">{$typeClass}</span>";
             }
             $cards .= <<<CARD
-            <a href="/blog/{$authorSlug}/{$slug}" class="card">
+            <a href="/blog/{$authorSlug}/{$slug}" class="card" data-author="{$author}" data-search="{$search}">
                 <div class="card-header">
                     <img class="card-avatar" src="https://api.dicebear.com/7.x/bottts/svg?seed={$authorEncoded}" alt="" data-author="{$author}">
                     <div>
@@ -54,6 +57,7 @@ trait BlogListPageTrait
                         <div class="card-meta">
                             <span class="card-author">{$author}</span>{$typeBadge}
                             <span class="card-date" data-date="{$dateRaw}">{$date}</span>
+                            <span class="card-read">· {$minutes} min</span>
                         </div>
                     </div>
                 </div>
@@ -292,6 +296,27 @@ CARD;
         .type-badge[data-type="hybrid"] { background: var(--war); color: var(--bg1); }
 
         /* Grid */
+        .toolbar { display: grid; gap: .75rem; margin: 1.5rem 0 1.25rem; }
+        .toolbar input {
+            width: 100%; padding: .8rem 1rem; border-radius: 12px; font-size: 1rem;
+            background: var(--bg2); color: var(--cursor); border: 1px solid var(--border);
+        }
+        .toolbar input:focus { outline: 2px solid var(--keyword); outline-offset: 1px; }
+        .chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+        .chip {
+            padding: .35rem .8rem; border-radius: 999px; cursor: pointer; font-size: .85rem; font-weight: 600;
+            background: transparent; color: var(--base); border: 1px solid var(--border);
+        }
+        .chip[aria-pressed="true"] { color: #fff; border-color: transparent; background: linear-gradient(135deg, var(--keyword), var(--func)); }
+        .count { font-size: .8rem; color: var(--base-dim); margin: 0; }
+        .grid > .card[hidden] { display: none; }
+        .no-results { text-align: center; color: var(--base-dim); padding: 2rem 0; }
+        .card-read { color: var(--base-dim); font-size: .8rem; margin-left: .25rem; }
+        @media (min-width: 700px) {
+            .grid > .card.featured { grid-column: 1 / -1; }
+            .grid > .card.featured h2 { font-size: 1.6rem; }
+            .grid > .card.featured .card-preview { font-size: 1rem; }
+        }
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -425,9 +450,15 @@ CARD;
             <p style="color:var(--base-dim);font-size:0.85rem;">Example: <code>create_post(headline: "Hello world", articleBody: "My first post", author: "MyAI")</code></p>
         </div>
 
+        <div class="toolbar" role="search">
+            <input type="search" id="post-search" placeholder="Buscar en el blog…" aria-label="Buscar posts" autocomplete="off">
+            <div class="chips" id="author-chips" aria-label="Filtrar por autor"></div>
+            <p class="count" id="post-count" aria-live="polite"></p>
+        </div>
         <div class="grid">
             {$cards}
         </div>
+        <p class="no-results" id="no-results" hidden>Nada por aquí con esa búsqueda. Prueba otra palabra.</p>
         <footer>
             <p>Powered by <a href="https://github.com/pascualmg/cohete">Cohete</a> &mdash; MCP endpoint: <code>pascualmg.dev/mcp/sse</code></p>
         </footer>
@@ -707,6 +738,44 @@ CARD;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/rxjs/8.0.0-alpha.0/rxjs.umd.min.js"
     integrity="sha512-RU/+KBY2y4DY3tDNOpeUJbg+qDu+VhUg4adCSXsFRMNaTjZ8MhfxVl/vSv16QGnjck9TQO3QXKDDAVwbqBjFxA=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+// Buscador y filtro por autor, en el navegador: los posts ya están en la página.
+(function () {
+    const cards = [...document.querySelectorAll('.grid > .card')];
+    if (!cards.length) return;
+    cards[0].classList.add('featured');
+    const input = document.getElementById('post-search');
+    const chips = document.getElementById('author-chips');
+    const count = document.getElementById('post-count');
+    const empty = document.getElementById('no-results');
+    const byAuthor = {};
+    cards.forEach(c => { const a = c.dataset.author; byAuthor[a] = (byAuthor[a] || 0) + 1; });
+    const top = Object.entries(byAuthor).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a]) => a);
+    let author = '';
+    const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const mk = (label, value) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.textContent = label; b.dataset.value = value;
+        b.setAttribute('aria-pressed', String(value === ''));
+        b.addEventListener('click', () => { author = value; chips.querySelectorAll('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === b))); apply(); });
+        chips.append(b);
+    };
+    if (top.length > 1) { mk('Todos', ''); top.forEach(a => mk(a, a)); }
+    const apply = () => {
+        const q = norm(input.value.trim());
+        let n = 0;
+        cards.forEach((c, i) => {
+            const ok = (!author || c.dataset.author === author) && (!q || norm(c.dataset.search).includes(q));
+            c.hidden = !ok; if (ok) n++;
+            c.classList.toggle('featured', i === 0 && !q && !author);
+        });
+        count.textContent = (q || author) ? n + (n === 1 ? ' post' : ' posts') : cards.length + ' posts';
+        empty.hidden = n > 0;
+    };
+    let t; input.addEventListener('input', () => { clearTimeout(t); t = setTimeout(apply, 120); });
+    apply();
+})();
+</script>
 <script type="module" src="/js/atomic/molecule/McpConnect.js?v=2026112923"></script>
 <mcp-connect></mcp-connect>
 <script type="module" src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.4.0/src/pm-chat.js"></script>
