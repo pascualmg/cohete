@@ -32,7 +32,7 @@ class CvController implements HttpRequestHandler, StatusCodeInterface
 
         return new Response(
             self::STATUS_OK,
-            ['Content-Type' => 'text/html; charset=utf-8'],
+            ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'],
             (string) file_get_contents($file)
         );
     }

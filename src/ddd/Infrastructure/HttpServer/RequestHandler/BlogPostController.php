@@ -25,7 +25,7 @@ class BlogPostController implements HttpRequestHandler
         return $this->postRepository->findBySlug(Slug::from($slugParam))->then(
             function (?Post $post) use ($request): ResponseInterface {
                 if ($post === null) {
-                    return new Response(404, ['Content-Type' => 'text/html; charset=utf-8'],
+                    return new Response(404, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'],
                         '<!DOCTYPE html><html><body><h1>Post no encontrado</h1><p><a href="/">Volver</a></p></body></html>'
                     );
                 }
@@ -256,12 +256,12 @@ class BlogPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112909';
     </script>
 </body>
 </html>
 HTML;
 
-        return new Response(200, ['Content-Type' => 'text/html; charset=utf-8'], $html);
+        return new Response(200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'], $html);
     }
 }

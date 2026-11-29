@@ -23,7 +23,7 @@ class BlogIndexController implements HttpRequestHandler
         $lang = $this->detectLang($request);
         return $this->postRepository->findAll()->then(
             function (array $posts) use ($lang): ResponseInterface {
-                return new Response(200, ['Content-Type' => 'text/html; charset=utf-8'], $this->renderHtml($posts, $lang));
+                return new Response(200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'], $this->renderHtml($posts, $lang));
             },
             fn (\Throwable $e) => new Response(500, ['Content-Type' => 'text/plain'], $e->getMessage())
         );

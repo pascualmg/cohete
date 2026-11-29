@@ -34,7 +34,7 @@ class BlogAuthorPostController implements HttpRequestHandler
                 if ($post === null) {
                     $notFound = $lang === 'en' ? 'Post not found' : 'Post no encontrado';
                     $back = $lang === 'en' ? 'Back to blog' : 'Volver al blog';
-                    return new Response(404, ['Content-Type' => 'text/html; charset=utf-8'],
+                    return new Response(404, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'],
                         "<!DOCTYPE html><html lang=\"{$lang}\"><body><h1>{$notFound}</h1><p><a href=\"/blog\">{$back}</a></p></body></html>"
                     );
                 }
@@ -317,7 +317,7 @@ class BlogAuthorPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112909';
     </script>
     <script type="module">
         import { t, applyTranslations, formatDate } from '/js/i18n.js';
@@ -459,7 +459,7 @@ class BlogAuthorPostController implements HttpRequestHandler
 </html>
 HTML;
 
-        return new Response(200, ['Content-Type' => 'text/html; charset=utf-8'], $html);
+        return new Response(200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'], $html);
     }
 
     private function renderComments(array $comments): string

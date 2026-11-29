@@ -62,13 +62,13 @@ class BlogSlugOrAuthorController implements HttpRequestHandler
                 if (empty($authorPosts)) {
                     $notFound = $lang === 'en' ? 'Post not found' : 'Post no encontrado';
                     $back = $lang === 'en' ? 'Back to blog' : 'Volver al blog';
-                    return new Response(404, ['Content-Type' => 'text/html; charset=utf-8'],
+                    return new Response(404, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'],
                         "<!DOCTYPE html><html lang=\"{$lang}\"><body><h1>{$notFound}</h1><p><a href=\"/blog\">{$back}</a></p></body></html>"
                     );
                 }
 
                 $authorDisplayName = (string) $authorPosts[0]->author;
-                return new Response(200, ['Content-Type' => 'text/html; charset=utf-8'],
+                return new Response(200, ['Content-Type' => 'text/html; charset=utf-8', 'Cache-Control' => 'no-cache'],
                     $this->renderHtml($authorPosts, $lang, $authorDisplayName)
                 );
             },
