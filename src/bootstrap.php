@@ -9,6 +9,7 @@ use Cohete\Container\ContainerFactory;
 use Cohete\HttpServer\Kernel;
 use Cohete\HttpServer\ReactHttpServer;
 use Dotenv\Dotenv;
+use pascualmg\cohete\ddd\Application\PostActivity\PostActivityProjector;
 use pascualmg\cohete\ddd\Infrastructure\WebSocket\Chat;
 use pascualmg\cohete\ddd\Infrastructure\WebSocket\DomainEventsToChat;
 use pascualmg\cohete\ddd\Infrastructure\WebSocket\WebSocketServer;
@@ -81,5 +82,10 @@ WebSocketServer::init(
 
 // El blog se cuenta solo: los eventos de dominio (post publicado, comentario) salen en el chat.
 $container->get(DomainEventsToChat::class)->listenTo($bus);
+
+// CQRS: la proyección "actividad del blog" se mantiene por eventos; si está vacía (primer arranque) se reconstruye.
+$projector = $container->get(PostActivityProjector::class);
+$projector->listenTo($bus);
+$projector->rebuildIfEmpty();
 
 $loop->run();

@@ -138,5 +138,10 @@
     "method": "GET",
     "path": "/rss",
     "handler": "\\pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\RssFeedController"
+  },
+  {
+    "method": "GET",
+    "path": "/activity",
+    "handler": "\\pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\FindPostActivityController"
   }
 ]

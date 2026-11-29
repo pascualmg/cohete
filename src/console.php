@@ -10,6 +10,7 @@ use Dotenv\Dotenv;
 use pascualmg\cohete\ddd\Infrastructure\Console\ConsoleDispatcher;
 use pascualmg\cohete\ddd\Infrastructure\Console\Command\PostListCommand;
 use pascualmg\cohete\ddd\Infrastructure\Console\Command\PostRegenerateHtmlCommand;
+use pascualmg\cohete\ddd\Infrastructure\Console\Command\RebuildProjectionsCommand;
 
 $dotenv = Dotenv::createImmutable(dirname(__DIR__));
 $dotenv->load();
@@ -20,6 +21,7 @@ $container = ContainerFactory::create($definitions);
 $dispatcher = new ConsoleDispatcher($container, [
     PostListCommand::class,
     PostRegenerateHtmlCommand::class,
+    RebuildProjectionsCommand::class,
 ]);
 
 exit($dispatcher->run($argv));

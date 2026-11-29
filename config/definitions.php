@@ -16,6 +16,10 @@ use pascualmg\cohete\ddd\Application\Media\UploadMediaCommandHandler;
 use pascualmg\cohete\ddd\Domain\Entity\Media\MediaRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Media\ValueObject\Bucket;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
+use pascualmg\cohete\ddd\Domain\ReadModel\PostActivity\PostActivityReadModel;
+use pascualmg\cohete\ddd\Domain\ReadModel\PostActivity\PostActivitySource;
+use pascualmg\cohete\ddd\Infrastructure\ReadModel\PostActivity\MysqlPostActivityReadModel;
+use pascualmg\cohete\ddd\Infrastructure\ReadModel\PostActivity\MysqlPostActivitySource;
 use pascualmg\cohete\ddd\Infrastructure\MCP\CoheteTransport;
 use pascualmg\cohete\ddd\Infrastructure\MCP\McpServerFactory;
 use pascualmg\cohete\ddd\Infrastructure\Media\Aws4Signer;
@@ -56,6 +60,8 @@ return [
     AuthorRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlAuthorRepository::class),
     CommentRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlCommentRepository::class),
     ChatMessageRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlChatMessageRepository::class),
+    PostActivityReadModel::class => static fn (ContainerInterface $c) => $c->get(MysqlPostActivityReadModel::class),
+    PostActivitySource::class => static fn (ContainerInterface $c) => $c->get(MysqlPostActivitySource::class),
     FileParser::class => static fn (ContainerInterface $c) => $c->get(OrgFileParser::class),
     InMemoryRateLimiter::class => static fn () => new InMemoryRateLimiter(5, 600),
 
