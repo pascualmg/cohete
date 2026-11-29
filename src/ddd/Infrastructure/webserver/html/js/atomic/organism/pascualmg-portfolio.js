@@ -1,11 +1,11 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112925';
+import '../molecule/PortfolioHero.js?v=2026112926';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112925';
+import '../molecule/ExperienceList.js?v=2026112926';
 import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112925';
-import '../molecule/RecruiterCorner.js?v=2026112925';
+import '../molecule/AboutThisPortfolio.js?v=2026112926';
+import '../molecule/RecruiterCorner.js?v=2026112926';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.0/src/pm-repos.js';
@@ -55,6 +55,27 @@ const own = sheet(`
             var(--pm-surface);
     }
     .focus a.more { margin-top: auto; font-weight: 600; }
+    .framework {
+        display: grid; gap: 18px; margin-bottom: 16px; padding: clamp(18px, 4vw, 28px);
+        border: 1px solid var(--pm-accent); border-radius: var(--pm-radius);
+        background:
+            radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--pm-accent) 18%, transparent), transparent 60%),
+            var(--pm-surface);
+    }
+    @media (min-width: 900px) { .framework { grid-template-columns: 1fr 1.1fr; align-items: center; } }
+    .framework h3 { font-size: clamp(20px, 2.6vw, 26px); margin: 6px 0 10px; }
+    .framework p { line-height: 1.6; }
+    .framework p + p { margin-top: 10px; }
+    .framework .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 14px; font-weight: 600; }
+    .framework figure { margin: 0; min-width: 0; }
+    .framework pre {
+        margin: 0; padding: 14px 16px; overflow-x: auto; border-radius: 10px;
+        background: var(--bg3, #100a14); border: 1px solid var(--pm-border);
+        font: 13px/1.55 var(--pm-mono); color: var(--pm-text);
+    }
+    .framework pre .c { color: var(--pm-muted); font-style: italic; }
+    .framework pre .k { color: var(--pm-accent); }
+    .framework figcaption { margin-top: 8px; font-size: 13px; color: var(--pm-muted); }
     .principles li { display: flex; gap: 12px; align-items: flex-start; }
     .principles li + li { margin-top: 14px; }
     .principles b { color: var(--pm-strong); }
@@ -75,7 +96,7 @@ const tpl = template(`
     <recruiter-corner></recruiter-corner>
 
     <section class="reveal" style="margin-top:28px">
-        <pm-faces src="/cv-data/gente.json?v=2026112925" heading="Hall of the fame"></pm-faces>
+        <pm-faces src="/cv-data/gente.json?v=2026112926" heading="Hall of the fame"></pm-faces>
     </section>
 
     <section class="focus reveal">
@@ -124,6 +145,32 @@ const tpl = template(`
             <h2>Cosas que he construido</h2>
             <p class="sub muted">Piezas reales, funcionando en esta web. Cada una con su historia en el blog.</p>
         </div>
+        <article class="framework">
+            <div>
+                <p class="eyebrow">Mi propio framework</p>
+                <h3>Cohete: PHP asíncrono, mi alternativa a Symfony</h3>
+                <p>Lo empecé en 2023, por mi cuenta: un framework sobre <strong>ReactPHP</strong>, con
+                    <strong>DDD</strong>, en un solo proceso que nunca se bloquea. El dominio vive en su sitio y
+                    el framework es solo infraestructura.</p>
+                <p>Este blog es la prueba: corre sobre Cohete en producción. La base la puse yo; la IA la ha
+                    ido mejorando encima, con red debajo.</p>
+                <p class="links">
+                    <a href="https://github.com/pascualmg/cohete-framework" target="_blank" rel="noopener">Ver el código →</a>
+                    <a href="/blog">El blog que corre sobre él →</a>
+                </p>
+            </div>
+            <figure>
+<pre><code><span class="c">// El corazón del kernel</span>
+$handler  = $container-&gt;get($httpRequestHandlerName);
+$response = $handler($request, $params);
+
+<span class="k">return</span> $response <span class="k">instanceof</span> PromiseInterface
+    ? $response            <span class="c">// asíncrono: el loop sigue libre</span>
+    : resolve($response);  <span class="c">// síncrono: lo envuelvo en una promesa</span></code></pre>
+                <figcaption>Da igual que tu handler responda ya o dentro de un rato: todo acaba siendo una
+                    promesa y el servidor nunca se para a esperar.</figcaption>
+            </figure>
+        </article>
         <div class="grid lab">
             <pm-card featured icon="💬" heading="Chat en tiempo real, de punta a punta" href="/blog/pascual/chat-en-tiempo-real-de-punta-a-punta">
                 Web Component + observables en el navegador, WebSocket con ReactPHP en el mismo proceso que la
@@ -150,7 +197,7 @@ const tpl = template(`
             <p class="eyebrow">Del blog</p>
             <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112925" limit="6"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112926" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
@@ -264,9 +311,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112925'),
-                getJson('/cv-data/timeline.json?v=2026112925'),
-                getJson('/cv-data/skills.json?v=2026112925'),
+                getJson('/cv-data/contact.json?v=2026112926'),
+                getJson('/cv-data/timeline.json?v=2026112926'),
+                getJson('/cv-data/skills.json?v=2026112926'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

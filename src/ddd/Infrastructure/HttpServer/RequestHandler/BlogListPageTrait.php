@@ -515,7 +515,7 @@ CARD;
     </div>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112925';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112926';
     </script>
     <script>
         function togglePanel(id) {
@@ -817,7 +817,7 @@ CARD;
     apply();
 })();
 </script>
-<script type="module" src="/js/atomic/molecule/McpConnect.js?v=2026112925"></script>
+<script type="module" src="/js/atomic/molecule/McpConnect.js?v=2026112926"></script>
 <mcp-connect id="conecta"></mcp-connect>
 <script type="module" src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.4.0/src/pm-chat.js"></script>
 <pm-chat floating heading="Chat del blog"></pm-chat>
