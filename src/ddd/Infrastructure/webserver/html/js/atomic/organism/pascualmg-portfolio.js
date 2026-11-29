@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112906';
+import '../molecule/PortfolioHero.js?v=2026112907';
 import '../molecule/ProjectCard.js';
 import '../molecule/ExperienceList.js';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js';
-import '../molecule/RecruiterCorner.js?v=2026112906';
+import '../molecule/AboutThisPortfolio.js?v=2026112907';
+import '../molecule/RecruiterCorner.js?v=2026112907';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -153,7 +153,7 @@ const tpl = template(`
     <section class="reveal">
         <hall-of-the-fame src="/cv-data/gente.json"></hall-of-the-fame>
         <div class="about">
-            <yast-modal button-text="Qué tiene de especial este portfolio">
+            <yast-modal button-text="Este portfolio es mi laboratorio">
                 <about-this-portfolio slot="content"></about-this-portfolio>
             </yast-modal>
         </div>

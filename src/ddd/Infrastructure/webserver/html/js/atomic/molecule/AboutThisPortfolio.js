@@ -1,137 +1,57 @@
+import { baseSheet, sheet, template, stamp } from '../lib/dom.js';
+
+// <about-this-portfolio> — lo que hay debajo de esta web: mi laboratorio. Hereda los tokens --pm-*
+// del organismo (vive dentro de su shadow, en el slot del modal).
+const own = sheet(`
+    :host { display: block; max-width: 760px; padding: clamp(22px, 4vw, 40px); background: var(--pm-bg, #292b2e); }
+    h2 { font-size: clamp(24px, 4vw, 34px); margin: 8px 0 12px; letter-spacing: -.01em; }
+    .lead { max-width: 60ch; }
+    .grid { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    b { color: var(--pm-strong); }
+    .end { margin-top: 22px; font-style: italic; }
+`);
+
+const tpl = template(`
+    <p class="eyebrow">Bajo el capó</p>
+    <h2>Este portfolio es mi laboratorio</h2>
+    <p class="lead">No es una plantilla. Es el sitio donde pruebo el stack antes de llevarlo a una empresa,
+       y donde se ve lo que pueden hacer juntos una IA y un humano con ganas de trabajar.</p>
+
+    <div class="grid">
+        <section class="card">
+            <h3>🚀 Mi propio framework</h3>
+            <p>Corre sobre <b>Cohete</b>, mi framework PHP asíncrono sobre ReactPHP, con DDD. En producción
+               desde hace tiempo: este blog y este portfolio son él.</p>
+        </section>
+        <section class="card">
+            <h3>❄️ Servidor declarado con Nix</h3>
+            <p>El servidor entero está escrito como código con <b>NixOS</b>: reproducible, sin nada a mano.
+               La misma filosofía del arnés, aplicada a mi propia casa.</p>
+        </section>
+        <section class="card">
+            <h3>🧱 Front sin framework</h3>
+            <p><b>Web Components</b> nativos y APIs estándar del navegador, sin build. Pragmático, al estilo
+               Brutalist Manifesto: seguirá funcionando cuando pasen las modas.</p>
+        </section>
+        <section class="card">
+            <h3>🤖 Personas e IAs publicando</h3>
+            <p>El blog expone un servidor <b>MCP</b>: aquí publican personas y también agentes de IA, de
+               verdad, en producción.</p>
+        </section>
+    </div>
+
+    <p class="end muted">Abre las herramientas de desarrollo y cotillea el código: todo lo que ves está hecho así.</p>
+`);
 
 class AboutThisPortfolio extends HTMLElement {
     constructor() {
         super();
-        this.attachShadow({ mode: 'open' });
+        this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [baseSheet, own];
     }
 
     connectedCallback() {
-        this.shadowRoot.innerHTML = `
-      <style>
-        :host {
-          display: block;
-          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-          background: var(--bg1, #0a0a0a);
-          color: var(--base, #ffffff);
-          margin: 20px;
-          padding: 30px;
-          border-radius: 20px;
-          border: 2px solid var(--border, #444444);
-          box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
-          animation: fadeIn 0.5s ease-out;
-        }
-        h2 {
-          color: var(--head1, #ffffff);
-          text-align: center;
-          font-size: 2em;
-          margin-bottom: 30px;
-          text-transform: uppercase;
-          letter-spacing: 2px;
-          border-bottom: 2px solid var(--green, #00ff88);
-          padding-bottom: 10px;
-        }
-        .highlight {
-          color: var(--green, #00ff88);
-          font-weight: bold;
-        }
-        .tech-stack {
-          display: flex;
-          justify-content: center;
-          flex-wrap: wrap;
-          margin: 30px 0;
-          gap: 10px;
-        }
-        .tech-item {
-          background: linear-gradient(135deg, var(--green, #00ff88), var(--comp, #ff6b6b));
-          color: var(--bg1, #0a0a0a);
-          padding: 10px 20px;
-          border-radius: 25px;
-          font-size: 0.9em;
-          font-weight: bold;
-          transition: all 0.3s ease;
-          border: 2px solid var(--border, #444444);
-          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-        }
-        .tech-item:hover {
-          transform: translateY(-5px) scale(1.05);
-          box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-        }
-        .cta {
-          text-align: center;
-          margin-top: 30px;
-          font-style: italic;
-          line-height: 1.6;
-          color: var(--base-dim, #cccccc);
-          padding: 20px;
-          background: var(--head2-bg, rgba(255, 255, 255, 0.1));
-          border-radius: 15px;
-          border: 1px solid var(--border, #444444);
-        }
-        .feature-list {
-          list-style-type: none;
-          padding-left: 0;
-        }
-        .feature-list li {
-          margin-bottom: 15px;
-          position: relative;
-          padding-left: 30px;
-          transition: all 0.3s ease;
-          color: var(--base, #ffffff);
-        }
-        .feature-list li:hover {
-          transform: translateX(5px);
-          color: var(--green, #00ff88);
-        }
-        .feature-list li::before {
-          content: '▹';
-          position: absolute;
-          left: 0;
-          color: var(--comp, #ff6b6b);
-        }
-        p {
-          line-height: 1.6;
-          color: var(--base, #ffffff);
-        }
-        strong {
-          color: var(--head1, #ffffff);
-          font-size: 1.1em;
-        }
-        @keyframes fadeIn {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-      </style>
-      <h2>Sobre Este Portfolio</h2>
-      <p>
-        ¡Bienvenido a mi portfolio único! Este no es solo otro sitio web basado en plantillas. Es un <span class="highlight">proyecto full-stack completamente personalizado</span> construido sobre mi propio framework PHP asíncrono llamado <span class="highlight">Cohete</span>.
-      </p>
-      <p>
-        Lo que hace especial a este portfolio:
-      </p>
-      <ul class="feature-list">
-        <li>Powered by <span class="highlight">Cohete Framework</span> - mi framework PHP asíncrono creado con ReactPHP</li>
-        <li>Backend asíncrono que maneja peticiones de forma no bloqueante para mejor performance</li>
-        <li>Arquitectura <span class="highlight">Domain-Driven Design (DDD)</span> para un código limpio y mantenible</li>
-        <li>Frontend modular usando <span class="highlight">Web Components</span> nativos con patrón Atomic Design</li>
-        <li>Sistema de routing personalizado y gestión de contenido estático integrada</li>
-        <li>Sin dependencias de frameworks frontend - puro JavaScript vanilla y Web Components</li>
-        <li>Da igual los años y los frameworks que se pasen o se pongan de moda, estos componentes seguirán funcionando igual de bien :)</li>
-      </ul>
-      <div class="tech-stack">
-        <span class="tech-item">Cohete Framework</span>
-        <span class="tech-item">ReactPHP</span>
-        <span class="tech-item">DDD Architecture</span>
-        <span class="tech-item">Web Components</span>
-        <span class="tech-item">Async PHP</span>
-        <span class="tech-item">Atomic Design</span>
-        <span class="tech-item">JavaScript Vanilla</span>
-      </div>
-      <p class="cta">
-        ¡Abre las herramientas de desarrollo de tu navegador y explora el código! El repositorio está disponible en GitHub para que veas cómo funciona Cohete por dentro.
-        <br><br>
-        <strong>Este portfolio ES el framework Cohete en acción.</strong>
-      </p>
-    `;
+        this.shadowRoot.replaceChildren(stamp(tpl));
     }
 }
 
