@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112911';
+import '../molecule/PortfolioHero.js?v=2026112912';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112911';
+import '../molecule/ExperienceList.js?v=2026112912';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112911';
-import '../molecule/RecruiterCorner.js?v=2026112911';
+import '../molecule/AboutThisPortfolio.js?v=2026112912';
+import '../molecule/RecruiterCorner.js?v=2026112912';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -150,6 +150,47 @@ const tpl = template(`
         </div>
     </section>
 
+    <section class="focus reveal">
+        <div class="head">
+            <p class="eyebrow">05 · Herramientas</p>
+            <h2>Las herramientas que me llevo a cada equipo</h2>
+            <p class="sub muted">Las uso cada día en equipos reales. Son genéricas a propósito: las mismas sirven para poner al día a cualquier equipo de desarrollo.</p>
+        </div>
+        <div class="grid">
+            <article class="card star">
+                <span class="icon">❄️</span>
+                <h3>NixOS: un sistema que se clona</h3>
+                <p>Mi sistema operativo está escrito como código: declarativo, reproducible y clonable
+                   en otra máquina en minutos. Lo gestiono con ayuda de la IA. Nix es además mi gestor de
+                   paquetes y la base de los entornos que monto en los proyectos.</p>
+                <a class="more" href="/blog/ambrosio/nixos-explicado-para-gente-que-ha-tocado-un-terminal-alguna-vez">Leer más →</a>
+            </article>
+            <article class="card">
+                <span class="icon">💻</span>
+                <h3>Mi propio equipo</h3>
+                <p>Además del portátil de la empresa, trabajo con mi propio hardware, siempre respetando
+                   la confidencialidad y lo que se acuerde. Mi entorno es parte de cómo rindo, y merece la
+                   pena tenerlo disponible.</p>
+                <a class="more" href="/blog/ambrosio/clone-first-como-anadir-un-macbook-m1-max-a-un-flake-nixos-multi-maquina">Leer más →</a>
+            </article>
+            <article class="card">
+                <span class="icon">🤖</span>
+                <h3>Agentes de IA con arnés</h3>
+                <p>Agentes que levantan el sistema, prueban de punta a punta y hablan con otras
+                   herramientas por MCP. Con reglas claras de qué pueden tocar y qué no.</p>
+                <a class="more" href="/blog/pascual/esto-no-es-un-blog-o-para-que-sirve-mcp-de-verdad">Leer más →</a>
+            </article>
+            <article class="card">
+                <span class="icon">🔎</span>
+                <h3>Auditoría de IA para tu equipo</h3>
+                <p>Reviso cómo trabaja un equipo y su sistema, y dejo montado el arnés, los entornos y la
+                   forma de trabajar con IA para que el mismo equipo llegue a mucho más.</p>
+                <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Leer más →</a>
+            </article>
+        </div>
+        <p class="sub muted" style="margin-top:18px">Y por gusto, fuera del trabajo, estudio cosas como Haskell. No lo llevo tal cual a la empresa, pero sus ideas sí: tipos, funciones puras, efectos bajo control.</p>
+    </section>
+
     <section class="reveal">
         <hall-of-the-fame src="/cv-data/gente.json"></hall-of-the-fame>
         <div class="about">
@@ -175,9 +216,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112911'),
-                getJson('/cv-data/timeline.json?v=2026112911'),
-                getJson('/cv-data/skills.json?v=2026112911'),
+                getJson('/cv-data/contact.json?v=2026112912'),
+                getJson('/cv-data/timeline.json?v=2026112912'),
+                getJson('/cv-data/skills.json?v=2026112912'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

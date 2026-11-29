@@ -303,9 +303,9 @@
 
     async function load() {
       const [contact, skills, timeline] = await Promise.all([
-        fetch("/html/cv-data/contact.json?v=2026112911").then(r => r.json()),
-        fetch("/html/cv-data/skills.json?v=2026112911").then(r => r.json()),
-        fetch("/html/cv-data/timeline.json?v=2026112911").then(r => r.json()),
+        fetch("/html/cv-data/contact.json?v=2026112912").then(r => r.json()),
+        fetch("/html/cv-data/skills.json?v=2026112912").then(r => r.json()),
+        fetch("/html/cv-data/timeline.json?v=2026112912").then(r => r.json()),
       ]);
 
       document.getElementById("name").textContent = contact.name;
