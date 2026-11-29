@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112908';
+import '../molecule/PortfolioHero.js?v=2026112909';
 import '../molecule/ProjectCard.js';
 import '../molecule/ExperienceList.js';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112908';
-import '../molecule/RecruiterCorner.js?v=2026112908';
+import '../molecule/AboutThisPortfolio.js?v=2026112909';
+import '../molecule/RecruiterCorner.js?v=2026112909';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -175,9 +175,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json'),
-                getJson('/cv-data/timeline.json'),
-                getJson('/cv-data/skills.json'),
+                getJson('/cv-data/contact.json?v=2026112909'),
+                getJson('/cv-data/timeline.json?v=2026112909'),
+                getJson('/cv-data/skills.json?v=2026112909'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {
