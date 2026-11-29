@@ -459,8 +459,8 @@ class BlogAuthorPostController implements HttpRequestHandler
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script type="module" src="/js/atomic/molecule/McpConnect.js"></script>
 <mcp-connect></mcp-connect>
-<script type="module" src="/js/atomic/organism/ChatBox.js?v=2"></script>
-<chat-box group="cohete-blog"></chat-box>
+<script type="module" src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.3.0/src/pm-chat.js"></script>
+<pm-chat floating heading="Chat del blog"></pm-chat>
 </body>
 </html>
 HTML;
