@@ -46,6 +46,7 @@ const own = sheet(`
     .grid { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
     .card h3 { font-size: 17px; margin-bottom: 6px; }
     .card p + p { margin-top: 6px; }
+    a.more { display: inline-block; margin-top: 8px; font-weight: 600; }
     b { color: var(--pm-strong); }
     .audit {
         margin-top: 14px; border-color: var(--pm-pop);
@@ -74,12 +75,14 @@ const tpl = template(`
                     <p>Una metodología para trabajar con <b>IA con red debajo</b>: arnés de pruebas de punta
                        a punta (Gherkin, Behat, Playwright), sea legacy o greenfield. Y <b>formo al equipo</b>
                        en ella: el mismo equipo llega a mucho más.</p>
+                    <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Leer más →</a>
                 </section>
                 <section class="card">
                     <h3>🛠️ Cómo trabajo</h3>
                     <p>Linux y <b>Nix</b> en todas mis máquinas: entornos reproducibles, nada a mano.
                        Tests primero, código simple y criterio antes que moda.</p>
                     <p>Programo por gusto desde que hice la comunión. Sigue siendo mi hobby.</p>
+                    <a class="more" href="/blog/pascual/nix-sin-dolor-que-va-donde-y-por-que">Leer más →</a>
                 </section>
                 <section class="card">
                     <h3>🏠 Modalidad</h3>
@@ -93,6 +96,7 @@ const tpl = template(`
                 <h3>🔎 Y si tu legacy da miedo</h3>
                 <p>También hago <b>auditorías</b>: reviso el sistema y te digo qué arnés necesita para que
                    tu equipo (y la IA) puedan trabajar sobre él sin miedo.</p>
+                    <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Leer más →</a>
             </section>
 
             <nav class="ctas">

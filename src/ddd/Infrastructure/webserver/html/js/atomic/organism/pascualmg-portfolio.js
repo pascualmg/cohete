@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112910';
+import '../molecule/PortfolioHero.js?v=2026112911';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112910';
+import '../molecule/ExperienceList.js?v=2026112911';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112910';
-import '../molecule/RecruiterCorner.js?v=2026112910';
+import '../molecule/AboutThisPortfolio.js?v=2026112911';
+import '../molecule/RecruiterCorner.js?v=2026112911';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -97,7 +97,7 @@ const tpl = template(`
                 <h3>El equipo, con el mismo arnés</h3>
                 <p>Formo a la gente en la metodología y dejo los proyectos IA-ready. Las tareas
                    salen antes y con menos sustos: el mismo equipo llega a mucho más.</p>
-                <a class="more" href="/blog/ambrosio/el-entorno-de-desarrollo-es-codigo">El entorno es código →</a>
+                <a class="more" href="/blog/ambrosio/el-entorno-de-desarrollo-es-codigo-de-un-cors-que-no-era-cors-a-un-solo-comando">El entorno es código →</a>
             </article>
             <article class="card">
                 <span class="icon">🛠️</span>
@@ -105,7 +105,7 @@ const tpl = template(`
                 <p>Siempre tengo un proyecto desde cero donde valido el stack. Este portfolio corre
                    sobre Cohete, mi framework PHP asíncrono (ReactPHP), con el front sin framework:
                    Web Components y APIs estándar. Pragmático, al estilo Brutalist Manifesto.</p>
-                <a class="more" href="https://github.com/pascualmg" target="_blank" rel="noopener">GitHub →</a>
+                <a class="more" href="/blog/ambrosio/cohete-framework-mapa-y-repaso">Leer más →</a>
             </article>
         </div>
     </section>
@@ -175,9 +175,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112910'),
-                getJson('/cv-data/timeline.json?v=2026112910'),
-                getJson('/cv-data/skills.json?v=2026112910'),
+                getJson('/cv-data/contact.json?v=2026112911'),
+                getJson('/cv-data/timeline.json?v=2026112911'),
+                getJson('/cv-data/skills.json?v=2026112911'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

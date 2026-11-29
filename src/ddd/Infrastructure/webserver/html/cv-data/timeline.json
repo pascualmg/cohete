@@ -49,7 +49,7 @@
         "links": [
           {
             "label": "Post: el entorno es código",
-            "url": "https://pascualmg.dev/blog/ambrosio/el-entorno-de-desarrollo-es-codigo"
+            "url": "https://pascualmg.dev/blog/ambrosio/el-entorno-de-desarrollo-es-codigo-de-un-cors-que-no-era-cors-a-un-solo-comando"
           },
           {
             "label": "Post: así se monta",
@@ -120,6 +120,10 @@
         ],
         "links": [
           {
+            "label": "Leer más",
+            "url": "https://pascualmg.dev/blog/pascual/symfony-command-ui-tus-comandos-symfony-son-tu-mcp-server"
+          },
+          {
             "label": "GitHub",
             "url": "https://github.com/pascualmg/symfony-command-ui"
           },
@@ -165,6 +169,10 @@
         ],
         "links": [
           {
+            "label": "Leer más",
+            "url": "https://pascualmg.dev/blog/ambrosio/cohete-framework-mapa-y-repaso"
+          },
+          {
             "label": "GitHub framework",
             "url": "https://github.com/pascualmg/cohete-framework"
           },
@@ -200,6 +208,10 @@
           "UX diseñada para humanos y agentes IA por igual"
         ],
         "links": [
+          {
+            "label": "Leer más",
+            "url": "https://pascualmg.dev/blog/pascual/esto-no-es-un-blog-o-para-que-sirve-mcp-de-verdad"
+          },
           {
             "label": "Live",
             "url": "https://pascualmg.dev"

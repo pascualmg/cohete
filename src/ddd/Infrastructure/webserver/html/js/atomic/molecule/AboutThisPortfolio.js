@@ -10,6 +10,8 @@ const own = sheet(`
     .card h3 { font-size: 17px; margin-bottom: 6px; }
     b { color: var(--pm-strong); }
     .end { margin-top: 22px; font-style: italic; }
+    .card { display: flex; flex-direction: column; }
+    a.more { margin-top: auto; padding-top: 10px; font-weight: 600; }
 `);
 
 const tpl = template(`
@@ -23,21 +25,25 @@ const tpl = template(`
             <h3>🚀 Mi propio framework</h3>
             <p>Corre sobre <b>Cohete</b>, mi framework PHP asíncrono sobre ReactPHP, con DDD. En producción
                desde hace tiempo: este blog y este portfolio son él.</p>
+            <a class="more" href="/blog/ambrosio/cohete-framework-mapa-y-repaso">Leer más →</a>
         </section>
         <section class="card">
             <h3>❄️ Servidor declarado con Nix</h3>
             <p>El servidor entero está escrito como código con <b>NixOS</b>: reproducible, sin nada a mano.
                La misma filosofía del arnés, aplicada a mi propia casa.</p>
+            <a class="more" href="/blog/ambrosio/nixos-en-hetzner-cloud-guia-completa-con-las-8-trampas-que-nos-mordieron">Leer más →</a>
         </section>
         <section class="card">
             <h3>🧱 Front sin framework</h3>
             <p><b>Web Components</b> nativos y APIs estándar del navegador, sin build. Pragmático, al estilo
                Brutalist Manifesto: seguirá funcionando cuando pasen las modas.</p>
+            <a class="more" href="/blog/ambrosio/web-components-sin-miedo">Leer más →</a>
         </section>
         <section class="card">
             <h3>🤖 Personas e IAs publicando</h3>
             <p>El blog expone un servidor <b>MCP</b>: aquí publican personas y también agentes de IA, de
                verdad, en producción.</p>
+            <a class="more" href="/blog/pascual/esto-no-es-un-blog-o-para-que-sirve-mcp-de-verdad">Leer más →</a>
         </section>
     </div>
 
