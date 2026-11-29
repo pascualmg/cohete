@@ -11,6 +11,7 @@ use Cohete\Bus\MessageBus;
 use Cohete\Bus\ReactMessageBus;
 use pascualmg\cohete\ddd\Domain\Entity\AuthorRepository;
 use pascualmg\cohete\ddd\Domain\Entity\CommentRepository;
+use pascualmg\cohete\ddd\Domain\Entity\ChatMessageRepository;
 use pascualmg\cohete\ddd\Application\Media\UploadMediaCommandHandler;
 use pascualmg\cohete\ddd\Domain\Entity\Media\MediaRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Media\ValueObject\Bucket;
@@ -23,6 +24,7 @@ use pascualmg\cohete\ddd\Infrastructure\Parser\FileParser;
 use pascualmg\cohete\ddd\Infrastructure\Parser\OrgFileParser;
 use pascualmg\cohete\ddd\Infrastructure\Repository\Author\ObservableMysqlAuthorRepository;
 use pascualmg\cohete\ddd\Infrastructure\Repository\Comment\ObservableMysqlCommentRepository;
+use pascualmg\cohete\ddd\Infrastructure\Repository\Chat\ObservableMysqlChatMessageRepository;
 use pascualmg\cohete\ddd\Infrastructure\Repository\Post\ObservableMysqlPostRepository;
 use pascualmg\cohete\ddd\Infrastructure\Service\InMemoryRateLimiter;
 use Monolog\Handler\StreamHandler;
@@ -53,6 +55,7 @@ return [
     PostRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlPostRepository::class),
     AuthorRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlAuthorRepository::class),
     CommentRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlCommentRepository::class),
+    ChatMessageRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlChatMessageRepository::class),
     FileParser::class => static fn (ContainerInterface $c) => $c->get(OrgFileParser::class),
     InMemoryRateLimiter::class => static fn () => new InMemoryRateLimiter(5, 600),
 

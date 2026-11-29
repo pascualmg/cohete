@@ -14,8 +14,8 @@ class WebSocketServer
         string $host,
         int    $port,
         LoopInterface $loop,
+        Chat $chat,
     ): void {
-        $chat = new Chat();
         $wsServer = new WsServer($chat);
         $httpServer = new HttpServer($wsServer);
 

@@ -9,6 +9,7 @@ use Cohete\Container\ContainerFactory;
 use Cohete\HttpServer\Kernel;
 use Cohete\HttpServer\ReactHttpServer;
 use Dotenv\Dotenv;
+use pascualmg\cohete\ddd\Infrastructure\WebSocket\Chat;
 use pascualmg\cohete\ddd\Infrastructure\WebSocket\WebSocketServer;
 use Psr\Log\LoggerInterface;
 use React\EventLoop\Loop;
@@ -74,6 +75,7 @@ WebSocketServer::init(
     $_ENV['HTTP_SERVER_HOST'],
     8001,
     $loop,
+    $container->get(Chat::class),
 );
 
 $loop->run();
