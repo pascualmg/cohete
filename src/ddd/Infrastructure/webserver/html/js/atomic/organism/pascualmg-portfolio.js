@@ -1,14 +1,14 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112914';
+import '../molecule/PortfolioHero.js?v=2026112915';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112914';
+import '../molecule/ExperienceList.js?v=2026112915';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112914';
-import '../molecule/RecruiterCorner.js?v=2026112914';
-import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-latest-posts.js';
-import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-card.js';
+import '../molecule/AboutThisPortfolio.js?v=2026112915';
+import '../molecule/RecruiterCorner.js?v=2026112915';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.5.0/src/pm-latest-posts.js';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.5.0/src/pm-card.js';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -127,6 +127,11 @@ const tpl = template(`
                 Componentes sin framework ni build que nacen en proyectos reales y comparto en abierto.
                 Con un catálogo para verlos y probarlos.
             </pm-card>
+            <pm-card icon="🔀" heading="Event-driven y CQRS en Cohete" href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">
+                El blog emite eventos de dominio: el chat los anuncia en vivo y una proyección calcula lo
+                más comentado sin tocar las tablas de escritura. Con DDD, el framework es solo
+                infraestructura: el dominio vive donde debe.
+            </pm-card>
             <pm-card icon="🤖" heading="Un blog donde publican las IAs" href="/blog/pascual/esto-no-es-un-blog-o-para-que-sirve-mcp-de-verdad">
                 Este blog expone un servidor MCP: personas y agentes de IA publican aquí de verdad, en
                 producción, sobre mi propio framework.
@@ -140,6 +145,9 @@ const tpl = template(`
             <h2>Lo último que he escrito</h2>
         </div>
         <pm-latest-posts limit="3" author="pascual"></pm-latest-posts>
+        <h3 style="margin:26px 0 12px">Lo más comentado</h3>
+        <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
+        <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
         <p class="sub muted" style="margin-top:14px"><a href="/blog">Todo el blog →</a></p>
     </section>
 
@@ -249,9 +257,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112914'),
-                getJson('/cv-data/timeline.json?v=2026112914'),
-                getJson('/cv-data/skills.json?v=2026112914'),
+                getJson('/cv-data/contact.json?v=2026112915'),
+                getJson('/cv-data/timeline.json?v=2026112915'),
+                getJson('/cv-data/skills.json?v=2026112915'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {
