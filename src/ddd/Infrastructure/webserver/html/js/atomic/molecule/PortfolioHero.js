@@ -38,7 +38,7 @@ const own = sheet(`
 
 const tpl = template(`
     <header class="hero">
-        <p class="eyebrow">Team Lead · Backend · IA aplicada</p>
+        <p class="eyebrow">Legacy o greenfield · IA con arnés</p>
         <h1></h1>
         <p class="title"></p>
         <p class="lead">

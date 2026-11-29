@@ -61,7 +61,7 @@ const tpl = template(`
             <button class="close" type="button" aria-label="Cerrar">×</button>
             <p class="eyebrow">Para reclutadores · lo esencial en 30 segundos</p>
             <h2>Hola. Esto es lo que necesitas saber.</h2>
-            <p class="lead">Desarrollador senior backend (PHP/Symfony, DDD) con más de 13 años de oficio,
+            <p class="lead"><b>AI Full Stack Senior Developer</b> (PHP/Symfony, DDD, JS) con más de 13 años de oficio,
                hoy <b>Team Lead</b>. Saco tareas, lidero técnicamente y traigo <b>mi propia metodología
                y mis propias herramientas</b> para que el equipo entero rinda más. Disfruto igual
                domando un legacy que arrancando un <b>greenfield</b> desde cero.</p>
