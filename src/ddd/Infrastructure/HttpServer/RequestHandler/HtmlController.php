@@ -43,9 +43,17 @@ class HtmlController implements HttpRequestHandler, StatusCodeInterface
         );
 
 
+        $mime = $this->getMimeType($filename);
+        // Las paginas HTML no se cachean: son las que llevan el ?v= de los modulos, y si el movil
+        // guarda una vieja, sigue pidiendo los JS viejos aunque hayamos desplegado.
+        $headers = ['Content-Type' => $mime];
+        if (str_starts_with($mime, 'text/html')) {
+            $headers['Cache-Control'] = 'no-cache';
+        }
+
         return new Response(
             self::STATUS_OK,
-            ['Content-Type' => $this->getMimeType($filename) ],
+            $headers,
             $html->pipe($foo)
         );
     }
