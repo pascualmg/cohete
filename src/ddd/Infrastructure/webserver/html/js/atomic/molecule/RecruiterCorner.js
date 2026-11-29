@@ -53,6 +53,7 @@ const own = sheet(`
         background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--pm-pop) 18%, transparent), transparent 60%), var(--pm-surface);
     }
     .ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .panel > .eyebrow { padding-right: 48px; }
     .quick { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 `);
 
