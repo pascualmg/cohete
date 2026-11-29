@@ -12,6 +12,7 @@ final class CreateChatMessage extends AbstractMigration
             'CREATE TABLE IF NOT EXISTS chat_message ('
             . ' id CHAR(36) NOT NULL PRIMARY KEY,'
             . ' sender CHAR(36) NOT NULL,'
+            . " name VARCHAR(30) NOT NULL DEFAULT 'Anónimo',"
             . ' body TEXT NOT NULL,'
             . ' created_at DATETIME NOT NULL,'
             . ' INDEX idx_chat_message_created_at (created_at)'

@@ -11,7 +11,7 @@ use Ratchet\ConnectionInterface;
 use Ratchet\MessageComponentInterface;
 
 /**
- * El chat en tiempo real del blog. Anónimo y persistente:
+ * El chat en tiempo real del blog. Persistente y sin registro (cada cual se pone el nombre que quiera):
  *  - al conectar, te llegan los últimos mensajes (con `history: true`);
  *  - cada mensaje se guarda y se reparte al resto de conectados.
  * Si la base de datos falla, el chat sigue funcionando en vivo (solo se pierde la memoria).
@@ -56,10 +56,12 @@ class Chat implements MessageComponentInterface
 
     public function onMessage(ConnectionInterface $from, $msg): void
     {
+        [$name, $body] = self::parse((string) $msg);
         $message = ChatMessage::write(
             Uuid::uuid4()->toString(),
             $this->connectionPool->getUuid($from)->toString(),
-            (string) $msg,
+            $name,
+            $body,
         );
         if ($message === null) {
             return;
@@ -71,5 +73,18 @@ class Chat implements MessageComponentInterface
             null,
             fn (\Throwable $e) => $this->logger->error('chat: no se pudo guardar un mensaje', ExceptionTo::arrayWithShortTrace($e))
         );
+    }
+
+    /**
+     * Lo que manda el cliente: JSON {"name": "...", "msg": "..."} o, en clientes viejos, el texto tal cual.
+     * @return array{0: string, 1: string} [nombre, texto]
+     */
+    private static function parse(string $raw): array
+    {
+        $data = json_decode($raw, true);
+        if (is_array($data) && isset($data['msg']) && is_string($data['msg'])) {
+            return [is_string($data['name'] ?? null) ? $data['name'] : '', $data['msg']];
+        }
+        return ['', $raw];
     }
 }
