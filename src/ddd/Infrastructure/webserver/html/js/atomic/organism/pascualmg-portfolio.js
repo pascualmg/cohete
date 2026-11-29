@@ -1,13 +1,14 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112921';
+import '../molecule/PortfolioHero.js?v=2026112922';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112921';
+import '../molecule/ExperienceList.js?v=2026112922';
 import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112921';
-import '../molecule/RecruiterCorner.js?v=2026112921';
+import '../molecule/AboutThisPortfolio.js?v=2026112922';
+import '../molecule/RecruiterCorner.js?v=2026112922';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.0/src/pm-repos.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-modal.js';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
@@ -73,7 +74,7 @@ const tpl = template(`
     <recruiter-corner></recruiter-corner>
 
     <section class="reveal" style="margin-top:28px">
-        <pm-faces src="/cv-data/gente.json?v=2026112921" heading="Hall of the fame"></pm-faces>
+        <pm-faces src="/cv-data/gente.json?v=2026112922" heading="Hall of the fame"></pm-faces>
     </section>
 
     <section class="focus reveal">
@@ -148,7 +149,7 @@ const tpl = template(`
             <p class="eyebrow">Del blog</p>
             <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112921" limit="6"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112922" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
@@ -163,6 +164,7 @@ const tpl = template(`
             <p class="sub muted">Publicados, en producción y con gente usándolos.</p>
         </div>
         <div class="grid projects"></div>
+        <pm-repos user="pascualmg" limit="6" only="cohete-framework,web-components,claude-doom,zellij-pro,hhkb-ultimate,pensando-en-haskell" heading="Más en mi GitHub" style="display:block;margin-top:28px"></pm-repos>
     </section>
 
     <section class="reveal">
@@ -261,9 +263,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112921'),
-                getJson('/cv-data/timeline.json?v=2026112921'),
-                getJson('/cv-data/skills.json?v=2026112921'),
+                getJson('/cv-data/contact.json?v=2026112922'),
+                getJson('/cv-data/timeline.json?v=2026112922'),
+                getJson('/cv-data/skills.json?v=2026112922'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {
