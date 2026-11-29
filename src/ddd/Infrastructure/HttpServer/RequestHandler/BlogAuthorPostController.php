@@ -261,7 +261,7 @@ class BlogAuthorPostController implements HttpRequestHandler
             <div class="meta">
                 <span data-date="{$dateRaw}">{$date}</span>
             </div>
-            <pm-reader for="article .content"></pm-reader>
+            <pm-reader for="article .content" headings="h1, h2"></pm-reader>
         </header>
         <div class="content">
             {$body}
@@ -319,9 +319,9 @@ class BlogAuthorPostController implements HttpRequestHandler
     <theme-toggler></theme-toggler>
     <script type="module">
         import '/js/atomic/organism/ThemeToogler.js?v=2026112921';
-        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-latest-posts.js';
-        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-reader.js';
-        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-share.js';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.2/src/pm-latest-posts.js';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.2/src/pm-reader.js';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.2/src/pm-share.js';
     </script>
     <script type="module">
         import { t, applyTranslations, formatDate } from '/js/i18n.js';
