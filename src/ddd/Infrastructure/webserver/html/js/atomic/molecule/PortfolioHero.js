@@ -21,6 +21,7 @@ const own = sheet(`
         color: var(--pm-strong);
     }
     .title { font-size: clamp(16px, 2.2vw, 20px); color: var(--pm-accent); font-weight: 600; }
+    .lead + .lead { margin-top: 12px; }
     .lead { margin-top: 18px; max-width: 60ch; font-size: clamp(16px, 2vw, 19px); }
     .lead strong { color: var(--pm-strong); }
     .prompt {
@@ -42,11 +43,14 @@ const tpl = template(`
         <h1></h1>
         <p class="title"></p>
         <p class="lead">
-            Llego a tu <strong>legacy</strong>, le pongo un <strong>arnés</strong> (todo el sistema
-            en local con un comando) y monto encima una forma de trabajar donde <strong>negocio
-            define en Gherkin</strong>, la <strong>IA implementa y prueba</strong> de punta a punta
-            y tú sigues al mando. Y formo al equipo para que trabaje así.
-            Más de 13 años de PHP/Symfony y DDD, <strong>diez de ellos en PcComponentes</strong>.
+            Programo desde niño, desde que teclear en <strong>GW-BASIC</strong> era pura magia. Acabé
+            ganándome la vida con ello y sigo con las mismas ganas de aprender y de hacerlo mejor:
+            de aquel BASIC a <strong>Haskell</strong>, pasando por todo el stack web.
+        </p>
+        <p class="lead">
+            Hoy pongo la <strong>IA a trabajar con red debajo</strong>: le pongo un arnés al legacy,
+            negocio define en Gherkin y la IA implementa y prueba de punta a punta, contigo al mando.
+            Y formo al equipo para que trabaje así.
         </p>
         <code class="prompt">nix run .#dev -- full</code>
         <nav class="ctas">
