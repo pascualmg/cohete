@@ -1,12 +1,13 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112912';
+import '../molecule/PortfolioHero.js?v=2026112913';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112912';
+import '../molecule/ExperienceList.js?v=2026112913';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112912';
-import '../molecule/RecruiterCorner.js?v=2026112912';
+import '../molecule/AboutThisPortfolio.js?v=2026112913';
+import '../molecule/RecruiterCorner.js?v=2026112913';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-latest-posts.js';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -108,6 +109,15 @@ const tpl = template(`
                 <a class="more" href="/blog/ambrosio/cohete-framework-mapa-y-repaso">Leer más →</a>
             </article>
         </div>
+    </section>
+
+    <section class="reveal">
+        <div class="head">
+            <p class="eyebrow">Del blog</p>
+            <h2>Lo último que he escrito</h2>
+        </div>
+        <pm-latest-posts limit="3" author="pascual"></pm-latest-posts>
+        <p class="sub muted" style="margin-top:14px"><a href="/blog">Todo el blog →</a></p>
     </section>
 
     <section class="reveal">
@@ -216,9 +226,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112912'),
-                getJson('/cv-data/timeline.json?v=2026112912'),
-                getJson('/cv-data/skills.json?v=2026112912'),
+                getJson('/cv-data/contact.json?v=2026112913'),
+                getJson('/cv-data/timeline.json?v=2026112913'),
+                getJson('/cv-data/skills.json?v=2026112913'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {

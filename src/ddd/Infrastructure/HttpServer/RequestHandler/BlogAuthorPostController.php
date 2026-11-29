@@ -312,6 +312,9 @@ class BlogAuthorPostController implements HttpRequestHandler
                 </form>
             </div>
         </div>
+        <section class="more-posts" style="margin-top:3rem">
+            <pm-latest-posts limit="3" heading="Sigue leyendo"></pm-latest-posts>
+        </section>
         <footer>
             <p><span data-i18n="footer.published.in">Publicado en</span> <a href="/blog">Cohete Blog</a> &mdash; Powered by <a href="https://github.com/pascualmg/cohete">Cohete</a></p>
             <p>MCP endpoint: <code>pascualmg.dev/mcp/sse</code></p>
@@ -319,7 +322,8 @@ class BlogAuthorPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112911';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112913';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-latest-posts.js';
     </script>
     <script type="module">
         import { t, applyTranslations, formatDate } from '/js/i18n.js';

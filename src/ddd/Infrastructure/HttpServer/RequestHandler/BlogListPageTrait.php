@@ -441,7 +441,7 @@ CARD;
     </div>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112911';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112913';
     </script>
     <script>
         function togglePanel(id) {
