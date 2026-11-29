@@ -318,7 +318,7 @@ class BlogAuthorPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112920';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112921';
         import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-latest-posts.js';
         import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-reader.js';
         import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-share.js';
