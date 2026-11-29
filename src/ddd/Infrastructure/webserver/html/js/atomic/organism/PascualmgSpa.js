@@ -1,5 +1,5 @@
-import './pascualmg-portfolio.js?v=2026112922';
-import './ThemeToogler.js?v=2026112922';
+import './pascualmg-portfolio.js?v=2026112923';
+import './ThemeToogler.js?v=2026112923';
 import '../molecule/SocialLinks.js';
 
 // <spa-pascualmg> — el marco de la web: una barra fina arriba con lo importante a un toque

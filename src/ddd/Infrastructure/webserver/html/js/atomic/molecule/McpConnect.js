@@ -81,6 +81,12 @@ class McpConnect extends HTMLElement {
     }
 
     connectedCallback() {
+        // La página del blog tiene un reset "* { margin:0; padding:0 }" que, al venir de fuera,
+        // gana a :host. Las medidas de la caja van en línea para que nada las pise.
+        Object.assign(this.style, {
+            display: 'block', boxSizing: 'border-box', width: 'min(800px, calc(100% - 32px))',
+            margin: '2.5rem auto', padding: 'clamp(18px, 4vw, 28px)',
+        });
         const $ = (s) => this.shadowRoot.querySelector(s);
         const show = (id) => {
             const c = CLIENTS.find(x => x.id === id) || CLIENTS[0];
