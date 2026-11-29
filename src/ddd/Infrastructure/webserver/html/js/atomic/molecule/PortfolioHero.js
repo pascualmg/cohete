@@ -46,7 +46,7 @@ const tpl = template(`
             en local con un comando) y monto encima una forma de trabajar donde <strong>negocio
             define en Gherkin</strong>, la <strong>IA implementa y prueba</strong> de punta a punta
             y tú sigues al mando. Y formo al equipo para que trabaje así.
-            Más de 13 años de PHP/Symfony, DDD y criterio de la vieja escuela.
+            Más de 13 años de PHP/Symfony y DDD, <strong>diez de ellos en PcComponentes</strong>.
         </p>
         <code class="prompt">nix run .#dev -- full</code>
         <nav class="ctas">

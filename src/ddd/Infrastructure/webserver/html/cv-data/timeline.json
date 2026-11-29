@@ -236,7 +236,7 @@
   },
   {
     "company": "PcComponentes",
-    "position": "Software Engineer",
+    "position": "Software Engineer · 10 años en uno de los mayores ecommerce de tecnología de España",
     "startDate": "2013-01-05",
     "endDate": "2023-05-23",
     "projects": [
@@ -286,6 +286,7 @@
           "React"
         ]
       }
-    ]
+    ],
+    "destacado": true
   }
 ]

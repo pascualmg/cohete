@@ -103,7 +103,7 @@ class ExperienceList extends HTMLElement {
             frag.querySelector('.company').textContent = job.company;
             frag.querySelector('.position').textContent = job.position;
             frag.querySelector('.period').textContent = `${fmtMonth(job.startDate)} — ${fmtMonth(job.endDate)}`;
-            if (i === 0) frag.querySelector('details').open = true;
+            if (i === 0 || job.destacado) frag.querySelector('details').open = true;
             frag.querySelector('.projects').append(...job.projects.map(renderProject));
             tray.append(frag);
         });
