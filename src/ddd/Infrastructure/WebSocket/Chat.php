@@ -75,6 +75,16 @@ class Chat implements MessageComponentInterface
         );
     }
 
+    /** Cuenta algo en el chat en nombre del sistema: lo ven todos los conectados y queda en el historial. */
+    public function announce(ChatMessage $message): void
+    {
+        $this->connectionPool->sendToAll($message->jsonSerialize());
+        $this->messages->save($message)->then(
+            null,
+            fn (\Throwable $e) => $this->logger->error('chat: no se pudo guardar un aviso', ExceptionTo::arrayWithShortTrace($e))
+        );
+    }
+
     /**
      * Lo que manda el cliente: JSON {"name": "...", "msg": "..."} o, en clientes viejos, el texto tal cual.
      * @return array{0: string, 1: string} [nombre, texto]

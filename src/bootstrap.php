@@ -10,6 +10,7 @@ use Cohete\HttpServer\Kernel;
 use Cohete\HttpServer\ReactHttpServer;
 use Dotenv\Dotenv;
 use pascualmg\cohete\ddd\Infrastructure\WebSocket\Chat;
+use pascualmg\cohete\ddd\Infrastructure\WebSocket\DomainEventsToChat;
 use pascualmg\cohete\ddd\Infrastructure\WebSocket\WebSocketServer;
 use Psr\Log\LoggerInterface;
 use React\EventLoop\Loop;
@@ -77,5 +78,8 @@ WebSocketServer::init(
     $loop,
     $container->get(Chat::class),
 );
+
+// El blog se cuenta solo: los eventos de dominio (post publicado, comentario) salen en el chat.
+$container->get(DomainEventsToChat::class)->listenTo($bus);
 
 $loop->run();

@@ -707,7 +707,7 @@ CARD;
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script type="module" src="/js/atomic/molecule/McpConnect.js"></script>
 <mcp-connect></mcp-connect>
-<script type="module" src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.3.0/src/pm-chat.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.4.0/src/pm-chat.js"></script>
 <pm-chat floating heading="Chat del blog"></pm-chat>
 </body>
 </html>

@@ -13,6 +13,7 @@ final class ChatMessage implements \JsonSerializable
     public const MAX_LENGTH = 1000;
     public const MAX_NAME = 30;
     public const ANONYMOUS = 'Anónimo';
+    public const SYSTEM = 'system';
 
     private function __construct(
         public readonly string $id,
@@ -20,6 +21,7 @@ final class ChatMessage implements \JsonSerializable
         public readonly string $name,
         public readonly string $body,
         public readonly \DateTimeImmutable $createdAt,
+        public readonly ?string $url = null,
     ) {
     }
 
@@ -33,9 +35,20 @@ final class ChatMessage implements \JsonSerializable
         return new self($id, $sender, self::cleanName($name), $body, new \DateTimeImmutable());
     }
 
-    public static function fromPrimitives(string $id, string $sender, ?string $name, string $body, string $createdAt): self
+    /** Aviso del propio sistema (un evento de dominio contado en el chat), con enlace opcional. */
+    public static function announce(string $id, string $text, ?string $url = null): self
     {
-        return new self($id, $sender, self::cleanName($name ?? ''), $body, new \DateTimeImmutable($createdAt));
+        return new self($id, self::SYSTEM, 'Cohete', mb_substr($text, 0, self::MAX_LENGTH), new \DateTimeImmutable(), $url);
+    }
+
+    public static function fromPrimitives(string $id, string $sender, ?string $name, string $body, string $createdAt, ?string $url = null): self
+    {
+        return new self($id, $sender, self::cleanName($name ?? ''), $body, new \DateTimeImmutable($createdAt), $url);
+    }
+
+    public function isSystem(): bool
+    {
+        return $this->sender === self::SYSTEM;
     }
 
     /** Sin nombre (o con uno de puro espacio) eres Anónimo; los nombres largos se recortan. */
@@ -53,6 +66,6 @@ final class ChatMessage implements \JsonSerializable
             'uuid' => $this->sender,
             'name' => $this->name,
             'at' => $this->createdAt->format(\DateTimeInterface::ATOM),
-        ];
+        ] + ($this->isSystem() ? ['system' => true] : []) + ($this->url !== null ? ['url' => $this->url] : []);
     }
 }

@@ -18,6 +18,7 @@ class ObservableMysqlChatMessageRepository implements ChatMessageRepository
         sender CHAR(36) NOT NULL,
         name VARCHAR(30) NOT NULL DEFAULT \'Anónimo\',
         body TEXT NOT NULL,
+        url VARCHAR(500) NULL,
         created_at DATETIME NOT NULL,
         INDEX idx_chat_message_created_at (created_at)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
@@ -29,27 +30,37 @@ class ObservableMysqlChatMessageRepository implements ChatMessageRepository
     ) {
     }
 
-    // Tablas creadas antes de que existieran los nombres: se les añade la columna. MySQL no tiene
-    // ADD COLUMN IF NOT EXISTS, así que el error 1060 (columna duplicada) significa "ya estaba".
-    private const ADD_NAME = "ALTER TABLE chat_message ADD COLUMN name VARCHAR(30) NOT NULL DEFAULT 'Anónimo' AFTER sender";
+    // Columnas añadidas después de crear la tabla. MySQL no tiene ADD COLUMN IF NOT EXISTS, así
+    // que el error 1060 (columna duplicada) significa "ya estaba" y se ignora.
+    private const ALTERS = [
+        "ALTER TABLE chat_message ADD COLUMN name VARCHAR(30) NOT NULL DEFAULT 'Anónimo' AFTER sender",
+        "ALTER TABLE chat_message ADD COLUMN url VARCHAR(500) NULL AFTER body",
+    ];
 
     private function ready(): PromiseInterface
     {
-        return $this->ready ??= $this->mysqlClient->query(self::SCHEMA)
-            ->then(fn () => $this->mysqlClient->query(self::ADD_NAME))
-            ->then(null, function (\Throwable $e) {
+        if ($this->ready !== null) {
+            return $this->ready;
+        }
+        $p = $this->mysqlClient->query(self::SCHEMA);
+        foreach (self::ALTERS as $alter) {
+            $p = $p->then(fn () => $this->mysqlClient->query($alter)->then(null, function (\Throwable $e) {
                 if ($e->getCode() !== 1060) {
-                    $this->ready = null;   // que lo reintente la próxima vez
                     throw $e;
                 }
-            });
+            }));
+        }
+        return $this->ready = $p->then(null, function (\Throwable $e) {
+            $this->ready = null;   // que lo reintente la próxima vez
+            throw $e;
+        });
     }
 
     public function save(ChatMessage $message): PromiseInterface
     {
         return $this->ready()->then(fn () => $this->mysqlClient->query(
-            'INSERT INTO chat_message (id, sender, name, body, created_at) VALUES (?, ?, ?, ?, ?)',
-            [$message->id, $message->sender, $message->name, $message->body, $message->createdAt->format('Y-m-d H:i:s')]
+            'INSERT INTO chat_message (id, sender, name, body, url, created_at) VALUES (?, ?, ?, ?, ?, ?)',
+            [$message->id, $message->sender, $message->name, $message->body, $message->url, $message->createdAt->format('Y-m-d H:i:s')]
         ))->then(fn (MysqlResult $result): bool => $result->affectedRows > 0);
     }
 
@@ -63,7 +74,7 @@ class ObservableMysqlChatMessageRepository implements ChatMessageRepository
             ))
         )->map(
             fn (MysqlResult $result) => array_map(
-                fn (array $row) => ChatMessage::fromPrimitives($row['id'], $row['sender'], $row['name'] ?? null, $row['body'], $row['created_at']),
+                fn (array $row) => ChatMessage::fromPrimitives($row['id'], $row['sender'], $row['name'] ?? null, $row['body'], $row['created_at'], $row['url'] ?? null),
                 $result->resultRows
             )
         )->toPromise();
