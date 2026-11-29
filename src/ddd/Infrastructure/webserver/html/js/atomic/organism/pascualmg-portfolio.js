@@ -1,11 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=20261129';
+import '../molecule/PortfolioHero.js?v=2026112902';
 import '../molecule/ProjectCard.js';
 import '../molecule/ExperienceList.js';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
 import '../molecule/AboutThisPortfolio.js';
+import '../molecule/RecruiterCorner.js?v=2026112902';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -67,6 +68,7 @@ const own = sheet(`
 
 const tpl = template(`
     <portfolio-hero></portfolio-hero>
+    <recruiter-corner></recruiter-corner>
 
     <section class="focus reveal">
         <div class="head">
@@ -77,10 +79,10 @@ const tpl = template(`
         <div class="grid">
             <article class="card star">
                 <span class="icon">🧗</span>
-                <h3>autonix: el arnés, primero</h3>
+                <h3>El arnés, primero</h3>
                 <p>Antes de tocar una línea, el sistema entero corriendo en local con un comando.
                    Todo declarado. Local por defecto; producción, imposible por diseño.</p>
-                <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Leer la historia →</a>
+                <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">La metodología →</a>
             </article>
             <article class="card">
                 <span class="icon">🤖</span>

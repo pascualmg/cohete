@@ -51,7 +51,7 @@ const tpl = template(`
         <code class="prompt">nix run .#dev -- full</code>
         <nav class="ctas">
             <a class="btn primary" href="/cv" target="_blank" rel="noopener">Descargar CV</a>
-            <a class="btn" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Qué es autonix</a>
+            <a class="btn" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Mi metodología</a>
             <a class="btn" href="/blog">Leer el blog</a>
         </nav>
         <div class="meta">
