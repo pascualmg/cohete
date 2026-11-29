@@ -29,48 +29,30 @@ class ThemeToggler extends HTMLElement {
     render() {
         this.shadowRoot.innerHTML = `
         <style>
-
+            /* Siempre a mano: fijo arriba a la derecha, en movil y en escritorio (como la X de cerrar). */
+            :host {
+                position: fixed;
+                top: 12px;
+                right: 12px;
+                z-index: 950;
+            }
             button {
-                border-radius: 15px;
-                border: none;
-                height: 60px;
-                background: linear-gradient(var(--bg1), var(--str));
-                color: var(--base);
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                border: 1px solid var(--border, #5d4d7a);
+                background: var(--bg2, #212026);
+                color: var(--base, #b2b2b2);
+                font-size: 22px;
+                line-height: 1;
                 cursor: pointer;
-                font-size: 0.75rem;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-                transition: transform 0.3s ease-in-out;
-                overflow: hidden;
-                z-index: 2;
-                min-width: 60px;
-                opacity: 0.3;
-                
+                display: grid;
+                place-items: center;
+                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+                transition: transform 0.2s ease;
             }
-            /* media query para cuando sea version escritorio que se muestre arriba a derecha  */
-            
-            @media (min-width: 50em) {
-                :host {
-                    border-radius: 10px;
-                    position: fixed;
-                    bottom: 20px;
-                    right: 20px;
-                 
-                }
-               
-            }
-            
-                button:hover {
-                transform: scale(1.3);
-                opacity: 1;
-            }
-
-            button:focus {
-                outline: none;
-                box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.3);
-            }
+            button:hover { transform: scale(1.08); }
+            button:focus-visible { outline: 2px solid var(--head1, #4f97d7); outline-offset: 2px; }
         </style>
         <theme-switcher></theme-switcher>
         <button aria-label="Toggle theme"></button>
@@ -87,7 +69,10 @@ class ThemeToggler extends HTMLElement {
         theme = theme || this.themes[this.currentThemeIndex];
         if (this.themeSwitcher) {
             this.themeSwitcher.setAttribute('theme', theme);
-            this.shadowRoot.querySelector('button').textContent = theme + ' theme';
+            const btn = this.shadowRoot.querySelector('button');
+            btn.textContent = '🎨';
+            btn.title = `Tema: ${theme} (pulsa para cambiar)`;
+            btn.setAttribute('aria-label', `Cambiar tema (ahora: ${theme})`);
             localStorage.setItem('cohete_theme', theme);
         }
     }
