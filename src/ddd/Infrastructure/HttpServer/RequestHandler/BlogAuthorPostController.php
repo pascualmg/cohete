@@ -159,6 +159,9 @@ class BlogAuthorPostController implements HttpRequestHandler
         .meta span { margin-right: 1.5rem; }
         .meta a { color: var(--func); text-decoration: none; }
         .meta a:hover { text-decoration: underline; }
+        .content { overflow-wrap: break-word; }
+        .content table { display: block; overflow-x: auto; max-width: 100%; }
+        .content img, .content video { max-width: 100%; height: auto; }
         .content h1, .content h2, .content h3, .content h4 { margin: 1.5rem 0 0.75rem; }
         .content h1 { font-size: 1.6rem; color: var(--head1); }
         .content h2 { font-size: 1.3rem; color: var(--head2); }

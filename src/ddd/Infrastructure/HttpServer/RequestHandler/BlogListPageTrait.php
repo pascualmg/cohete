@@ -308,7 +308,9 @@ CARD;
         .card h2 { font-size: 1.15rem; color: var(--head1); margin-bottom: 0.25rem; line-height: 1.4; }
         .card-meta { color: var(--base-dim); font-size: 0.8rem; }
         .card-author { color: var(--func); margin-right: 1rem; }
-        .card-preview { font-size: 0.9rem; color: var(--base-dim); line-height: 1.5; }
+        .card-preview { font-size: 0.9rem; color: var(--base-dim); line-height: 1.5; overflow-wrap: anywhere; }
+        .card, .card * { min-width: 0; }
+        .card-title, .card h2 { overflow-wrap: anywhere; }
         footer {
             margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
             text-align: center; color: var(--base-dim); font-size: 0.85rem;
