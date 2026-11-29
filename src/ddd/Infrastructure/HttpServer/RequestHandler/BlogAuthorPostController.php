@@ -143,6 +143,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         @media (max-width: 600px) {
             .post-info-bar { display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
             .back-to-blog, .mcp-copy { position: static; transform: none; }
+            .mcp-copy { display: none; }   /* en móvil sobra: "Conecta tu IA" está al final */
             .back-to-blog:hover { transform: scale(1.08); }
         }
         .post-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--bg3); }
