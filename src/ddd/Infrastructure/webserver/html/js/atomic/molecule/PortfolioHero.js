@@ -43,9 +43,9 @@ const tpl = template(`
         <h1></h1>
         <p class="title"></p>
         <p class="lead">
-            Programo desde niño, desde que teclear en <strong>GW-BASIC</strong> era pura magia. Acabé
-            ganándome la vida con ello y sigo con las mismas ganas de aprender y de hacerlo mejor:
-            de aquel BASIC a <strong>Haskell</strong>, pasando por todo el stack web.
+            Empecé a programar de niño con <strong>GW-BASIC</strong>, por pura curiosidad.
+            <strong>Mi pasión se convirtió en mi trabajo</strong> y sigo con las mismas ganas que
+            entonces: de aquel BASIC a <strong>Haskell</strong>, pasando por todo el stack web.
         </p>
         <p class="lead">
             Hoy pongo la <strong>IA a trabajar con red debajo</strong>: le pongo un arnés al legacy,
