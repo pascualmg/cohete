@@ -1,5 +1,5 @@
-import './pascualmg-portfolio.js?v=2026112913';
-import './ThemeToogler.js?v=2026112913';
+import './pascualmg-portfolio.js?v=2026112914';
+import './ThemeToogler.js?v=2026112914';
 import '../molecule/SocialLinks.js';
 
 class PascualmgSpa extends HTMLElement {

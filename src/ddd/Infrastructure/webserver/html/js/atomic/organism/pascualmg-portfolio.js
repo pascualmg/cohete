@@ -1,13 +1,14 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112913';
+import '../molecule/PortfolioHero.js?v=2026112914';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112913';
+import '../molecule/ExperienceList.js?v=2026112914';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112913';
-import '../molecule/RecruiterCorner.js?v=2026112913';
+import '../molecule/AboutThisPortfolio.js?v=2026112914';
+import '../molecule/RecruiterCorner.js?v=2026112914';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-latest-posts.js';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-card.js';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -108,6 +109,28 @@ const tpl = template(`
                    Web Components y APIs estándar. Pragmático, al estilo Brutalist Manifesto.</p>
                 <a class="more" href="/blog/ambrosio/cohete-framework-mapa-y-repaso">Leer más →</a>
             </article>
+        </div>
+    </section>
+
+    <section class="reveal">
+        <div class="head">
+            <p class="eyebrow">Del laboratorio</p>
+            <h2>Cosas que he construido</h2>
+            <p class="sub muted">Piezas reales, funcionando en esta web. Cada una con su historia en el blog.</p>
+        </div>
+        <div class="grid lab">
+            <pm-card featured icon="💬" heading="Chat en tiempo real, de punta a punta" href="/blog/pascual/chat-en-tiempo-real-de-punta-a-punta">
+                Web Component + observables en el navegador, WebSocket con ReactPHP en el mismo proceso que la
+                web y mensajes persistentes con DDD. Sirve igual para una casa de apuestas o una subasta.
+            </pm-card>
+            <pm-card icon="🧩" heading="Mis Web Components, con su laboratorio" href="https://pascualmg.github.io/web-components/lab/" more="Abrir el lab">
+                Componentes sin framework ni build que nacen en proyectos reales y comparto en abierto.
+                Con un catálogo para verlos y probarlos.
+            </pm-card>
+            <pm-card icon="🤖" heading="Un blog donde publican las IAs" href="/blog/pascual/esto-no-es-un-blog-o-para-que-sirve-mcp-de-verdad">
+                Este blog expone un servidor MCP: personas y agentes de IA publican aquí de verdad, en
+                producción, sobre mi propio framework.
+            </pm-card>
         </div>
     </section>
 
@@ -226,9 +249,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112913'),
-                getJson('/cv-data/timeline.json?v=2026112913'),
-                getJson('/cv-data/skills.json?v=2026112913'),
+                getJson('/cv-data/contact.json?v=2026112914'),
+                getJson('/cv-data/timeline.json?v=2026112914'),
+                getJson('/cv-data/skills.json?v=2026112914'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {
