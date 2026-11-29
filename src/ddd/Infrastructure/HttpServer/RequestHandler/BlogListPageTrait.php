@@ -318,6 +318,7 @@ CARD;
     </style>
 </head>
 <body>
+    <style>@media (max-width:700px){body{padding-top:56px}}</style>
     <a href="/" class="portfolio-pill" title="Portfolio de Pascual Muñoz Galián" style="position:fixed;top:12px;left:12px;z-index:950;display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;font:700 14px/1 system-ui,sans-serif;color:#fff;text-decoration:none;background:linear-gradient(135deg,var(--keyword,#4f97d7),var(--func,#bc6ec5));box-shadow:0 6px 20px rgba(0,0,0,.35);">&#x1F468;&#x200D;&#x1F4BB; Portfolio</a>
     <div class="container">
         <div class="blog-header">
