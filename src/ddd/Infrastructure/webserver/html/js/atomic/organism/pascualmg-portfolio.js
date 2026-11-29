@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112905';
+import '../molecule/PortfolioHero.js?v=2026112906';
 import '../molecule/ProjectCard.js';
 import '../molecule/ExperienceList.js';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
 import '../molecule/AboutThisPortfolio.js';
-import '../molecule/RecruiterCorner.js?v=2026112905';
+import '../molecule/RecruiterCorner.js?v=2026112906';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -74,7 +74,7 @@ const tpl = template(`
         <div class="head">
             <p class="eyebrow">01 · Lo que hago</p>
             <h2>Programar con IA sobre un legacy, con red debajo</h2>
-            <p class="sub muted">Todo el mundo programa con IA. Casi nadie le pone un arnés debajo.</p>
+            <p class="sub muted">Todo el mundo programa con IA. Casi nadie le pone un arnés debajo. <a href="/blog/pascual/la-ia-me-obligo-a-reescribir-quien-soy">Por qué cambié mi forma de trabajar →</a></p>
         </div>
         <div class="grid">
             <article class="card star">

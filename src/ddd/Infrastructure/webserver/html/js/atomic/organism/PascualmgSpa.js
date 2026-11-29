@@ -1,4 +1,4 @@
-import './pascualmg-portfolio.js?v=2026112905';
+import './pascualmg-portfolio.js?v=2026112906';
 import './ThemeToogler.js';
 import '../molecule/SocialLinks.js';
 
