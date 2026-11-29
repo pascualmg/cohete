@@ -1,11 +1,11 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112926';
+import '../molecule/PortfolioHero.js?v=2026112927';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112926';
+import '../molecule/ExperienceList.js?v=2026112927';
 import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112926';
-import '../molecule/RecruiterCorner.js?v=2026112926';
+import '../molecule/AboutThisPortfolio.js?v=2026112927';
+import '../molecule/RecruiterCorner.js?v=2026112927';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.0/src/pm-repos.js';
@@ -56,13 +56,14 @@ const own = sheet(`
     }
     .focus a.more { margin-top: auto; font-weight: 600; }
     .framework {
-        display: grid; gap: 18px; margin-bottom: 16px; padding: clamp(18px, 4vw, 28px);
+        display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-bottom: 16px; padding: clamp(18px, 4vw, 28px);
         border: 1px solid var(--pm-accent); border-radius: var(--pm-radius);
         background:
             radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--pm-accent) 18%, transparent), transparent 60%),
             var(--pm-surface);
     }
-    @media (min-width: 900px) { .framework { grid-template-columns: 1fr 1.1fr; align-items: center; } }
+    @media (min-width: 900px) { .framework { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; } }
+    @media (max-width: 600px) { .framework pre { font-size: 11.5px; padding: 12px; } }
     .framework h3 { font-size: clamp(20px, 2.6vw, 26px); margin: 6px 0 10px; }
     .framework p { line-height: 1.6; }
     .framework p + p { margin-top: 10px; }
@@ -96,7 +97,7 @@ const tpl = template(`
     <recruiter-corner></recruiter-corner>
 
     <section class="reveal" style="margin-top:28px">
-        <pm-faces src="/cv-data/gente.json?v=2026112926" heading="Hall of the fame"></pm-faces>
+        <pm-faces src="/cv-data/gente.json?v=2026112927" heading="Hall of the fame"></pm-faces>
     </section>
 
     <section class="focus reveal">
@@ -161,12 +162,13 @@ const tpl = template(`
             </div>
             <figure>
 <pre><code><span class="c">// El corazón del kernel</span>
-$handler  = $container-&gt;get($httpRequestHandlerName);
 $response = $handler($request, $params);
 
+<span class="c">// ¿Responde ya o responderá luego?</span>
+<span class="c">// Da igual: todo acaba en una promesa.</span>
 <span class="k">return</span> $response <span class="k">instanceof</span> PromiseInterface
-    ? $response            <span class="c">// asíncrono: el loop sigue libre</span>
-    : resolve($response);  <span class="c">// síncrono: lo envuelvo en una promesa</span></code></pre>
+    ? $response
+    : resolve($response);</code></pre>
                 <figcaption>Da igual que tu handler responda ya o dentro de un rato: todo acaba siendo una
                     promesa y el servidor nunca se para a esperar.</figcaption>
             </figure>
@@ -197,7 +199,7 @@ $response = $handler($request, $params);
             <p class="eyebrow">Del blog</p>
             <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112926" limit="6"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112927" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
@@ -311,9 +313,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112926'),
-                getJson('/cv-data/timeline.json?v=2026112926'),
-                getJson('/cv-data/skills.json?v=2026112926'),
+                getJson('/cv-data/contact.json?v=2026112927'),
+                getJson('/cv-data/timeline.json?v=2026112927'),
+                getJson('/cv-data/skills.json?v=2026112927'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {
