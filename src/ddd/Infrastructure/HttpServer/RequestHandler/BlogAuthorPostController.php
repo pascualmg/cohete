@@ -189,6 +189,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         .content table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
         .content th, .content td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); text-align: left; }
         .content th { background: var(--bg2); color: var(--keyword); }
+        .share-box { margin-top: 2.5rem; padding: 1.25rem; background: var(--bg2); border-radius: 12px; }
         .share { margin-top: 2rem; padding: 1rem; background: var(--bg2); border-radius: 6px; text-align: center; }
         .share p { color: var(--base-dim); font-size: 0.85rem; margin-bottom: 0.75rem; }
         .share-url { display: flex; gap: 0.5rem; align-items: center; }
@@ -260,17 +261,12 @@ class BlogAuthorPostController implements HttpRequestHandler
             <div class="meta">
                 <span data-date="{$dateRaw}">{$date}</span>
             </div>
+            <pm-reader for="article .content"></pm-reader>
         </header>
         <div class="content">
             {$body}
         </div>
-        <div class="share">
-            <p data-i18n="share.title">Comparte este post:</p>
-            <div class="share-url">
-                <input type="text" value="{$url}" readonly id="share-input">
-                <button data-i18n="share.copy" onclick="navigator.clipboard.writeText(document.getElementById('share-input').value).then(()=>{this.textContent='Copiado!';this.classList.add('copied');setTimeout(()=>{this.textContent=_t('share.copy');this.classList.remove('copied')},2000)})">Copiar</button>
-            </div>
-        </div>
+        <pm-share class="share-box" url="{$url}" text="{$title}"></pm-share>
         <div class="author-actions" id="author-actions" data-post-id="{$postId}" data-author="{$author}">
             <h3 data-i18n="post.your.post">Es tu post</h3>
             <div class="btn-row">
@@ -322,8 +318,10 @@ class BlogAuthorPostController implements HttpRequestHandler
     </article>
     <theme-toggler></theme-toggler>
     <script type="module">
-        import '/js/atomic/organism/ThemeToogler.js?v=2026112919';
-        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.1.0/src/pm-latest-posts.js';
+        import '/js/atomic/organism/ThemeToogler.js?v=2026112920';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-latest-posts.js';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-reader.js';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.0/src/pm-share.js';
     </script>
     <script type="module">
         import { t, applyTranslations, formatDate } from '/js/i18n.js';
