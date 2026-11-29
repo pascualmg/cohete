@@ -1,14 +1,14 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112927';
+import '../molecule/PortfolioHero.js?v=2026112928';
 import '../molecule/ProjectCard.js';
-import '../molecule/ExperienceList.js?v=2026112927';
+import '../molecule/ExperienceList.js?v=2026112928';
 import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
-import '../molecule/AboutThisPortfolio.js?v=2026112927';
-import '../molecule/RecruiterCorner.js?v=2026112927';
+import '../molecule/AboutThisPortfolio.js?v=2026112928';
+import '../molecule/RecruiterCorner.js?v=2026112928';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
-import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.0/src/pm-repos.js';
+import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.1/src/pm-repos.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-modal.js';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
@@ -63,7 +63,6 @@ const own = sheet(`
             var(--pm-surface);
     }
     @media (min-width: 900px) { .framework { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; } }
-    @media (max-width: 600px) { .framework pre { font-size: 11.5px; padding: 12px; } }
     .framework h3 { font-size: clamp(20px, 2.6vw, 26px); margin: 6px 0 10px; }
     .framework p { line-height: 1.6; }
     .framework p + p { margin-top: 10px; }
@@ -77,6 +76,7 @@ const own = sheet(`
     .framework pre .c { color: var(--pm-muted); font-style: italic; }
     .framework pre .k { color: var(--pm-accent); }
     .framework figcaption { margin-top: 8px; font-size: 13px; color: var(--pm-muted); }
+    @media (max-width: 600px) { .framework pre { font-size: 11.5px; padding: 12px; } }
     .principles li { display: flex; gap: 12px; align-items: flex-start; }
     .principles li + li { margin-top: 14px; }
     .principles b { color: var(--pm-strong); }
@@ -97,7 +97,7 @@ const tpl = template(`
     <recruiter-corner></recruiter-corner>
 
     <section class="reveal" style="margin-top:28px">
-        <pm-faces src="/cv-data/gente.json?v=2026112927" heading="Hall of the fame"></pm-faces>
+        <pm-faces src="/cv-data/gente.json?v=2026112928" heading="Hall of the fame"></pm-faces>
     </section>
 
     <section class="focus reveal">
@@ -199,7 +199,7 @@ $response = $handler($request, $params);
             <p class="eyebrow">Del blog</p>
             <h2>Posts que merece la pena leer</h2>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112927" limit="6"></pm-latest-posts>
+        <pm-latest-posts src="/cv-data/destacados.json?v=2026112928" limit="6"></pm-latest-posts>
         <h3 style="margin:26px 0 12px">Lo más comentado</h3>
         <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
         <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
@@ -313,9 +313,9 @@ class PortfolioElement extends HTMLElement {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
             const [contact, timeline, skills] = await Promise.all([
-                getJson('/cv-data/contact.json?v=2026112927'),
-                getJson('/cv-data/timeline.json?v=2026112927'),
-                getJson('/cv-data/skills.json?v=2026112927'),
+                getJson('/cv-data/contact.json?v=2026112928'),
+                getJson('/cv-data/timeline.json?v=2026112928'),
+                getJson('/cv-data/skills.json?v=2026112928'),
             ]);
             this.render(contact, timeline, skills);
         } catch (e) {
