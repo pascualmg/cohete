@@ -42,8 +42,10 @@ const tpl = template(`
         <h1></h1>
         <p class="title"></p>
         <p class="lead">
-            Convierto sistemas <strong>legacy</strong> en entornos que se levantan con
-            <strong>un comando</strong> y que una <strong>IA puede operar sin miedo</strong>.
+            Llego a tu <strong>legacy</strong>, le pongo un <strong>arnés</strong> (todo el sistema
+            en local con un comando) y monto encima una forma de trabajar donde <strong>negocio
+            define en Gherkin</strong>, la <strong>IA implementa y prueba</strong> de punta a punta
+            y tú sigues al mando. Y formo al equipo para que trabaje así.
             Más de 13 años de PHP/Symfony, DDD y criterio de la vieja escuela.
         </p>
         <code class="prompt">nix run .#dev -- full</code>

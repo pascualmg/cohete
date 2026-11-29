@@ -71,21 +71,30 @@ const tpl = template(`
     <section class="focus reveal">
         <div class="head">
             <p class="eyebrow">01 · Lo que hago</p>
-            <h2>Del legacy que nadie toca a un comando que todo el mundo usa</h2>
+            <h2>Programar con IA sobre un legacy, con red debajo</h2>
+            <p class="sub muted">Todo el mundo programa con IA. Casi nadie le pone un arnés debajo.</p>
         </div>
         <div class="grid">
             <article class="card star">
-                <span class="icon">🚀</span>
-                <h3>autonix: el entorno, primero</h3>
-                <p>Emulo el ecosistema legacy entero en local, declarado con Nix y orquestado
-                   con process-compose. Local por defecto, producción imposible por diseño.</p>
+                <span class="icon">🧗</span>
+                <h3>autonix: el arnés, primero</h3>
+                <p>Antes de tocar una línea, el sistema entero corriendo en local con un comando.
+                   Todo declarado. Local por defecto; producción, imposible por diseño.</p>
                 <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Leer la historia →</a>
             </article>
             <article class="card">
                 <span class="icon">🤖</span>
-                <h3>Proyectos IA-ready</h3>
-                <p>AGENTS.md, documentación agnóstica y un agente experto residente: el
-                   conocimiento deja de morir con quien se va, y una IA puede operar el código.</p>
+                <h3>Negocio → Gherkin → IA → prueba</h3>
+                <p>La tarea se define con negocio en Gherkin. La IA la implementa y la prueba de
+                   punta a punta, del back al front: unitarios, Behat y Playwright. Tú paras y
+                   depuras cuando quieras.</p>
+                <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Cómo funciona →</a>
+            </article>
+            <article class="card">
+                <span class="icon">👥</span>
+                <h3>El equipo, con el mismo arnés</h3>
+                <p>Formo a la gente en la metodología y dejo los proyectos IA-ready. Las tareas
+                   salen antes y con menos sustos: el mismo equipo llega a mucho más.</p>
                 <a class="more" href="/blog/ambrosio/el-entorno-de-desarrollo-es-codigo">El entorno es código →</a>
             </article>
             <article class="card">
@@ -124,10 +133,10 @@ const tpl = template(`
         <div class="two">
             <article class="card">
                 <ul class="principles">
-                    <li><span class="n">01</span><p><b>Tests primero.</b> ATDD: el comportamiento acordado con negocio se escribe antes que el código.</p></li>
-                    <li><span class="n">02</span><p><b>El mismo lenguaje.</b> DDD de punta a punta: lo que se habla con negocio es lo que acaba en el código.</p></li>
-                    <li><span class="n">03</span><p><b>Emular antes de reformar.</b> Primero el arnés, luego los cambios. Nada a mano.</p></li>
-                    <li><span class="n">04</span><p><b>IA con criterio.</b> Para hacer las cosas mejor, no solo más rápido. Lo que es humo, fuera.</p></li>
+                    <li><span class="n">01</span><p><b>Emular antes de reformar.</b> Primero el arnés, luego los cambios. Nada a mano.</p></li>
+                    <li><span class="n">02</span><p><b>Gherkin como contrato.</b> Lo que se acuerda con negocio se escribe antes que el código, y es el mismo contrato para el equipo y para la IA.</p></li>
+                    <li><span class="n">03</span><p><b>Todas las capas de prueba.</b> Infra emulada, unitarios, Behat en el back y Playwright en el front: la feature se ve funcionar entera.</p></li>
+                    <li><span class="n">04</span><p><b>IA con arnés, humano al mando.</b> La IA implementa y prueba; tú decides, revisas y depuras cuando hace falta.</p></li>
                 </ul>
             </article>
             <article class="card">

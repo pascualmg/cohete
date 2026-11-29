@@ -27,6 +27,7 @@
         "highlights": [
           "20 proyectos con entornos de desarrollo reproducibles con Nix, montados con ayuda de IA: arrancar un proyecto deja de costar días",
           "Entornos de desarrollo como código: diseño entornos declarativos (Nix) que cualquier persona o agente de IA levanta con un comando (nix run .#dev) y encuentra completos: servicios enlazados, tests listos para lanzar, depurador y logs a mano. Quitar la fricción del montaje hace que lo que marque la diferencia sea el criterio del desarrollador y el buen uso de la IA. Adoptado por el equipo de Identity",
+          "Metodología de feature de punta a punta, del back al front: negocio define la tarea en Gherkin, la IA la implementa y la valida con todas las capas de arnés (infraestructura emulada, unitarios, Behat en el back y Playwright en el front), y el desarrollador puede parar y depurar en cualquier momento. Formo al equipo en ella para que todos trabajen igual",
           "Dejo codebases Symfony legacy IA-ready (AGENTS.md, documentación agnóstica, agente experto residente): el conocimiento deja de morir con quien se va, y un compañero nuevo o un agente puede operar código que nadie sabía cómo iba",
           "Se siguen metiendo features en lo viejo mientras lo nuevo nace con DDD y arquitectura hexagonal, sin reescribir de cero",
           "Migración de endpoints legacy al nuevo core con paridad 100% validada por ATDD cruzado (Behat)",
