@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112902';
+import '../molecule/PortfolioHero.js?v=2026112903';
 import '../molecule/ProjectCard.js';
 import '../molecule/ExperienceList.js';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
 import '../molecule/AboutThisPortfolio.js';
-import '../molecule/RecruiterCorner.js?v=2026112902';
+import '../molecule/RecruiterCorner.js?v=2026112903';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -101,9 +101,10 @@ const tpl = template(`
             </article>
             <article class="card">
                 <span class="icon">🛠️</span>
-                <h3>Mis propias herramientas</h3>
-                <p>Un framework PHP asíncrono en producción y una librería con recipe oficial
-                   de Symfony Flex. Construyo lo que me falta y lo publico.</p>
+                <h3>Mi greenfield, mis herramientas</h3>
+                <p>Siempre tengo un proyecto desde cero donde valido el stack. Este portfolio corre
+                   sobre Cohete, mi framework PHP asíncrono (ReactPHP), con el front sin framework:
+                   Web Components y APIs estándar. Pragmático, al estilo Brutalist Manifesto.</p>
                 <a class="more" href="https://github.com/pascualmg" target="_blank" rel="noopener">GitHub →</a>
             </article>
         </div>
