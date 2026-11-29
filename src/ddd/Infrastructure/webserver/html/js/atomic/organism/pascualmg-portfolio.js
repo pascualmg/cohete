@@ -1,12 +1,12 @@
 import { baseSheet, sheet, template, stamp, esc } from '../lib/dom.js';
-import '../molecule/PortfolioHero.js?v=2026112904';
+import '../molecule/PortfolioHero.js?v=2026112905';
 import '../molecule/ProjectCard.js';
 import '../molecule/ExperienceList.js';
 import '../atom/TagChips.js';
 import '../molecule/HallOfTheFame.js';
 import '../atom/YastModal.js';
 import '../molecule/AboutThisPortfolio.js';
-import '../molecule/RecruiterCorner.js?v=2026112904';
+import '../molecule/RecruiterCorner.js?v=2026112905';
 
 // <pascualmg-portfolio> — el organismo. Una sola fuente de verdad: los mismos JSON que el CV
 // (/cv-data/*.json). Si cambias el CV, cambia el portfolio.
@@ -87,9 +87,9 @@ const tpl = template(`
             <article class="card">
                 <span class="icon">🤖</span>
                 <h3>Negocio → Gherkin → IA → prueba</h3>
-                <p>La tarea se define con negocio en Gherkin. La IA la implementa y la prueba de
-                   punta a punta, del back al front: unitarios, Behat y Playwright. Tú paras y
-                   depuras cuando quieras.</p>
+                <p>De un inception de negocio a código, con lenguaje ubicuo (DDD) de punta a punta.
+                   La tarea queda en Gherkin; la IA la implementa y la prueba del back al front
+                   (unitarios, Behat, Playwright). Tú paras y depuras cuando quieras.</p>
                 <a class="more" href="/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios">Cómo funciona →</a>
             </article>
             <article class="card">
