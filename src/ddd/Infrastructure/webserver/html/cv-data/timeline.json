@@ -1,5 +1,48 @@
 [
   {
+    "company": "Proyecto propio",
+    "position": "Creador de prenda. y dameK · producto greenfield dirigiendo un equipo de IAs",
+    "startDate": "2026-11-30",
+    "endDate": null,
+    "projects": [
+      {
+        "name": "prenda. — software de gestión para casas de empeño (SaaS), y dameK, su portal para el cliente final",
+        "role": "Producto, arquitectura y dirección técnica de un equipo de agentes IA",
+        "highlights": [
+          "Producto completo desde cero y en producción: contratos y papeletas, caja, libro-registro encadenado y comunicación a la Policía, stock, compra directa, lotes y subastas online con pujas encadenadas, prórroga y adjudicación automática.",
+          "Montado por mí solo en 45 horas (del 30 de noviembre al 2 de diciembre de 2026) dirigiendo un equipo de agentes IA: un arquitecto que define los criterios y revisa cada tarea, un ingeniero residente que implementa con el test primero, revisores de diseño y de legal, y un orquestador que verifica, despliega y prueba en producción.",
+          "Por volumen y por rigor (unas 31.000 líneas de producto y 22.000 de tests, 712 tests, 29 migraciones, prueba con navegador real contra producción en cada despliegue) equivale, según mi estimación, a 4-6 meses de un equipo de 5 ingenieros sénior.",
+          "Dirigir IAs es como dirigir personas: el criterio, la revisión y la responsabilidad son míos.",
+          "Despliegue continuo propio con Nix: cada push pasa la suite completa contra una base de datos efímera antes de llegar a producción, con vuelta atrás automática.",
+          "Diseño de Selena, de cuyas dos propuestas salieron dos marcas: prenda., para las tiendas, y dameK, para el cliente final."
+        ],
+        "technologies": [
+          "PHP 8.3 asíncrono (ReactPHP)",
+          "DDD / arquitectura hexagonal",
+          "MySQL 8",
+          "Web Components nativos",
+          "Nix / NixOS",
+          "Playwright",
+          "Agentes IA (Claude Code)"
+        ],
+        "links": [
+          {
+            "label": "prenda. (en producción)",
+            "url": "https://prenda.pascualmg.dev/"
+          },
+          {
+            "label": "dameK",
+            "url": "https://prenda.pascualmg.dev/damek"
+          },
+          {
+            "label": "Vídeos del manual",
+            "url": "https://prenda.pascualmg.dev/videos"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "company": "UST (para Vocento)",
     "position": "Team Lead · Backend PHP/Symfony Engineer · AI Ambassador — Identity Team",
     "startDate": "2024-10-07",
