@@ -204,7 +204,10 @@ class BlogToolHandlers
         // Asi la lista refleja la ultima edicion.
         $datePublished = (new \DateTimeImmutable())->format(\DateTimeInterface::ATOM);
 
-        $post = Post::fromPrimitives($id, $headline, $articleBody, $author, $datePublished, $orgSource);
+        // Editar no cambia la URL: #+SLUG del orgSource o, si no, el slug que ya tiene el post.
+        $slug = \pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler\UpdatePostController::slugDe(['orgSource' => $orgSource])
+            ?? (string)$existingPost->slug;
+        $post = Post::fromPrimitives($id, $headline, $articleBody, $author, $datePublished, $orgSource, $slug);
         $updated = await($this->postRepository->update($post));
 
         return $updated

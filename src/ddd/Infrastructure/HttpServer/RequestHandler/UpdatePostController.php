@@ -50,8 +50,13 @@ class UpdatePostController implements HttpRequestHandler
 
                 $authorName = (string) $post->author;
 
+                // El slug es la URL publica: editar NO lo cambia. Manda, por orden: el 'slug' del payload,
+                // el #+SLUG del orgSource y, si no hay ninguno, el que ya tiene el post (antes se recalculaba
+                // desde el titular y rompia los enlaces compartidos).
+                $slug = self::slugDe($payload) ?? (string) $post->slug;
+
                 return $this->authorRepository->findByName(AuthorName::from($authorName))->then(
-                    function (?Author $author) use ($payload, $postId, $bearerToken, $authorName): ResponseInterface {
+                    function (?Author $author) use ($payload, $postId, $bearerToken, $authorName, $slug): ResponseInterface {
                         if ($author === null || !$author->verifyKey($bearerToken)) {
                             return JsonResponse::create(403, ['error' => "Invalid token for author '$authorName'"]);
                         }
@@ -68,6 +73,7 @@ class UpdatePostController implements HttpRequestHandler
                                 $payload['author'] ?? $authorName,
                                 $datePublished,
                                 $payload['orgSource'] ?? null,
+                                $slug,
                             )
                         );
 
@@ -76,5 +82,19 @@ class UpdatePostController implements HttpRequestHandler
                 );
             }
         );
+    }
+
+    /** El slug explicito de una edicion: el campo 'slug' o el #+SLUG del orgSource; null si no viene ninguno. */
+    public static function slugDe(array $payload): ?string
+    {
+        if (is_string($payload['slug'] ?? null) && trim($payload['slug']) !== '') {
+            return trim($payload['slug']);
+        }
+        if (is_string($payload['orgSource'] ?? null)
+            && preg_match('/^#\+SLUG:\s*(\S+)\s*$/mi', $payload['orgSource'], $m) === 1) {
+            return $m[1];
+        }
+
+        return null;
     }
 }
