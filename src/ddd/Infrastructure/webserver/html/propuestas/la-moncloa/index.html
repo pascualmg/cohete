@@ -111,6 +111,18 @@
   .trato { margin-top: 20px; border-left: 3px solid var(--gold); padding: 4px 0 4px 16px; }
   .trato p { margin: 6px 0; }
 
+  /* Propuesta y precio */
+  .precios { border-top: 1px solid var(--line); padding-block: 44px; }
+  .precios h2 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); margin: 0 0 18px; }
+  .planes { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: rgba(255,255,255,.03); min-width: 0; }
+  .plan.elegido { border-color: rgba(232,178,58,.6); background: linear-gradient(160deg, rgba(232,178,58,.14), rgba(232,178,58,.02)); }
+  .plan h3 { margin: 2px 0 6px; font-size: 20px; }
+  .plan .cifra { font-family: var(--serif); font-size: 40px; font-weight: 700; margin: 0 0 12px; line-height: 1.1; }
+  .plan .cifra span { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--muted); }
+  .plan ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .plan li { margin: 6px 0; }
+
   /* Visítanos */
   .visita { background: var(--bg-2); border-top: 1px solid var(--line); padding-block: 40px; }
   .visita h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 18px; }
@@ -239,6 +251,36 @@
     <div class="trato">
       <p><strong>Hoy:</strong> esta web con vuestra carta, lista para enseñar y compartir.</p>
       <p><strong>Después:</strong> si os gusta, los pedidos desde la mesa se añaden sobre la misma web, sin empezar de cero. Como primer bar, lo probáis antes que nadie.</p>
+    </div>
+  </div>
+</section>
+
+<section class="precios" id="precio">
+  <div class="wrap">
+    <h2>La propuesta</h2>
+    <div class="planes">
+      <div class="plan elegido">
+        <span class="sello">Para empezar</span>
+        <h3>Web con vuestra carta</h3>
+        <p class="cifra">150 €<span> pago único</span></p>
+        <ul>
+          <li>Esta web, con vuestro logo y vuestra carta</li>
+          <li>Se ve perfecta en el móvil: la podéis compartir por WhatsApp, Instagram o Google</li>
+          <li>Cambios de platos y precios incluidos: nos los mandáis y los subimos</li>
+          <li>Dirección, horario y teléfono para reservar</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <span class="sello">Cuando queráis</span>
+        <h3>Pedidos desde la mesa</h3>
+        <p class="cifra">A medida</p>
+        <ul>
+          <li>QR en cada mesa y pedidos en tiempo real en barra</li>
+          <li>Panel para cambiar la carta vosotros mismos</li>
+          <li>Se monta sobre esta misma web, sin empezar de cero</li>
+          <li>Como primer bar, lo probáis antes que nadie</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
