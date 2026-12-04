@@ -101,6 +101,8 @@
   /* Lo que viene (borrador) */
   .futuro { border-top: 1px solid var(--line); padding-block: 44px; background: radial-gradient(900px 400px at 80% 0%, rgba(61, 99, 153, .35), transparent 60%); }
   .futuro h2 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); margin: 10px 0 8px; text-wrap: balance; }
+  .futuro .escena { font-size: 18px; max-width: 62ch; margin: 0 0 24px; line-height: 1.6; }
+  .futuro .escena strong { color: var(--gold); }
   .futuro .intro { color: var(--muted); max-width: 60ch; margin: 0 0 22px; }
   .borrador { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1a1407; background: var(--gold); padding: 4px 10px; border-radius: 999px; }
   .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
@@ -240,17 +242,18 @@
 <section class="futuro" id="lo-que-viene">
   <div class="wrap">
     <span class="borrador">Borrador · en desarrollo</span>
-    <h2>Lo que viene: pedidos desde la mesa</h2>
-    <p class="intro">Esta web es el primer paso. Lo siguiente lo estamos construyendo, y nos gustaría que La Moncloa fuera el primer bar en probarlo.</p>
+    <h2>Pedir sin esperar al camarero</h2>
+    <p class="escena">Llega un cliente y se sienta. En la mesa hay un cartelito con un código QR. Lo escanea con la cámara del móvil, ve vuestra carta y pide. <strong>El pedido entra directo en la cocina y en la barra, en tiempo real.</strong> Nadie ha tenido que acercarse a tomar nota.</p>
     <ol class="pasos">
-      <li><span class="num">1</span><div><h3>Escanea el QR de tu mesa</h3><p>Cada mesa tiene su código. El cliente lo escanea con la cámara del móvil, sin descargar ninguna app y sin registrarse.</p></div></li>
-      <li><span class="num">2</span><div><h3>Pide desde la carta</h3><p>La misma carta de esta web: toca lo que quieres y envía el pedido. El bar sabe a qué mesa va.</p></div></li>
-      <li><span class="num">3</span><div><h3>En barra sale al momento</h3><p>Una pantalla tipo corcho: cada pedido aparece como un post-it en tiempo real. Lo marcas cuando sale y se quita.</p></div></li>
-      <li><span class="num">4</span><div><h3>Tu carta la cambias tú</h3><p>Un panel muy sencillo para dar de alta platos, cambiar precios o quitar lo que se ha acabado. La web se actualiza sola.</p></div></li>
+      <li><span class="num">1</span><div><h3>Un cartelito en cada mesa</h3><p>Con su QR. El cliente lo escanea con la cámara: sin descargar ninguna app, sin registrarse y sin contraseñas.</p></div></li>
+      <li><span class="num">2</span><div><h3>Pide desde la carta</h3><p>Toca lo que quiere y envía el pedido. Ya se sabe de qué mesa viene.</p></div></li>
+      <li><span class="num">3</span><div><h3>Os sale al momento en cocina</h3><p>En una pantalla tipo corcho, cada pedido aparece como un post-it con su número de mesa. Lo marcáis cuando sale y desaparece.</p></div></li>
+      <li><span class="num">4</span><div><h3>El trato sigue siendo vuestro</h3><p>Si el cliente tiene una duda, os pregunta como siempre. El camarero deja de apuntar comandas y tiene más tiempo para atender.</p></div></li>
+      <li><span class="num">5</span><div><h3>Vuestra carta la cambiáis vosotros</h3><p>Un panel muy sencillo para añadir platos, cambiar precios o quitar lo que se ha acabado. La web y los pedidos se actualizan solos.</p></div></li>
     </ol>
     <div class="trato">
-      <p><strong>Hoy:</strong> esta web con vuestra carta, lista para enseñar y compartir.</p>
-      <p><strong>Después:</strong> si os gusta, los pedidos desde la mesa se añaden sobre la misma web, sin empezar de cero. Como primer bar, lo probáis antes que nadie.</p>
+      <p><strong>Para el bar:</strong> menos carreras, menos comandas mal apuntadas y las mesas atendidas aunque haya lío.</p>
+      <p><strong>Para el cliente:</strong> se sienta, escanea y pide. Fácil para cualquiera.</p>
     </div>
   </div>
 </section>
