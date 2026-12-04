@@ -98,6 +98,19 @@
   .destacado .plato { border: 0; padding: 0; }
   .sello { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
 
+  /* Lo que viene (borrador) */
+  .futuro { border-top: 1px solid var(--line); padding-block: 44px; background: radial-gradient(900px 400px at 80% 0%, rgba(61, 99, 153, .35), transparent 60%); }
+  .futuro h2 { font-family: var(--serif); font-size: clamp(26px, 5vw, 36px); margin: 10px 0 8px; text-wrap: balance; }
+  .futuro .intro { color: var(--muted); max-width: 60ch; margin: 0 0 22px; }
+  .borrador { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #1a1407; background: var(--gold); padding: 4px 10px; border-radius: 999px; }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .pasos li { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(255,255,255,.03); min-width: 0; }
+  .pasos .num { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--blue-2); font-weight: 700; }
+  .pasos h3 { margin: 2px 0 4px; font-size: 16px; }
+  .pasos p { margin: 0; color: var(--muted); font-size: 14px; }
+  .trato { margin-top: 20px; border-left: 3px solid var(--gold); padding: 4px 0 4px 16px; }
+  .trato p { margin: 6px 0; }
+
   /* Visítanos */
   .visita { background: var(--bg-2); border-top: 1px solid var(--line); padding-block: 40px; }
   .visita h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 18px; }
@@ -211,6 +224,24 @@
 
   </div>
 </main>
+
+<section class="futuro" id="lo-que-viene">
+  <div class="wrap">
+    <span class="borrador">Borrador · en desarrollo</span>
+    <h2>Lo que viene: pedidos desde la mesa</h2>
+    <p class="intro">Esta web es el primer paso. Lo siguiente lo estamos construyendo, y nos gustaría que La Moncloa fuera el primer bar en probarlo.</p>
+    <ol class="pasos">
+      <li><span class="num">1</span><div><h3>Escanea el QR de tu mesa</h3><p>Cada mesa tiene su código. El cliente lo escanea con la cámara del móvil, sin descargar ninguna app y sin registrarse.</p></div></li>
+      <li><span class="num">2</span><div><h3>Pide desde la carta</h3><p>La misma carta de esta web: toca lo que quieres y envía el pedido. El bar sabe a qué mesa va.</p></div></li>
+      <li><span class="num">3</span><div><h3>En barra sale al momento</h3><p>Una pantalla tipo corcho: cada pedido aparece como un post-it en tiempo real. Lo marcas cuando sale y se quita.</p></div></li>
+      <li><span class="num">4</span><div><h3>Tu carta la cambias tú</h3><p>Un panel muy sencillo para dar de alta platos, cambiar precios o quitar lo que se ha acabado. La web se actualiza sola.</p></div></li>
+    </ol>
+    <div class="trato">
+      <p><strong>Hoy:</strong> esta web con vuestra carta, lista para enseñar y compartir.</p>
+      <p><strong>Después:</strong> si os gusta, los pedidos desde la mesa se añaden sobre la misma web, sin empezar de cero. Como primer bar, lo probáis antes que nadie.</p>
+    </div>
+  </div>
+</section>
 
 <section class="visita" id="visita">
   <div class="wrap">
