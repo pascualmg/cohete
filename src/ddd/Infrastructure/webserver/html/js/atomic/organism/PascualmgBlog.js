@@ -41,16 +41,16 @@ class PascualmgBlog extends HTMLElement {
         container.innerHTML = `
             <div class="post-list">
                 ${this.posts.map(post => `
-                    <article class="post-card" data-id="${post.id}">
+                    <article class="post-card" data-id="${this.escapeAttr(post.id)}">
                         <h2 class="post-title">${this.escapeHtml(post.headline)}</h2>
                         <div class="post-meta">
                             <span class="post-author">${this.escapeHtml(post.author)}</span>
                             <span class="post-date">${this.formatDate(post.datePublished)}</span>
                         </div>
-                        <p class="post-excerpt">${this.getExcerpt(post.articleBody)}</p>
+                        <p class="post-excerpt">${this.escapeHtml(this.getExcerpt(post.articleBody))}</p>
                         <div class="post-footer">
                             <span class="read-more">Leer mas</span>
-                            <button class="share-btn" data-slug="${post.slug}">Copiar enlace</button>
+                            <button class="share-btn" data-slug="${this.escapeAttr(post.slug)}">Copiar enlace</button>
                         </div>
                     </article>
                 `).join('')}
@@ -95,14 +95,13 @@ class PascualmgBlog extends HTMLElement {
     renderError(message) {
         const container = this.shadowRoot.querySelector('.content');
         if (container) {
-            container.innerHTML = `<div class="error">Error: ${message}</div>`;
+            container.innerHTML = `<div class="error">Error: ${this.escapeHtml(message)}</div>`;
         }
     }
 
     getExcerpt(html) {
-        const tmp = document.createElement('div');
-        tmp.innerHTML = html;
-        const text = tmp.textContent || tmp.innerText || '';
+        // DOMParser es inerte: no carga imagenes ni ejecuta handlers (un div suelto con innerHTML SI).
+        const text = new DOMParser().parseFromString(String(html ?? ''), 'text/html').body.textContent || '';
         return text.length > 200 ? text.substring(0, 200) + '...' : text;
     }
 
@@ -115,6 +114,10 @@ class PascualmgBlog extends HTMLElement {
         } catch {
             return dateStr;
         }
+    }
+
+    escapeAttr(str) {
+        return this.escapeHtml(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
     escapeHtml(str) {

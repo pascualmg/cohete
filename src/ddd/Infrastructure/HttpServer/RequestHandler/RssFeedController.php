@@ -10,6 +10,7 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Http\Message\Response;
+use pascualmg\cohete\ddd\Domain\Service\HtmlSanitizer;
 use React\Promise\PromiseInterface;
 
 class RssFeedController implements HttpRequestHandler
@@ -78,7 +79,7 @@ class RssFeedController implements HttpRequestHandler
             $xml .= '    <pubDate>' . $pubDate . '</pubDate>' . "\n";
             $xml .= '    <author>' . $this->esc((string)$post->author) . '</author>' . "\n";
             $xml .= '    <description>' . $this->esc($description) . '</description>' . "\n";
-            $xml .= '    <content:encoded><![CDATA[' . (string)$post->articleBody . ']]></content:encoded>' . "\n";
+            $xml .= '    <content:encoded><![CDATA[' . str_replace(']]>', ']]]]><![CDATA[>', HtmlSanitizer::sanitize((string)$post->articleBody)) . ']]></content:encoded>' . "\n";
             $xml .= '  </item>' . "\n";
         }
 

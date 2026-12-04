@@ -60,6 +60,12 @@ class GetMediaController implements HttpRequestHandler
                         'Accept-Ranges' => 'bytes',
                         'Cache-Control' => 'public, max-age=86400',
                     ];
+                    // Cualquier autor (reclamar uno es gratis) puede subir cualquier Content-Type y esto se sirve
+                    // en el origen del blog: sin esto, un text/html o image/svg+xml subido es XSS almacenado.
+                    $headers['X-Content-Type-Options'] = 'nosniff';
+                    if (preg_match('#^(text/html|application/xhtml|image/svg|text/xml|application/xml|text/javascript|application/javascript)#i', (string)$media->contentType) === 1) {
+                        $headers['Content-Security-Policy'] = "sandbox; default-src 'none'";
+                    }
                     if ($partial) {
                         $headers['Content-Range'] = $upstream->getHeaderLine('Content-Range');
                     }

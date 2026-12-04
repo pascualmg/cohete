@@ -13,6 +13,7 @@ use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Http\Message\Response;
+use pascualmg\cohete\ddd\Domain\Service\HtmlSanitizer;
 use React\Promise\PromiseInterface;
 
 class BlogAuthorPostController implements HttpRequestHandler
@@ -70,7 +71,9 @@ class BlogAuthorPostController implements HttpRequestHandler
         } catch (\Throwable) {
             $date = $dateRaw;
         }
-        $body = (string)$post->articleBody;
+        $rawBody = (string)$post->articleBody;
+        // Los posts pueden venir de autores no fiables (y los antiguos se guardaron sin limpiar): siempre lista blanca.
+        $body = HtmlSanitizer::sanitize($rawBody);
         $slug = (string)$post->slug;
         $postId = (string)$post->id;
         $scheme = $request->getHeaderLine('X-Forwarded-Proto') ?: $request->getUri()->getScheme();
@@ -80,7 +83,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         $description = htmlspecialchars(mb_substr(preg_replace('/\s+/', ' ', strip_tags($body)), 0, 200), ENT_QUOTES, 'UTF-8');
         $ogLocale = $lang === 'en' ? 'en_US' : 'es_ES';
 
-        $escapedBody = htmlspecialchars($body, ENT_QUOTES, 'UTF-8');
+        $escapedBody = htmlspecialchars($rawBody, ENT_QUOTES, 'UTF-8');
         $authorEncoded = urlencode((string)$post->author);
         $authorType = $post->authorType ?? '';
         $typeBadgeHtml = $authorType ? "<span class=\"type-badge\" data-type=\"{$authorType}\">{$authorType}</span>" : '';

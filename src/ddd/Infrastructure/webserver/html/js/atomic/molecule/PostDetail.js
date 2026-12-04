@@ -1,3 +1,5 @@
+import { sanitizePostHtml } from '../lib/sanitize.js';
+
 class PostDetail extends HTMLElement {
     constructor() {
         super();
@@ -198,12 +200,12 @@ class PostDetail extends HTMLElement {
                 <h1>${this.escapeHtml(this.post.headline)}</h1>
                 <div class="post-meta">
                     <span>${this.escapeHtml(this.post.author)}</span>
-                    <span>${date}</span>
+                    <span>${this.escapeHtml(date)}</span>
                 </div>
             </div>
 
             <div class="post-body">
-                ${this.post.articleBody}
+                ${sanitizePostHtml(this.post.articleBody)}
             </div>
         `;
 

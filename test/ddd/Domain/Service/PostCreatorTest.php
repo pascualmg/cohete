@@ -11,6 +11,7 @@ use Psr\Log\LoggerInterface;
 use React\Promise\Deferred;
 
 /** @covers \pascualmg\cohete\ddd\Domain\Service\PostCreator
+ * @covers  \pascualmg\cohete\ddd\Domain\Service\HtmlSanitizer
  * @covers  \Cohete\Bus\Message
  * @covers  \pascualmg\cohete\ddd\Domain\Entity\Post\Post
  * @covers  \pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\ArticleBody
@@ -71,6 +72,30 @@ class PostCreatorTest extends TestCase
             (string)$postToCreate->datePublished
         );
     }
+    public function test_the_saved_body_is_sanitized(): void
+    {
+        $saved = null;
+        $deferred = new Deferred();
+        $deferred->resolve(true);
+        $this->postRepository->method('save')->willReturnCallback(function ($post) use (&$saved, $deferred) {
+            $saved = $post;
+            return $deferred->promise();
+        });
+
+        ($this->postCreator)(
+            '8f1b1d7e-2c3a-4d5e-9f10-123456789abc',
+            'Titulo',
+            '<p>ok</p><img src=x onerror=alert(1)><script>alert(1)</script>',
+            'Autor',
+            '2026-12-04T10:00:00+00:00'
+        );
+
+        $body = (string)$saved->articleBody;
+        $this->assertStringContainsString('<p>ok</p>', $body);
+        $this->assertStringNotContainsString('onerror', $body);
+        $this->assertStringNotContainsString('script', $body);
+    }
+
     public function test_given_a_post_when_create_with_error_then_this_concrete_error_is_logged(): void
     {
         $postToCreate = PostMother::randomValid();

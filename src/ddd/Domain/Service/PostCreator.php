@@ -29,7 +29,7 @@ readonly class PostCreator
         $post = Post::fromPrimitives(
             $postId,
             $headline,
-            $articleBody,
+            HtmlSanitizer::sanitize($articleBody), // defensa en profundidad: lo guardado ya va limpio
             $author,
             $datePublished,
             $orgSource,

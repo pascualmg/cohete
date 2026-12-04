@@ -1,0 +1,7 @@
+DOMPurify 3.5.1 (https://github.com/cure53/DOMPurify)
+Origen: npm dompurify@3.5.1, dist/purify.es.mjs (copiado SIN modificar; renombrado a .js porque HtmlController
+solo sirve application/javascript para .js).
+tarball npm integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==
+sha256 de purify.es.js: 28fc777156fb3fcd565e6cd6521743b8928191517ea795c8a86913bfd1c8b8d7
+Comprobar: sha256sum purify.es.js
+Para actualizar: npm pack dompurify@X, copiar dist/purify.es.mjs como purify.es.js, actualizar este fichero.

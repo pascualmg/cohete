@@ -9,6 +9,7 @@ use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Http\Message\Response;
+use pascualmg\cohete\ddd\Domain\Service\HtmlSanitizer;
 use React\Promise\PromiseInterface;
 
 class BlogPostController implements HttpRequestHandler
@@ -40,7 +41,9 @@ class BlogPostController implements HttpRequestHandler
         $title = htmlspecialchars((string)$post->headline, ENT_QUOTES, 'UTF-8');
         $author = htmlspecialchars((string)$post->author, ENT_QUOTES, 'UTF-8');
         $date = (string)$post->datePublished;
-        $body = (string)$post->articleBody;
+        $rawBody = (string)$post->articleBody;
+        // Los posts pueden venir de autores no fiables (y los antiguos se guardaron sin limpiar): siempre lista blanca.
+        $body = HtmlSanitizer::sanitize($rawBody);
         $slug = (string)$post->slug;
         $scheme = $request->getHeaderLine('X-Forwarded-Proto') ?: $request->getUri()->getScheme();
         $url = $scheme . '://' . $request->getUri()->getHost() . '/blog/' . $slug;
