@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>La Moncloa · Bar Restaurante</title>
+<meta name="description" content="Bar Restaurante La Moncloa. Pijotadas, croquetas caseras, bocatas, pescado y carnes a la brasa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #15171b;
+    --bg-2: #1d2026;
+    --ink: #f3efe6;
+    --muted: #a9a59b;
+    --gold: #e8b23a;
+    --blue: #2f4f7f;
+    --blue-2: #3d6399;
+    --line: rgba(243, 239, 230, .12);
+    --serif: "Fraunces", Georgia, "Times New Roman", serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.55 var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap {
+    max-width: 960px; margin: 0 auto;
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Aviso de propuesta */
+  .propuesta {
+    background: var(--gold); color: #1a1407; font-size: 13px; font-weight: 600;
+    text-align: center; padding: 8px 16px; letter-spacing: .01em;
+  }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1200px 500px at 50% -10%, rgba(61, 99, 153, .55), transparent 60%),
+      linear-gradient(180deg, #1b2230 0%, var(--bg) 100%);
+    padding-block: 56px 48px; text-align: center;
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { width: min(220px, 56vw); height: auto; display: block; margin: 0 auto 22px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.45)); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: 12px; color: var(--gold); font-weight: 600; margin: 0 0 8px; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(40px, 9vw, 76px); line-height: 1; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .lema { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: clamp(17px, 3.4vw, 21px); margin: 14px auto 28px; max-width: 34ch; text-wrap: balance; }
+  .acciones { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    padding: 13px 22px; border-radius: 999px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--line); background: rgba(255,255,255,.04);
+  }
+  .btn.primario { background: var(--gold); color: #1a1407; border-color: var(--gold); }
+
+  /* Navegación de secciones */
+  nav.secciones {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+    background: rgba(21, 23, 27, .92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.secciones .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+  nav.secciones .wrap::-webkit-scrollbar { display: none; }
+  nav.secciones a {
+    flex: none; text-decoration: none; font-size: 14px; font-weight: 500; color: var(--muted);
+    padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+  }
+  nav.secciones a:hover { color: var(--ink); border-color: var(--gold); }
+
+  /* Carta */
+  main { padding-block: 24px 40px; }
+  .seccion { padding-block: 30px 8px; scroll-margin-top: 64px; }
+  .seccion h2 {
+    font-family: var(--serif); color: var(--gold); font-weight: 700;
+    font-size: clamp(26px, 5vw, 34px); margin: 0 0 4px; display: flex; align-items: center; gap: 12px;
+  }
+  .seccion h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .seccion .nota { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  .platos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; column-gap: 40px; }
+  @media (min-width: 760px) { .platos { grid-template-columns: 1fr 1fr; } }
+  .plato { display: flex; align-items: baseline; gap: 10px; padding: 12px 0; border-bottom: 1px dashed var(--line); min-width: 0; }
+  .plato .nombre { font-weight: 600; }
+  .plato .detalle { display: block; color: var(--muted); font-size: 14px; font-weight: 400; }
+  .plato .txt { min-width: 0; flex: 1; }
+  .plato .precio { font-family: var(--serif); font-weight: 700; font-size: 18px; white-space: nowrap; color: var(--ink); }
+  .plato .precio.consultar { font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--muted); }
+  .destacado { background: linear-gradient(135deg, rgba(232,178,58,.14), rgba(232,178,58,.03)); border: 1px solid rgba(232,178,58,.35); border-radius: 14px; padding: 14px 16px; margin: 10px 0 4px; }
+  .destacado .plato { border: 0; padding: 0; }
+  .sello { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+
+  /* Visítanos */
+  .visita { background: var(--bg-2); border-top: 1px solid var(--line); padding-block: 40px; }
+  .visita h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 18px; }
+  .fichas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .ficha { border: 1px solid var(--line); border-radius: 14px; padding: 16px; background: rgba(255,255,255,.02); }
+  .ficha h3 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--gold); }
+  .ficha p { margin: 0; }
+  .pendiente { color: var(--muted); font-style: italic; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding-block: 26px 36px; }
+  footer a { color: var(--gold); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<div class="propuesta">Propuesta de diseño para La Moncloa · hecha por pascualmg.dev</div>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Logo de La Moncloa" width="220" height="220">
+    <p class="eyebrow">Bar · Restaurante · Centro de reuniones</p>
+    <h1>La Moncloa</h1>
+    <p class="lema">Pescado, carne a la brasa y croquetas caseras. Aquí se viene a hablar y a comer bien.</p>
+    <div class="acciones">
+      <a class="btn primario" href="#carta">Ver la carta</a>
+      <a class="btn" href="#visita">Cómo llegar</a>
+    </div>
+  </div>
+</header>
+
+<nav class="secciones" aria-label="Secciones de la carta">
+  <div class="wrap">
+    <a href="#pijotadas">Pijotadas</a>
+    <a href="#croquetas">Croquetas</a>
+    <a href="#bocatas">Bocatas</a>
+    <a href="#del-mar">Del mar</a>
+    <a href="#de-la-tierra">De la tierra</a>
+  </div>
+</nav>
+
+<main id="carta">
+  <div class="wrap">
+
+    <section class="seccion" id="pijotadas">
+      <h2>Pijotadas</h2>
+      <p class="nota">Para picar con la caña.</p>
+      <ul class="platos">
+        <li class="plato"><span class="txt"><span class="nombre">Queso frito en tempura</span><span class="detalle">con confitura de tomate</span></span><span class="precio">2,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Piruleta de gamba</span></span><span class="precio">2,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Tortilla de camarón</span></span><span class="precio">2,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Caballitos de gambón</span></span><span class="precio">2,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Fingers de pollo</span></span><span class="precio">3,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Pollo pica</span><span class="detalle">ración con patatas</span></span><span class="precio consultar">Consultar</span></li>
+      </ul>
+    </section>
+
+    <section class="seccion" id="croquetas">
+      <h2>Croquetas</h2>
+      <p class="nota">Caseras, por unidad.</p>
+      <ul class="platos">
+        <li class="plato"><span class="txt"><span class="nombre">Jamón o bacalao</span></span><span class="precio">2,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Boletus con foie</span></span><span class="precio">2,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Sepia en su tinta</span></span><span class="precio">2,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Bogavante</span></span><span class="precio consultar">Consultar</span></li>
+      </ul>
+    </section>
+
+    <section class="seccion" id="bocatas">
+      <h2>Bocatas</h2>
+      <div class="destacado">
+        <span class="sello">El de la casa</span>
+        <div class="plato"><span class="txt"><span class="nombre">Completo especial + caña + café + chupito</span><span class="detalle">A elegir: pollo, lomo, salchicha o bacon</span></span><span class="precio">8,00 €</span></div>
+      </div>
+      <ul class="platos">
+        <li class="plato"><span class="txt"><span class="nombre">Completo</span></span><span class="precio">6,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Diablo</span><span class="detalle">chorizo picante, pimiento y huevo frito</span></span><span class="precio">6,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Ratillo</span><span class="detalle">lomo, queso roquefort y cebolla caramelizada</span></span><span class="precio consultar">Consultar</span></li>
+      </ul>
+    </section>
+
+    <section class="seccion" id="del-mar">
+      <h2>Del mar</h2>
+      <ul class="platos">
+        <li class="plato"><span class="txt"><span class="nombre">Calamar nacional</span></span><span class="precio">17,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Sepia</span></span><span class="precio">18,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Chipirón</span><span class="detalle">ración, en tempura o a la plancha</span></span><span class="precio">17,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Vieira</span><span class="detalle">por unidad</span></span><span class="precio">2,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Cazuela de gambas</span></span><span class="precio">13,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Cazuela de almejas</span></span><span class="precio">12,00 €</span></li>
+      </ul>
+    </section>
+
+    <section class="seccion" id="de-la-tierra">
+      <h2>De la tierra</h2>
+      <div class="destacado">
+        <span class="sello">Para compartir</span>
+        <div class="plato"><span class="txt"><span class="nombre">Chuletón de Simmental</span><span class="detalle">1.200 g</span></span><span class="precio">53,00 €</span></div>
+      </div>
+      <ul class="platos">
+        <li class="plato"><span class="txt"><span class="nombre">Chuletón de cerdo castaña</span></span><span class="precio">17,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Torreznos de Soria</span></span><span class="precio">13,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Pluma ibérica</span></span><span class="precio">16,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Secreto ibérico</span></span><span class="precio">16,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Chuletón de añojo</span></span><span class="precio">23,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Costillas de cordero</span></span><span class="precio">16,00 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Hamburguesa de cerdo castaña</span></span><span class="precio">8,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Hamburguesa crispy</span></span><span class="precio">7,50 €</span></li>
+        <li class="plato"><span class="txt"><span class="nombre">Pepito de solomillo de ternera</span><span class="detalle">con foie y cebolla caramelizada</span></span><span class="precio">8,00 €</span></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<section class="visita" id="visita">
+  <div class="wrap">
+    <h2>Visítanos</h2>
+    <div class="fichas">
+      <div class="ficha"><h3>Dirección</h3><p class="pendiente">Dirección del bar (la pone La Moncloa)</p></div>
+      <div class="ficha"><h3>Horario</h3><p class="pendiente">Horario de apertura</p></div>
+      <div class="ficha"><h3>Reservas</h3><p class="pendiente">Teléfono para reservar</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Precios con IVA incluido. Consulta alérgenos al personal.<br>
+  Web hecha por <a href="https://pascualmg.dev">pascualmg.dev</a>
+</footer>
+
+</body>
+</html>
