@@ -65,7 +65,7 @@ class PostRegenerateHtmlCommand
             }
 
             try {
-                $newHtml = $this->orgToHtmlConverter->convert($post->orgSource);
+                $newHtml = await($this->orgToHtmlConverter->convert($post->orgSource));
 
                 $updated = Post::fromPrimitives(
                     (string)$post->id,

@@ -51,6 +51,9 @@ readonly class PublishOrgPostCommandHandler
                 ?? throw new InvalidBearerException('Invalid bearer key'))
             ->map(fn (Author $author): array => $this->draftFrom($author, $orgContent))
             ->flatMap(fn (array $draft): Observable => Observable::fromPromise(
+                $this->orgToHtmlConverter->convert($orgContent)
+            )->map(fn (string $html): array => ['html' => $html] + $draft))
+            ->flatMap(fn (array $draft): Observable => Observable::fromPromise(
                 $this->postRepository->findByAuthorAndSlug(AuthorSlug::from($draft['authorName']), $draft['slug'])
             )->map(fn (?Post $existing): PublishOrgPostResult => $this->upsert($draft, $existing)))
             ->toPromise();
@@ -58,9 +61,10 @@ readonly class PublishOrgPostCommandHandler
 
     /**
      * Prepara (sincronamente) todo lo derivable del .org + autor: valida el
-     * #+SLUG obligatorio (clave de idempotencia) y convierte el org a HTML.
+     * #+SLUG obligatorio (clave de idempotencia). La conversion a HTML es
+     * asincrona (pandoc) y se encadena aparte en __invoke.
      *
-     * @return array{authorName: string, slug: Slug, slugRaw: string, headline: string, html: string, orgSource: string}
+     * @return array{authorName: string, slug: Slug, slugRaw: string, headline: string, orgSource: string}
      */
     private function draftFrom(Author $author, string $orgContent): array
     {
@@ -78,7 +82,6 @@ readonly class PublishOrgPostCommandHandler
             'slug' => Slug::from($slugRaw),
             'slugRaw' => $slugRaw,
             'headline' => $metadata['title'],
-            'html' => $this->orgToHtmlConverter->convert($orgContent),
             'orgSource' => $orgContent,
         ];
     }

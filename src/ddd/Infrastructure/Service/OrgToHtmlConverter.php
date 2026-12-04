@@ -2,48 +2,80 @@
 
 namespace pascualmg\cohete\ddd\Infrastructure\Service;
 
+use React\ChildProcess\Process;
+use React\EventLoop\Loop;
+use React\Promise\Deferred;
+use React\Promise\PromiseInterface;
+
+use function React\Promise\reject;
+
 class OrgToHtmlConverter
 {
     private string $pandocPath;
 
-    public function __construct(?string $pandocPath = null)
+    public function __construct(?string $pandocPath = null, private float $timeoutSeconds = 20.0)
     {
         $this->pandocPath = $pandocPath ?? ($_ENV['PANDOC_PATH'] ?? 'pandoc');
     }
 
-    public function convert(string $orgContent): string
+    /**
+     * Convierte org -> HTML con pandoc SIN bloquear el event loop
+     * (react/child-process). Rechaza si pandoc sale con codigo != 0, no
+     * arranca o no responde en $timeoutSeconds (se mata el proceso).
+     *
+     * @return PromiseInterface<string>
+     */
+    public function convert(string $orgContent): PromiseInterface
     {
-        $descriptors = [
-            0 => ['pipe', 'r'],
-            1 => ['pipe', 'w'],
-            2 => ['pipe', 'w'],
-        ];
+        $deferred = new Deferred();
+        $stdout = '';
+        $stderr = '';
+        $settled = false;
 
-        $process = proc_open(
-            [$this->pandocPath, '-f', 'org', '-t', 'html'],
-            $descriptors,
-            $pipes
+        $process = new Process(
+            'exec ' . implode(' ', array_map('escapeshellarg', [$this->pandocPath, '-f', 'org', '-t', 'html']))
         );
 
-        if (!is_resource($process)) {
-            throw new \RuntimeException('Failed to start pandoc');
+        try {
+            $process->start();
+        } catch (\Throwable $e) {
+            return reject(new \RuntimeException('Failed to start pandoc: ' . $e->getMessage(), 0, $e));
         }
 
-        fwrite($pipes[0], $orgContent);
-        fclose($pipes[0]);
+        $timer = Loop::addTimer($this->timeoutSeconds, function () use ($process, $deferred, &$settled): void {
+            if ($settled) {
+                return;
+            }
+            $settled = true;
+            $process->terminate(SIGKILL);
+            $deferred->reject(new \RuntimeException(
+                "pandoc timed out after {$this->timeoutSeconds}s and was killed"
+            ));
+        });
 
-        $html = stream_get_contents($pipes[1]);
-        $stderr = stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
+        $process->stdout->on('data', function (string $chunk) use (&$stdout): void {
+            $stdout .= $chunk;
+        });
+        $process->stderr->on('data', function (string $chunk) use (&$stderr): void {
+            $stderr .= $chunk;
+        });
 
-        $exitCode = proc_close($process);
+        $process->on('exit', function (?int $exitCode) use ($timer, $deferred, &$settled, &$stdout, &$stderr): void {
+            Loop::cancelTimer($timer);
+            if ($settled) {
+                return;
+            }
+            $settled = true;
+            if ($exitCode !== 0) {
+                $deferred->reject(new \RuntimeException("pandoc failed (exit " . ($exitCode ?? 'signal') . "): $stderr"));
+                return;
+            }
+            $deferred->resolve($stdout);
+        });
 
-        if ($exitCode !== 0) {
-            throw new \RuntimeException("pandoc failed (exit $exitCode): $stderr");
-        }
+        $process->stdin->end($orgContent);
 
-        return $html;
+        return $deferred->promise();
     }
 
     public function extractMetadata(string $orgContent): array

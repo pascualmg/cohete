@@ -25,6 +25,7 @@
         "php-di/php-di": "^7.0",
         "php-mcp/server": "^3.3",
         "ramsey/uuid": "^4.7",
+        "react/child-process": "^0.6",
         "react/event-loop": "^1.5",
         "react/http": "^1.9",
         "react/mysql": "^0.7@dev",
