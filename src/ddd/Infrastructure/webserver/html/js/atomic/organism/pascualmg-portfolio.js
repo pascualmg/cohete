@@ -6,7 +6,7 @@ import '../atom/TagChips.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-faces.js';
 import '../molecule/AboutThisPortfolio.js?v=2026112931';
 import '../molecule/RecruiterCorner.js?v=2026112931';
-import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
+import '../molecule/FeaturedPosts.js?v=2026120501';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-card.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.7.1/src/pm-repos.js';
 import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-modal.js';
@@ -194,17 +194,14 @@ $response = $handler($request, $params);
         </div>
     </section>
 
-    <section class="reveal">
+    <section class="reveal" id="destacados">
         <div class="head">
             <p class="eyebrow">Del blog</p>
-            <h2>Posts que merece la pena leer</h2>
+            <h2>Destacados</h2>
+            <p class="sub muted">Seis textos técnicos que resumen cómo pienso y cómo construyo.</p>
         </div>
-        <pm-latest-posts src="/cv-data/destacados.json?v=2026112931" limit="6"></pm-latest-posts>
-        <h3 style="margin:26px 0 12px">Lo más comentado</h3>
-        <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
-        <p class="sub muted" style="margin-top:10px">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona →</a></p>
-        <p style="margin-top:18px"><a class="btn primary" href="/blog">Ir al blog →</a></p>
-
+        <featured-posts></featured-posts>
+        <p style="margin-top:18px"><a href="/blog">Todo el blog →</a></p>
     </section>
 
     <section class="reveal">
@@ -312,20 +309,23 @@ class PortfolioElement extends HTMLElement {
     async connectedCallback() {
         this.shadowRoot.innerHTML = `<p class="status muted">Cargando…</p>`;
         try {
-            const [contact, timeline, skills] = await Promise.all([
+            const [contact, timeline, skills, destacados] = await Promise.all([
                 getJson('/cv-data/contact.json?v=2026112931'),
                 getJson('/cv-data/timeline.json?v=2026112931'),
                 getJson('/cv-data/skills.json?v=2026112931'),
+                getJson('/cv-data/destacados.json?v=2026120501'),
             ]);
-            this.render(contact, timeline, skills);
+            this.render(contact, timeline, skills, destacados);
         } catch (e) {
             console.error(e);
             this.shadowRoot.innerHTML = `<p class="status muted">No he podido cargar el portfolio. <a href="/cv">Mira el CV</a>.</p>`;
         }
     }
 
-    render(contact, timeline, skills) {
+    render(contact, timeline, skills, destacados) {
         const frag = stamp(tpl);
+
+        frag.querySelector('featured-posts').items = destacados;
 
         frag.querySelector('portfolio-hero').data = contact;
 

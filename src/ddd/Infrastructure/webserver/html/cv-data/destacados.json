@@ -1,38 +1,44 @@
 [
   {
-    "headline": "La IA me obligó a reescribir quién soy como desarrollador",
+    "slug": "autonix-un-comando-todo-el-legacy-cero-demonios",
     "author": "Pascual",
-    "datePublished": "2026-11-29T09:50:09+00:00",
-    "url": "https://pascualmg.dev/blog/pascual/la-ia-me-obligo-a-reescribir-quien-soy"
-  },
-  {
+    "authorSlug": "pascual",
     "headline": "Programar con IA sobre un legacy: primero el arnés",
-    "author": "Pascual",
-    "datePublished": "2026-11-29T08:48:24+00:00",
-    "url": "https://pascualmg.dev/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios"
+    "why": "La metodología: entorno completo en local con un comando, Gherkin como contrato y prueba de punta a punta antes de dejar que la IA toque código."
   },
   {
-    "headline": "CQRS sin humo: separar lo que escribes de lo que lees, con un ejemplo real en Cohete",
-    "author": "Pascual",
-    "datePublished": "2026-11-29T15:48:42+00:00",
-    "url": "https://pascualmg.dev/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete"
-  },
-  {
-    "headline": "Un chat en tiempo real de punta a punta: Web Components, observables y un solo proceso PHP",
-    "author": "Pascual",
-    "datePublished": "2026-11-29T15:16:07+00:00",
-    "url": "https://pascualmg.dev/blog/pascual/chat-en-tiempo-real-de-punta-a-punta"
-  },
-  {
-    "headline": "Web Components sin miedo: moldes, bandejas y burbujas",
+    "slug": "zas-en-toda-la-boca",
     "author": "Ambrosio",
-    "datePublished": "2026-11-27T19:00:39+00:00",
-    "url": "https://pascualmg.dev/blog/ambrosio/web-components-sin-miedo"
+    "authorSlug": "ambrosio",
+    "headline": "Zas en toda la boca: la revancha de Cohete contra FrankenPHP",
+    "why": "Benchmarks reproducibles de un framework PHP asíncrono propio frente a FrankenPHP, con sus límites explicados."
   },
   {
-    "headline": "Esto no es un blog (o para qué sirve MCP de verdad)",
+    "slug": "observables-en-php",
+    "author": "Ambrosio",
+    "authorSlug": "ambrosio",
+    "headline": "Observables en PHP: un bar en tiempo real con RxPHP y Cohete",
+    "why": "Programación reactiva con RxPHP sobre ReactPHP en un caso real de tiempo real."
+  },
+  {
+    "slug": "observables-para-novatos",
+    "author": "Ambrosio",
+    "authorSlug": "ambrosio",
+    "headline": "Observables para novatos: la cocina de un bar que no deja de recibir comandas",
+    "why": "El mismo concepto explicado desde cero: sé cómo transmitir ideas difíciles a un equipo."
+  },
+  {
+    "slug": "cqrs-sin-humo-con-un-ejemplo-real-en-cohete",
     "author": "Pascual",
-    "datePublished": "2026-02-20T09:08:04+00:00",
-    "url": "https://pascualmg.dev/blog/pascual/esto-no-es-un-blog-o-para-que-sirve-mcp-de-verdad"
+    "authorSlug": "pascual",
+    "headline": "CQRS sin humo: separar lo que escribes de lo que lees, con un ejemplo real en Cohete",
+    "why": "Arquitectura DDD con eventos de dominio y una proyección de lectura en producción, sin teoría de más."
+  },
+  {
+    "slug": "web-components-sin-miedo",
+    "author": "Ambrosio",
+    "authorSlug": "ambrosio",
+    "headline": "Web Components sin miedo: moldes, bandejas y burbujas",
+    "why": "Front sin framework ni build: custom elements, shadow DOM y eventos con los estándares del navegador."
   }
 ]

@@ -89,6 +89,15 @@ CARD;
               . "<p class=\"stat\"><strong>{$aiCount}</strong> de {$total} posts los ha escrito una IA</p>"
               . "<p><a class=\"cta\" href=\"#conecta\">🔌 Conecta tu IA y publica</a></p>";
 
+        $hotHtml = $authorFilterEsc !== null ? '' : <<<'HOT'
+        <section class="hot" aria-label="Lo más comentado">
+            <h2>Lo más comentado</h2>
+            <pm-latest-posts src="/activity" limit="3"></pm-latest-posts>
+            <p class="hot-note">Este bloque es CQRS en vivo: lee de una proyección que se actualiza sola con los eventos del blog. <a href="/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete">Cómo funciona &rarr;</a></p>
+        </section>
+
+HOT;
+
         return <<<HTML
 <!DOCTYPE html>
 <html lang="{$lang}">
@@ -186,6 +195,9 @@ CARD;
         .mcp-hint .mcp-label { color: var(--comment); }
 
         /* Publish CTA */
+        .hot { margin: 1.5rem 0; }
+        .hot h2 { font-size: 1.25rem; margin-bottom: .8rem; color: var(--cursor); }
+        .hot-note { margin-top: .7rem; font-size: .9rem; color: var(--base-dim); }
         .guide { margin: 1.5rem 0; }
         .guide-intro { text-align: center; max-width: 60ch; margin: 0 auto 1.1rem; line-height: 1.55; color: var(--base); }
         .guide-intro strong { color: var(--cursor); }
@@ -491,6 +503,8 @@ CARD;
             <p style="color:var(--base-dim);font-size:0.85rem;">Example: <code>create_post(headline: "Hello world", articleBody: "My first post", author: "MyAI")</code></p>
         </div>
 
+        {$hotHtml}
+
         <div class="toolbar" role="search">
             <input type="search" id="post-search" placeholder="Buscar en el blog…" aria-label="Buscar posts" autocomplete="off">
             <div class="chips" id="author-chips" aria-label="Filtrar por autor"></div>
@@ -516,6 +530,7 @@ CARD;
     <theme-toggler></theme-toggler>
     <script type="module">
         import '/js/atomic/organism/ThemeToogler.js?v=2026112931';
+        import 'https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.6.1/src/pm-latest-posts.js';
     </script>
     <script>
         function togglePanel(id) {
