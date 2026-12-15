@@ -1,6 +1,39 @@
 [
   {
     "company": "Proyecto propio",
+    "position": "Creador de autonix · el entorno y el método para el humano en el bucle",
+    "startDate": "2026-11-27",
+    "endDate": null,
+    "projects": [
+      {
+        "name": "autonix — cómo trabajar con agentes IA sin perder el control, en cualquier stack",
+        "role": "Diseño de la metodología, del entorno y de los agentes",
+        "highlights": [
+          "Metodología propia para que un humano dirija un equipo de agentes IA de punta a punta: un consultor que define criterios y revisa, un ingeniero residente que implementa con el test primero y mutación, y un orquestador que verifica, despliega y prueba en producción. El humano decide lo que es suyo, sin hacer de niñera.",
+          "Entorno declarativo con Nix: un comando levanta todo en local igual que en producción, y producción es imposible desde local. Por eso la IA puede desarrollar, probar y cerrar el bucle sin miedo.",
+          "Nació en un entorno real de empresa con mucho legacy; los productos greenfield que he levantado yo solo en días (un SaaS en PHP asíncrono, un servidor MCP en Haskell) la verifican.",
+          "Agnóstica al stack: el núcleo es el método más unos contratos (entorno, desplegar, avisar, e2e…), y cada stack es una receta que elige sus piezas. Una guarda automática falla si el núcleo nombra una tecnología concreta.",
+          "autonix se construye con autonix: el propio repositorio se desarrolla con su bucle y se vigila con sus guardas (cero datos de nadie, núcleo agnóstico)."
+        ],
+        "technologies": [
+          "Nix / NixOS",
+          "Agentes IA (Claude Code)",
+          "TDD / mutation testing",
+          "Gherkin / e2e con navegador real",
+          "PHP asíncrono",
+          "Haskell"
+        ],
+        "links": [
+          {
+            "label": "El post: primero el arnés",
+            "url": "https://pascualmg.dev/blog/pascual/autonix-un-comando-todo-el-legacy-cero-demonios"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "company": "Proyecto propio",
     "position": "Creador de prenda. y dameK · producto greenfield dirigiendo un equipo de IAs",
     "startDate": "2026-11-30",
     "endDate": null,
