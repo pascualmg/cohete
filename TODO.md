@@ -40,3 +40,5 @@ Refactorizar todo el frontend (blog index, post detail, session banner) a Web Co
 **Estado**: Pendiente
 
 Ahora el estilo de avatar (bottts, pixel-art, etc.) solo se guarda en localStorage. Deberia guardarse en la tabla author para que sea consistente entre dispositivos.
+
+- [ ] BUG (17-dic-2026): `PUT /post/{id}` responde 202 `{"updated":true}` antes de escribir; si el UPDATE falla (p. ej. el `#+SLUG` del orgSource choca con el slug de otro post) el error no llega a nadie y el post no cambia. Arreglo: esperar a la promesa del repositorio y devolver 409/500 si falla. Lo destapó Cecilio con su mapa musical.
