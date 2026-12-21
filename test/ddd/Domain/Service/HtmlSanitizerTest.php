@@ -82,6 +82,85 @@ class HtmlSanitizerTest extends TestCase
         }
     }
 
+    public function test_iframe_twitch_player_with_channel_and_parent_survives(): void
+    {
+        $out = HtmlSanitizer::sanitize(
+            '<iframe src="https://player.twitch.tv/?channel=pascualmg&amp;parent=pascualmg.dev" width="640" height="360" '
+            . 'allowfullscreen frameborder="0" title="Twitch" style="max-width:100%"></iframe>'
+        );
+
+        $this->assertStringContainsString('<iframe', $out);
+        $this->assertStringContainsString('src="https://player.twitch.tv/?channel=pascualmg&amp;parent=pascualmg.dev"', $out);
+        foreach (['width="640"', 'height="360"', 'allowfullscreen', 'frameborder="0"', 'title="Twitch"', 'max-width:100%', 'sandbox='] as $needle) {
+            $this->assertStringContainsString($needle, $out, $needle);
+        }
+    }
+
+    public function test_iframe_twitch_drops_every_attribute_outside_the_list(): void
+    {
+        $out = HtmlSanitizer::sanitize(
+            '<iframe src="https://player.twitch.tv/?channel=a&amp;parent=b" allow="camera; microphone" sandbox="allow-top-navigation" '
+            . 'class="x" id="y" data-x="1" referrerpolicy="unsafe-url" onload="alert(1)" srcdoc="&lt;script&gt;alert(1)&lt;/script&gt;"></iframe>'
+        );
+
+        $this->assertStringContainsString('<iframe', $out);
+        foreach (['allow=', 'allow-top-navigation', 'class=', 'id=', 'data-x', 'unsafe-url', 'onload', 'srcdoc', 'alert'] as $needle) {
+            $this->assertStringNotContainsString($needle, $out, $needle);
+        }
+        $this->assertStringContainsString('sandbox="allow-scripts allow-same-origin allow-forms allow-popups"', $out);
+    }
+
+    /** @return array<string, array{string}> */
+    public static function badIframeSrcProvider(): array
+    {
+        return [
+            'subdominio con sufijo evil' => ['https://player.twitch.tv.evil.com/?channel=a'],
+            'userinfo' => ['https://player.twitch.tv@evil.com/?channel=a'],
+            'sin query (prefijo exacto con ?)' => ['https://player.twitch.tv/'],
+            'sin barra' => ['https://player.twitch.tv?channel=a'],
+            'puerto' => ['https://player.twitch.tv:444/?channel=a'],
+            'http' => ['http://player.twitch.tv/?channel=a'],
+            'javascript' => ['javascript:alert(1)'],
+            'protocol relative' => ['//player.twitch.tv/?channel=a'],
+            'otro dominio' => ['https://evil.com/?channel=a'],
+            'otro host twitch' => ['https://www.twitch.tv/?channel=a'],
+            'esquema en mayusculas' => ['HTTPS://player.twitch.tv/?channel=a'],
+            'host en mayusculas' => ['https://PLAYER.twitch.tv/?channel=a'],
+            'espacio delante' => [' https://player.twitch.tv/?channel=a'],
+            'tab en el esquema' => ["htt\tps://player.twitch.tv/?channel=a"],
+            'salto de linea delante' => ["\nhttps://player.twitch.tv/?channel=a"],
+            'barra invertida' => ['https:\\\\player.twitch.tv/?channel=a'],
+            'data html' => ['data:text/html,<script>alert(1)</script>'],
+        ];
+    }
+
+    #[DataProvider('badIframeSrcProvider')]
+    public function test_iframe_with_bad_src_is_removed(string $src): void
+    {
+        $out = HtmlSanitizer::sanitize('<p>antes</p><iframe src="' . htmlspecialchars($src, ENT_QUOTES) . '"></iframe><p>despues</p>');
+
+        $this->assertStringNotContainsString('<iframe', $out, $src);
+        $this->assertStringContainsString('<p>despues</p>', $out);
+    }
+
+    public function test_iframe_nested_in_twitch_iframe_does_not_survive(): void
+    {
+        $out = HtmlSanitizer::sanitize(
+            '<iframe src="https://player.twitch.tv/?channel=a&amp;parent=b"><iframe src="https://evil.com/"></iframe>'
+            . '<iframe src="https://player.twitch.tv/?channel=c&amp;parent=b"></iframe></iframe>'
+        );
+
+        $this->assertSame(1, substr_count($out, '<iframe'), $out);
+        $this->assertStringNotContainsString('evil.com', $out);
+    }
+
+    public function test_iframe_twitch_inside_another_iframe_is_not_kept_as_child(): void
+    {
+        $out = HtmlSanitizer::sanitize('<iframe src="https://evil.com/"><iframe src="https://player.twitch.tv/?channel=a&amp;parent=b"></iframe></iframe>');
+
+        $this->assertStringNotContainsString('<iframe', $out);
+    }
+
     /** @return array<string, array{string}> */
     public static function attackProvider(): array
     {

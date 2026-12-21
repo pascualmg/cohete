@@ -7,7 +7,7 @@
  * Usa DOMPurify vendorizado (js/third_party/dompurify, version fija, sin CDN).
  * La lista de etiquetas sale de lo que usan los posts reales (org->HTML de pandoc:
  * tablas, pre/code con clases de resaltado, audio/video/source, figure, details, checkboxes
- * de tareas, un svg inline, un iframe a un subdominio propio...).
+ * de tareas, un svg inline, un iframe a un subdominio propio, el player de Twitch...).
  * Fuera siempre: script, style (etiqueta), form, object/embed, on*, javascript: en href/src.
  *
  * Espejo en PHP: src/ddd/Domain/Service/HtmlSanitizer.php (mantener ambas listas a la par).
@@ -31,7 +31,7 @@ const ATTRS = [
     'href', 'target', 'rel', 'src', 'alt', 'width', 'height', 'loading', 'type',
     'controls', 'preload', 'loop', 'muted', 'autoplay', 'playsinline', 'poster', 'start', 'reversed',
     'colspan', 'rowspan', 'scope', 'open', 'checked', 'disabled', 'datetime', 'cite', 'kind', 'srclang', 'label',
-    'allowfullscreen',
+    'allowfullscreen', 'frameborder',
     // svg
     'viewBox', 'xmlns', 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'points',
     'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin',
@@ -48,6 +48,11 @@ const CLOBBER = new Set([
 
 // iframe: solo https a SUBDOMINIOS de pascualmg.dev (origen distinto del blog).
 const IFRAME_HOST = /^[a-z0-9-]+(\.[a-z0-9-]+)*\.pascualmg\.dev$/i;
+
+// iframe de Twitch: prefijo EXACTO, comparacion literal (sin normalizar ni minusculas). Espejo de HtmlSanitizer.php.
+// El prefijo fija esquema, host y puerto. Solo estos atributos sobreviven en ese iframe.
+const TWITCH_PLAYER_PREFIX = 'https://player.twitch.tv/?';
+const TWITCH_IFRAME_ATTRS = ['src', 'width', 'height', 'allowfullscreen', 'frameborder', 'title', 'style'];
 
 export function safeStyle(css) {
     return String(css).split(';').map((d) => d.trim()).filter((d) => {
@@ -72,6 +77,7 @@ function install() {
         } else if (name === 'type' && node.nodeName === 'INPUT' && String(data.attrValue).toLowerCase() !== 'checkbox') {
             data.keepAttr = false;
         } else if (name === 'src' && node.nodeName === 'IFRAME') {
+            if (String(data.attrValue).startsWith(TWITCH_PLAYER_PREFIX)) return;
             try {
                 const u = new URL(data.attrValue, 'https://pascualmg.dev/');
                 if (u.protocol !== 'https:' || !IFRAME_HOST.test(u.hostname)) data.keepAttr = false;
@@ -87,6 +93,12 @@ function install() {
         }
         if (node.nodeName === 'IFRAME') {
             if (!node.hasAttribute('src')) { node.remove(); return; }
+            while (node.firstChild) node.removeChild(node.firstChild); // sin iframes anidados
+            if (node.getAttribute('src').startsWith(TWITCH_PLAYER_PREFIX)) {
+                for (const attr of Array.from(node.attributes)) {
+                    if (!TWITCH_IFRAME_ATTRS.includes(attr.name.toLowerCase())) node.removeAttribute(attr.name);
+                }
+            }
             node.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
             node.setAttribute('referrerpolicy', 'no-referrer');
         }

@@ -8,7 +8,7 @@ namespace pascualmg\cohete\ddd\Domain\Service;
  *
  * Espejo en JS: html/js/atomic/lib/sanitize.js (DOMPurify). Mantener las listas a la par.
  * La lista sale de lo que usan los posts reales (pandoc: tablas, pre/code con clases,
- * audio/video/source, figure, checkboxes de tareas, un svg inline, un iframe a un subdominio propio).
+ * audio/video/source, figure, checkboxes de tareas, un svg inline, un iframe a un subdominio propio, el player de Twitch).
  *
  * Fuera siempre: script, style, object/embed, form, on*, javascript:/data: peligrosos en href/src,
  * comentarios, y estilos con url()/expression()/position:fixed.
@@ -39,13 +39,19 @@ final class HtmlSanitizer
         'href', 'target', 'rel', 'src', 'alt', 'width', 'height', 'loading', 'type',
         'controls', 'preload', 'loop', 'muted', 'autoplay', 'playsinline', 'poster', 'start', 'reversed',
         'colspan', 'rowspan', 'scope', 'open', 'checked', 'disabled', 'datetime', 'cite', 'kind', 'srclang', 'label',
-        'allowfullscreen',
+        'allowfullscreen', 'frameborder',
         'viewbox', 'xmlns', 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'points',
         'fill', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-linecap', 'stroke-linejoin',
         'font-size', 'font-weight', 'font-family', 'text-anchor', 'dominant-baseline', 'transform', 'opacity',
         'marker-end', 'marker-start', 'markerwidth', 'markerheight', 'refx', 'refy', 'orient', 'markerunits',
         'preserveaspectratio',
     ];
+
+    /** Prefijo EXACTO (sensible a mayusculas, sin normalizar) del unico iframe externo permitido: el player de Twitch. */
+    private const TWITCH_PLAYER_PREFIX = 'https://player.twitch.tv/?';
+
+    /** Unicos atributos que conserva un iframe de Twitch (sandbox/referrerpolicy los pone el saneador). */
+    private const TWITCH_IFRAME_ATTRS = ['src', 'width', 'height', 'allowfullscreen', 'frameborder', 'title', 'style'];
 
     private const URL_ATTRS = ['href', 'src', 'poster', 'cite'];
 
@@ -166,8 +172,21 @@ final class HtmlSanitizer
                 $el->setAttribute('disabled', '');
                 break;
             case 'iframe':
-                if (!self::isOwnSubdomain($el->getAttribute('src'))) {
+                $src = $el->getAttribute('src');
+                $isTwitch = self::isTwitchPlayer($src);
+                if (!$isTwitch && !self::isOwnSubdomain($src)) {
                     return false;
+                }
+                // Un iframe no tiene hijos utiles (el navegador los trata como texto): fuera, para que no haya iframes anidados.
+                while ($el->firstChild !== null) {
+                    $el->removeChild($el->firstChild);
+                }
+                if ($isTwitch) {
+                    foreach (iterator_to_array($el->attributes) as $attr) {
+                        if (!in_array(strtolower($attr->nodeName), self::TWITCH_IFRAME_ATTRS, true)) {
+                            $el->removeAttribute($attr->nodeName);
+                        }
+                    }
                 }
                 $el->setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
                 $el->setAttribute('referrerpolicy', 'no-referrer');
@@ -198,6 +217,12 @@ final class HtmlSanitizer
         }
 
         return false;
+    }
+
+    /** Comparacion literal del prefijo: sin trim, sin minusculas, sin parse_url. Host y puerto quedan fijados por el prefijo. */
+    private static function isTwitchPlayer(string $url): bool
+    {
+        return str_starts_with($url, self::TWITCH_PLAYER_PREFIX);
     }
 
     private static function isOwnSubdomain(string $url): bool
