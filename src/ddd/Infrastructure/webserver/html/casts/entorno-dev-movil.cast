@@ -1,0 +1,8 @@
+{"version":2,"width":44,"height":12,"theme":{"fg":"#33cc33","bg":"#0a100a","palette":"#0d1a0d:#1f6b1f:#33cc33:#5faf00:#2d8659:#4a9c4a:#3cb371:#33cc33:#1a3318:#2e8b2e:#39ff14:#7fff00:#3cb371:#66cdaa:#00fa9a:#39ff14"}}
+[0.008, "o", "\u001b[1;35m$\u001b[0m nix run .#check\r\n"]
+[2.941, "o", "  api-identidad  OK 200  https://api.localhost:8001/health\r\n"]
+[3.718, "o", "  web-prueba     OK 200  https://web.localhost:8020/login\r\n"]
+[3.735, "o", "  framework      OK 200  https://web.localhost:8030/framework.js\r\n"]
+[3.851, "o", "  infra          OK      mysql_db memcached mongo\r\n"]
+[5.855, "o", "\r\n\u001b[1;35m$\u001b[0m nix run .#dev -- full\r\n"]
+[9.5,"o",""]

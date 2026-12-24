@@ -3,7 +3,7 @@
 [2.941, "o", "  api-identidad  OK 200  https://api.localhost:8001/health\r\n"]
 [3.718, "o", "  web-prueba     OK 200  https://web.localhost:8020/login\r\n"]
 [3.735, "o", "  framework      OK 200  https://web.localhost:8030/framework.js\r\n"]
-[3.851, "o", "  infra          OK      mysql_db memcached mongo_v3_6_3 mongo_v4_4\r\n"]
+[3.851, "o", "  infra          OK      mysql_db memcached mongo\r\n"]
 [5.855, "o", "\r\n\u001b[1;35m$\u001b[0m nix run .#dev -- full\r\n"]
 [7.127, "o", "\u001b[?1000l\u001b[?1002l\u001b[?1003l\u001b[?1006l\u001b[?2004l\u001b[?1049h\u001b[22;0;0t\u001b[?1h\u001b=\u001b[?25l\u001b[?7l\u001b[H\u001b[2J\u001b[?1000l\u001b[?1002l\u001b[?1003l\u001b[?1006l\u001b[?1000h\u001b[?1002h\u001b[?1003h\u001b[?1006h"]
 [7.127, "o", "\u001b[?2004l"]
