@@ -1,4 +1,8 @@
 [
+{"id":"matrix","titulo":"La página, en la Matrix","fecha":"2026-12-24","tipo":"componente","linea":"Las letras se vuelven signos, se sueltan y acaban en lluvia.",
+ "parrafos":["Son tres pasos. Cada letra cambia sin moverse de su sitio. Luego se desprenden y caen desde donde estaban. Al final, llueve.","La página no se toca: se tapa y se pinta encima. Al salir está como estaba."],
+ "demo":{"etiqueta":"pm-matrix","modulo":"https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.11.0/src/pm-matrix.js","boton":"Entrar en la Matrix","nota":"Es una animación a pantalla completa. Se sale con un toque o con Escape.","incrusta":true},
+ "enlaces":[{"texto":"En el laboratorio","url":"https://pascualmg.github.io/web-components/lab/#pm-matrix"}]},
 {"id":"pm-persist","titulo":"Un componente que se acuerda","fecha":"2026-12-24","tipo":"prueba","linea":"Envuelve a otro componente y le da memoria en tu navegador.",
  "parrafos":["Tocas algo, y entonces se guarda. Vuelves mañana y está como lo dejaste. Sin servidor y sin cuentas.","Si cambio el punto de partida, no te borro lo tuyo: sale un aviso y decides tú."],
  "demo":{"etiqueta":"pm-tree","modulo":"https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.9.0/src/pm-tree.js","atributos":{"editable":""},"memoria":"pildora-persist","datos":[{"id":"1","nombre":"Marca una y recarga"},{"id":"2","padre":"1","nombre":"Cajas","estado":"hecho"},{"id":"3","padre":"1","nombre":"Furgoneta"}]},
