@@ -2,7 +2,7 @@
   {
     "method": "GET",
     "path": "/",
-    "handler": "\\pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\RedirectController"
+    "handler": "\\pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\PortadaController"
   },
   {
     "method": "GET",

@@ -1,16 +1,680 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/rxjs/8.0.0-alpha.0/rxjs.umd.min.js"
-            integrity="sha512-RU/+KBY2y4DY3tDNOpeUJbg+qDu+VhUg4adCSXsFRMNaTjZ8MhfxVl/vSv16QGnjck9TQO3QXKDDAVwbqBjFxA=="
-            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<html lang="es" data-tema="marca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
+<meta name="description" content="Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pascualmg.dev/"><meta property="og:title" content="Pascual Muñoz Galián"><meta property="og:description" content="Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.">
+<meta name="theme-color" content="#08262b"><link rel="icon" href="data:,">
+<style>
+:root{--pm-bg:#1b1922;--pm-surface:#282531;--pm-text:#c9c7d1;--pm-strong:#f5f3fa;--pm-muted:#9a96a8;--pm-border:#403c4d;--pm-accent:#7cb0ea;--pm-bad:#e8776f;--pm-good:#7fc98b;--pm-bar:#f2b84b;--pm-font:"Segoe UI",system-ui,sans-serif}
+[data-tema=papel]{--pm-bg:#fbf8ef;--pm-surface:#ece6da;--pm-text:#4b4750;--pm-strong:#1d1a22;--pm-muted:#716b78;--pm-border:#cfc8bb;--pm-accent:#2f6fab;--pm-bad:#b93f36;--pm-good:#2d7d45;--pm-bar:#d0214f;--pm-anillo:#0b3f45}
+[data-tema=marca]{--pm-bg:#08262b;--pm-surface:#0f363c;--pm-text:#c3d6d6;--pm-strong:#fff3ef;--pm-muted:#93b0b1;--pm-border:#23525a;--pm-accent:#8fd0c6;--pm-bad:#ee8fa5;--pm-good:#8fd0c6;--pm-bar:#ff7f72;--pm-anillo:#fff3ef;--pm-lio:#8a2846;--pm-hilo:#c9637c;--pm-hilo-borde:#c9637c;--pm-orden:#2b7a82;--pm-orden-borde:#8fd0c6;--pm-pieza-texto:#fff;--pm-pieza-trazo:2}
+[data-tema=terminal]{--pm-bg:#0b110c;--pm-surface:#17231a;--pm-text:#a9c4ae;--pm-strong:#e2f7e5;--pm-muted:#7c9a82;--pm-border:#2b3f2f;--pm-accent:#e3b95b;--pm-bad:#e77f62;--pm-good:#6fd584;--pm-bar:#e8e2c8;--pm-font:ui-monospace,"Hack Nerd Font",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--pm-bg);color:var(--pm-text);font:16px/1.55 var(--pm-font)}
+main{container-type:inline-size;padding:clamp(28px,3.4vw,44px) clamp(20px,5vw,72px) 88px;max-width:1280px;width:100%;margin:0 auto}
+h1{font-size:clamp(34px,5.4vw,68px);line-height:1.04;letter-spacing:-.025em;color:var(--pm-strong);margin:6px 0 20px;max-width:16em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em;color:var(--pm-strong);margin:0 0 28px}
+#idioma{margin:56px 0 88px}#idioma>p{max-width:38em;margin:0 0 28px}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin:0}dt{font-size:22px;font-weight:600;color:var(--pm-accent)}dd{margin:4px 0 0}[hidden]{display:none!important}
+#nombre{margin:0;color:var(--pm-accent);font-weight:600}#entradilla{font-size:19px;max-width:38em;margin:0}#arriba{display:grid;grid-template:"t d" auto "v d" 1fr/minmax(0,.62fr) minmax(0,1fr);gap:22px 48px;margin:0 0 72px}#entradilla{grid-area:t}pm-video{grid-area:v}pm-enredo{grid-area:d}@container(max-width:860px){#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}}
+section{margin:0 0 88px}section>p.sub{max-width:38em;margin:0 0 28px;font-size:18px}h2+p.sub{margin-top:-14px}
+.menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 26px}.menu a{color:var(--pm-text);text-decoration:none;padding:6px 0}.menu a:hover{color:var(--pm-accent);text-decoration:underline;text-underline-offset:5px}.menu a:first-child{margin-right:auto;color:var(--pm-accent);font-weight:600}
+main a:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px}.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 48px}.lista a{font-size:19px;font-weight:600;color:var(--pm-accent);text-underline-offset:4px}.lista p{margin:4px 0 0}
+#gente .lista{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#gente li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}#gente img{width:52px;height:52px;border-radius:50%;background:var(--pm-surface)}#gente a{font-size:17px}
+#reclutadores{scroll-margin-top:24px;margin-bottom:0}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin:0}.pulsa a{padding:11px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa a:first-child{background:var(--pm-bar);border-color:var(--pm-bar);color:#1b0f0d}
+</style></head><body>
+<div id="todo">
+<main><nav class="menu" aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="/blog">Blog</a><a href="/cv">CV</a><a href="https://pascualmg.github.io/web-components/lab/">Laboratorio</a><a href="#reclutadores">Contacto</a></nav><h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div><h2 id="t2">Lo que vamos haciendo</h2><pm-tarjetas></pm-tarjetas><section id="compartimos"><h2>Lo que compartimos</h2><p class="sub"></p><pm-pasos></pm-pasos></section><section id="ahora"><h2>Ahora mismo</h2><pm-ahora></pm-ahora></section><h2>Cómo he llegado aquí</h2><pm-timeline></pm-timeline><section id="idioma"><h2>Un idioma común</h2><p>Media reunión se va en averiguar si todos hablan de lo mismo. Estas palabras las usan igual quien programa, quien no, y la IA.</p><dl></dl></section>
+<section id="leer"><h2>Para leer</h2><ul class="lista"></ul></section><section id="gente"><h2>Gente que me ha marcado</h2><ul class="lista"></ul></section>
+<section id="reclutadores"><h2>Hablamos</h2><p class="sub">Desde Murcia. Híbrido flexible o remoto completo.</p><p class="pulsa"><a href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a><a href="https://www.linkedin.com/in/pascual-mu%C3%B1oz-gali%C3%A1n-7b4b3896/">LinkedIn</a><a href="https://github.com/pascualmg">GitHub</a><a href="/cv">CV para imprimir</a></p></section>
+</main></div>
+<script id="perfiles" type="application/json">{
+  "pascual": {
+    "persona": {
+      "nombre": "Pascual Muñoz Galián",
+      "titular": "Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.",
+      "entradilla": "Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."
+    },
+    "aspecto": {
+      "tema": "marca",
+      "color": "#8fd0c6"
+    },
+    "video": null,
+    "remate": "La IA pone cinco lados. El sexto lo pones tú.",
+    "compartimos": {
+      "texto": "Lo que descubrimos trabajando, si le sirve a cualquiera, se comparte.",
+      "pasos": [
+        {
+          "estado": "publicado",
+          "cuando": "14 de abril de 2026",
+          "titulo": "symfony-command-ui",
+          "es": "Una pantalla web y una API para los comandos de un proyecto Symfony. Los lanza quien no sabe de consola, y también una IA.",
+          "ver": [
+            {
+              "texto": "El código",
+              "url": "https://github.com/pascualmg/symfony-command-ui"
+            }
+          ]
+        },
+        {
+          "estado": "publicado",
+          "cuando": "4 de diciembre de 2026",
+          "titulo": "cohete-mcp",
+          "es": "La misma idea, dada la vuelta: escribes un caso de uso normal, le pones una etiqueta y no hay que escribir nada más.",
+          "ver": [
+            {
+              "texto": "El código y el ejemplo entero",
+              "url": "https://github.com/pascualmg/cohete-mcp"
+            }
+          ],
+          "codigo": "#[UseCase(name: 'bar:register', description: 'Registers a bar',\n          mcp: true, http: true)]\nfinal class RegisterBar\n{\n    public function __invoke(RegisterBarInput $in)\n        : PromiseInterface\n    {\n        // tu código\n    }\n}",
+          "puertas": [
+            {
+              "nombre": "Consola",
+              "como": "bin/console bar:register --slug my-bar"
+            },
+            {
+              "nombre": "Formulario web",
+              "como": "Una pantalla por comando, sin dibujarla"
+            },
+            {
+              "nombre": "HTTP",
+              "como": "POST /commands/bar:register"
+            },
+            {
+              "nombre": "Herramienta para la IA",
+              "como": "La encuentra y la usa, por MCP"
+            }
+          ]
+        },
+        {
+          "estado": "en camino",
+          "titulo": "La misma magia, para Symfony",
+          "es": "Llevar lo de cohete-mcp a symfony-command-ui, y al último PHP. Todavía no existe: hoy symfony-command-ui se prueba hasta PHP 8.3."
+        }
+      ]
+    },
+    "ahora": [
+      {
+        "titulo": "symfony-command-ui",
+        "repo": "pascualmg/symfony-command-ui",
+        "texto": "Preparo el salto al último PHP, y que un caso de uso valga para todo."
+      },
+      {
+        "titulo": "cohete-mcp",
+        "repo": "pascualmg/cohete-mcp",
+        "texto": "Escrita y probada. Lo siguiente es estrenarla en una aplicación de verdad."
+      },
+      {
+        "titulo": "autonix",
+        "texto": "Hago el panel: ver un proyecto dibujado y manejarlo desde el dibujo."
+      },
+      {
+        "titulo": "Esta web",
+        "repo": "pascualmg/cohete",
+        "texto": "La estoy rehaciendo. Es un proyecto más del método."
+      }
+    ],
+    "leer": [
+      {
+        "titulo": "CQRS sin humo",
+        "texto": "Separar lo que escribes de lo que lees, con un ejemplo real en Cohete.",
+        "url": "/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete"
+      },
+      {
+        "titulo": "Zas en toda la boca",
+        "texto": "Cohete contra FrankenPHP: pruebas que puedes repetir, con sus límites. Lo firma Ambrosio, mi IA.",
+        "url": "/blog/ambrosio/zas-en-toda-la-boca"
+      },
+      {
+        "titulo": "Observables en PHP",
+        "texto": "Un bar en tiempo real. Lo firma Ambrosio, mi IA.",
+        "url": "/blog/ambrosio/observables-en-php"
+      },
+      {
+        "titulo": "Observables para novatos",
+        "texto": "Lo mismo, explicado desde cero. Lo firma Ambrosio, mi IA.",
+        "url": "/blog/ambrosio/observables-para-novatos"
+      },
+      {
+        "titulo": "Web Components sin miedo",
+        "texto": "Hacer front con lo que ya trae el navegador. Lo firma Ambrosio, mi IA.",
+        "url": "/blog/ambrosio/web-components-sin-miedo"
+      }
+    ],
+    "gente": [
+      {
+        "titulo": "Carlos Buenosvinos",
+        "texto": "El profesor que me marcó.",
+        "github": "carlosbuenosvinos"
+      },
+      {
+        "titulo": "Daniel Aguilera",
+        "texto": "El mejor TL que he tenido.",
+        "github": "Twinber"
+      },
+      {
+        "titulo": "José Manuel Lucas",
+        "texto": "El front de mi vida.",
+        "github": "jmlweb"
+      },
+      {
+        "titulo": "Jesús Perera",
+        "texto": "Las mónadas, Haskell y el mejor Black Friday de mi vida.",
+        "github": "egosum"
+      }
+    ],
+    "publicable": true,
+    "oferta": null,
+    "piezas": [
+      "web",
+      "pagos",
+      "correos",
+      "clientes",
+      "colas",
+      "base de datos",
+      "avisos",
+      "informes",
+      "tareas",
+      "buscador"
+    ],
+    "tarjetas": [
+      {
+        "estado": "en uso",
+        "titulo": "autonix",
+        "es": "Mi método para que una persona dirija a varios agentes de IA sin perder el mando.",
+        "para": "Para que un proyecto arranque, se pruebe y se entienda igual en cualquier ordenador.",
+        "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImF1dG9uaXgiPjx0aXRsZT5hdXRvbml4PC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBiM2Y0NSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNTYpIHNjYWxlKDEuNjIpIj48cGF0aCBmaWxsPSIjZmZmM2VmIiBkPSJNNTUuNiAtNjcuOUwwIC0xMDBMLTg2LjYgLTUwTC04Ni42IDUwTDAgMTAwTDU1LjYgNjcuOUw1NS42IDI4LjY0TDAgNjAuNzRMLTUyLjYgMzAuMzdMLTUyLjYgLTMwLjM3TDAgLTYwLjc0TDU1LjYgLTI4LjY0WiIvPjxwYXRoIGZpbGw9IiNmZjdmNzIiIGQ9Ik01Mi42IC05NUw4Ni42IC05NUw4Ni42IDk1TDUyLjYgOTVaIi8+PC9nPjwvc3ZnPgo="
+      },
+      {
+        "estado": "en uso",
+        "titulo": "Cohete",
+        "es": "Mi framework de PHP asíncrono. Esta web corre sobre él.",
+        "para": "Para webs y servicios en tiempo real con un solo proceso.",
+        "ver": [
+          {
+            "texto": "El código",
+            "url": "https://github.com/pascualmg/cohete-framework"
+          }
+        ]
+      },
+      {
+        "estado": "en uso",
+        "titulo": "Web Components",
+        "es": "Mis piezas para la web, sin framework y sin compilar nada.",
+        "para": "Para montar una página con piezas que ya están probadas. Esta usa varias.",
+        "ver": [
+          {
+            "texto": "El laboratorio",
+            "url": "https://pascualmg.github.io/web-components/lab/"
+          }
+        ]
+      },
+      {
+        "estado": "en pruebas",
+        "titulo": "prenda.",
+        "es": "Gestión para casas de empeño: contratos, caja, libro de registro y subastas.",
+        "para": "Para llevar la tienda desde el navegador. La demo tiene datos inventados.",
+        "ver": [
+          {
+            "texto": "La demo",
+            "url": "https://prenda.pascualmg.dev/"
+          }
+        ]
+      },
+      {
+        "estado": "en pruebas",
+        "titulo": "Marchando",
+        "es": "La carta de un bar en el móvil, con pedidos que llegan a la barra al momento.",
+        "para": "Para pedir desde la mesa sin instalar nada ni registrarse.",
+        "ver": [
+          {
+            "texto": "Marchando",
+            "url": "https://marchan.do"
+          }
+        ]
+      },
+      {
+        "estado": "en uso",
+        "titulo": "alma",
+        "es": "Memoria propia para agentes de IA, escrita en Haskell.",
+        "para": "Para que una IA recuerde quién es y qué hizo de una conversación a otra.",
+        "ver": [
+          {
+            "texto": "alma",
+            "url": "https://alma.pascualmg.dev"
+          }
+        ]
+      },
+      {
+        "estado": "en uso",
+        "titulo": "Estudio de música en código",
+        "es": "Un estudio entero que arranca con un comando. Las canciones se escriben como programas.",
+        "para": "Para componer, grabar y ver que el método vale para algo que no es una web.",
+        "ver": [
+          {
+            "texto": "Las canciones",
+            "url": "https://github.com/pascualmg/canciones"
+          }
+        ]
+      }
+    ],
+    "idioma": [
+      {
+        "palabra": "Autonixificar",
+        "def": "Dejar un proyecto listo para que cualquiera, persona o IA, lo arranque, lo pruebe y lo entienda. «¿Ese ya está autonixificado?»"
+      },
+      {
+        "palabra": "Burbuja",
+        "def": "El proyecto con todo lo que necesita, sin tocar producción. «Rómpelo tranquilo, que estás en la burbuja.»"
+      },
+      {
+        "palabra": "Arnés",
+        "def": "Lo que deja trabajar a la IA sin que se caiga nadie. «Primero el arnés.»"
+      },
+      {
+        "palabra": "El mando",
+        "def": "Lo que no se delega. «La IA propone, pero el mando lo tienes tú.»"
+      }
+    ],
+    "etapas": [
+      {
+        "cuando": "2026, sigue",
+        "titulo": "autonix: el método, puesto en limpio",
+        "problema": "La IA ya sabe programar. Lo que falta es el sitio de la persona: si lo mira todo, se ahoga; si no mira nada, deja de decidir.",
+        "hice": "Puse por escrito mi forma de trabajar. Primero se acuerda con ejemplos qué tiene que pasar, en el idioma del negocio. Esos ejemplos son las pruebas, y se escriben antes que el código. Con la IA, eso ya no es opcional. Un comando arranca el proyecto. Un agente construye, otro revisa y yo decido.",
+        "cambio": "La uso igual en proyectos que no se parecen: una web, un servidor en Haskell y un estudio de música.",
+        "frase": "autonix no opina sobre tu tecnología. Opina sobre cómo la controlas.",
+        "ver": [
+          {
+            "texto": "semilla del estudio de música",
+            "url": "https://github.com/pascualmg/canciones"
+          },
+          {
+            "texto": "una canción hecha con él",
+            "url": "/blog/cecilio/el-bug-roig"
+          }
+        ]
+      },
+      {
+        "cuando": "nov-dic 2026",
+        "titulo": "Productos desde cero: la prueba",
+        "problema": "Un método que solo se ha usado en un sitio puede ser casualidad. Tenía que probarlo empezando de cero y con otra tecnología.",
+        "hice": "Tres productos, yo solo, dirigiendo a un equipo de agentes de IA.",
+        "cambio": "Dos tuvieron su primera versión en horas: prenda., en una noche y una mañana; alma, en dos horas y media.",
+        "ver": [
+          {
+            "texto": "prenda.",
+            "url": "https://prenda.pascualmg.dev/"
+          },
+          {
+            "texto": "vídeos",
+            "url": "https://prenda.pascualmg.dev/videos"
+          },
+          {
+            "texto": "Marchando",
+            "url": "https://marchan.do"
+          },
+          {
+            "texto": "alma",
+            "url": "https://alma.pascualmg.dev"
+          }
+        ]
+      },
+      {
+        "cuando": "abril de 2026, sigue",
+        "titulo": "symfony-command-ui: quitar trabajo repetido",
+        "problema": "Muchos proyectos Symfony tienen su lógica útil encerrada en comandos de consola. Solo la usa quien se los sabe.",
+        "hice": "Una librería que les pone una pantalla web y una API, para personas y para agentes de IA.",
+        "cambio": "Lanzar esas tareas ya no exige saberse la consola. La receta está aceptada en el repositorio de recetas de la comunidad de Symfony desde el 5 de mayo de 2026, y la librería lleva 742 instalaciones en Packagist (24-dic).",
+        "ver": [
+          {
+            "texto": "El código",
+            "url": "https://github.com/pascualmg/symfony-command-ui"
+          },
+          {
+            "texto": "la receta aceptada",
+            "url": "https://github.com/symfony/recipes-contrib/pull/1972"
+          }
+        ]
+      },
+      {
+        "cuando": "desde octubre de 2024, sigue",
+        "titulo": "Un equipo con mucho código antiguo",
+        "corto": "Código antiguo",
+        "problema": "Unos veinte servicios, escritos durante más de diez años. Montar el entorno en un ordenador nuevo costaba días, y casi todo se probaba en entornos compartidos.",
+        "hice": "Primero conseguí que cada proyecto arrancara igual en cualquier ordenador. Después los uní para levantarlos juntos con un comando. Y con negocio, las tareas se escriben como ejemplos que se pueden probar.",
+        "cambio": "El sistema entero arranca con un comando. Personas y agentes prueban en local, sin tocar producción.",
+        "ver": [
+          {
+            "texto": "grabación de la terminal",
+            "url": "/casts/entorno-dev.cast"
+          }
+        ]
+      },
+      {
+        "cuando": "junio de 2024",
+        "titulo": "Enseñar",
+        "problema": "Lo que sabe una persona no le sirve al equipo si no sabe explicarlo.",
+        "hice": "Di formación de desarrollo web a profesionales en Grupo Euroformac.",
+        "ver": [
+          {
+            "texto": "«CQRS sin humo»",
+            "url": "/blog/pascual/cqrs-sin-humo-con-un-ejemplo-real-en-cohete"
+          }
+        ],
+        "pendiente": [
+          "cambio"
+        ]
+      },
+      {
+        "cuando": "2023, sigue",
+        "titulo": "Cohete: mi propio framework",
+        "problema": "Quería un PHP que no se quedara parado esperando, y no depender de Symfony para tenerlo.",
+        "hice": "Diseñé Cohete: asíncrono, pequeño y con el negocio separado de la técnica. La base la puse yo; con la IA lo separé en piezas y lo publiqué en 2026 para que lo use cualquiera.",
+        "cambio": "Mi web corre entera sobre él: portfolio, blog, chat y la puerta por la que publican las IA. Ahí pruebo una idea de verdad antes de llevarla a un equipo.",
+        "ver": [
+          {
+            "texto": "El blog que corre sobre él",
+            "url": "/blog"
+          },
+          {
+            "texto": "el código",
+            "url": "https://github.com/pascualmg/cohete-framework"
+          }
+        ]
+      },
+      {
+        "cuando": "2013-2023",
+        "titulo": "PcComponentes: diez años dentro de una tienda grande",
+        "problema": "La postventa y la atención al cliente dependían de mucho trabajo a mano.",
+        "hice": "Automaticé esos procesos para que avanzaran solos de un paso al siguiente. También hice microservicios, el configurador de ordenadores y campañas de Black Friday. Ahí me formé en DDD con Carlos Buenosvinos.",
+        "cambio": "Lo que se hacía a mano pasó a hacerse solo."
+      }
+    ]
+  }
+}
+</script>
+<script>
+// <pm-timeline>: una trayectoria contada por etapas. Cada una: qué problema había, qué hice, qué cambió y qué se ve.
+// Datos: el atributo src (URL de un JSON) o la propiedad .data = { etapas: [...] }.
+// Etapa: { cuando, titulo, problema, hice, cambio, frase?, ver?: [{ texto, url }], pendiente? }
+// Aspecto: variables --pm-* desde fuera. Sin dependencias. Los datos entran como texto, nunca como HTML.
+(() => {
+const css = `
+:host { display:block; container-type:inline-size; color:var(--pm-text,#c9c7d1); font:400 17px/1.55 var(--pm-font,system-ui,sans-serif);
+  --mal:var(--pm-bad,#e8776f); --bien:var(--pm-good,#7fc98b); --ac:var(--pm-accent,#7cb0ea); --fuerte:var(--pm-strong,#f5f3fa);
+  --sup:var(--pm-surface,#24222c); --linea:var(--pm-border,#403c4d); --tenue:var(--pm-muted,#9a96a8); }
+* { box-sizing:border-box; margin:0; }
+nav { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:56px; }
+nav button { all:unset; cursor:pointer; width:92px; height:104px; display:grid; place-content:center; text-align:center; padding:8px;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--sup); color:var(--tenue); font-size:12px; line-height:1.2;
+  transition:background .5s,color .5s; }
+nav button b { display:block; font-size:22px; color:var(--fuerte); transition:color .5s; }
+nav button.vista { background:var(--bien); color:#14231a; } nav button.vista b { color:#14231a; }
+nav button:hover { background:var(--ac); color:#10151c; } nav button:hover b { color:#10151c; }
+nav button:focus-visible { background:var(--fuerte); color:#15131a; } nav button:focus-visible b { color:#15131a; }
+ol { list-style:none; padding:0; position:relative; }
+li { position:relative; display:grid; grid-template-columns:150px 1fr; gap:0 64px; padding-bottom:72px; scroll-margin-top:24px; }
+li::before { content:''; position:absolute; left:181px; top:0; bottom:0; width:2px; background:var(--linea); }
+li:last-child::before { bottom:auto; height:28px; }
+.hex { position:absolute; left:167px; top:4px; width:30px; height:34px; background:var(--mal);
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); transition:background 1s .35s; }
+li.vista .hex { background:var(--bien); }
+.cuando { text-align:right; color:var(--tenue); font-size:15px; padding-top:9px; }
+h3 { font-size:clamp(23px,4cqi,32px); line-height:1.15; color:var(--fuerte); text-wrap:balance; margin-bottom:22px; }
+.pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+.paso { border-top:3px solid var(--c); padding-top:12px; }
+.paso strong { display:block; font-size:14px; color:var(--c); margin-bottom:6px; }
+.p1 { --c:var(--mal); } .p2 { --c:var(--ac); } .p3 { --c:var(--bien); }
+.p3 p { color:var(--fuerte); }
+.falta p { color:var(--tenue); font-style:italic; }
+blockquote { margin-top:24px; font-size:20px; line-height:1.4; color:var(--fuerte); max-width:34em; }
+.ver { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.ver a { color:var(--fuerte); text-decoration:none; font-size:15px; padding:8px 14px; border:1px solid var(--linea); border-radius:8px; }
+.ver a::after { content:' ↗'; color:var(--ac); } .ver a:hover { border-color:var(--ac); }
+terminal-cast { margin-top:20px; }
+.ver a:focus-visible { outline:2px solid var(--ac); outline-offset:2px; }
+@container (max-width:820px) {
+  li { display:block; padding-left:46px; padding-bottom:56px; } li::before { left:14px; } .hex { left:0; }
+  .cuando { text-align:left; margin-bottom:6px; } .pasos { grid-template-columns:1fr; gap:18px; }
+  nav { margin-bottom:40px; } nav button { width:74px; height:84px; font-size:10.5px; } nav button b { font-size:18px; }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }`;
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pascualmg Portfolio</title>
-    <script type="module" src="js/atomic/organism/PascualmgSpa.js?v=2026120501"></script>
-</head>
-<body>
-<spa-pascualmg></spa-pascualmg>
-</body>
-</html>
+const el = (tag, cls, ...hijos) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...hijos.filter(h => h != null)); return n; };
+const urlBuena = u => { try { return /^https?:$/.test(new URL(u, location.href).protocol) || String(u).startsWith('/'); } catch { return false; } };
+const paso = (cls, nombre, texto) => el('div', `paso ${cls}${texto ? '' : ' falta'}`, el('strong', '', nombre), el('p', '', texto || 'Por contar.'));
+
+// Una grabación de terminal (.cast) se ve aquí mismo con el <terminal-cast> de la web; si no se puede, queda el enlace.
+const reproduce = (a, v) => { const u = new URL(v.url, location.href); if (u.origin !== location.origin || !/^http/.test(u.protocol)) return;
+  a.onclick = async e => { e.preventDefault(); try { await import(new URL('/js/atomic/atom/TerminalCast.js', location.href)); const t = document.createElement('terminal-cast'); t.setAttribute('src', u.pathname); t.setAttribute('titulo', v.texto || ''); a.parentNode.after(t); a.remove(); } catch { location.href = v.url; } }; };
+class PmTimeline extends HTMLElement {
+  static observedAttributes = ['src'];
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  async attributeChangedCallback(_, __, src) {
+    if (!src) return;
+    try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); const d = await r.json(); if (this.getAttribute('src') === src) this.data = d; }
+    catch (e) { this.shadowRoot.replaceChildren(el('p', '', 'No se han podido cargar las etapas. Recarga la página.')); console.error('pm-timeline', src, e); }
+  }
+  disconnectedCallback() { this.ojo?.disconnect(); }
+  get data() { return this._data; }
+  set data(d) {
+    this._data = d; this.ojo?.disconnect();
+    const etapas = d?.etapas || [], nav = el('nav'), ol = el('ol');
+    nav.setAttribute('aria-label', 'Etapas');
+    etapas.forEach((e, i) => {
+      const enlaces = (e.ver || []).filter(v => v.url && urlBuena(v.url)).map(v => { const a = el('a', '', v.texto || v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener'; if (/\.cast$/.test(v.url)) reproduce(a, v); return a; });
+      const li = el('li', '', el('p', 'cuando', e.cuando || ''), el('span', 'hex'), el('div', '',
+        el('h3', '', e.titulo || 'Sin título'),
+        el('div', 'pasos', ...[['p1', 'Qué problema había', 'problema'], ['p2', 'Qué hice', 'hice'], ['p3', 'Qué cambió', 'cambio']].filter(([, , k]) => e[k] || !d.publicable).map(([c, t, k]) => paso(c, t, e[k]))),
+        e.frase ? el('blockquote', '', e.frase) : null, enlaces.length ? el('div', 'ver', ...enlaces) : null));
+      const corto = e.corto || (e.titulo || '').split(':')[0], anio = ((e.cuando || '').match(/\d{4}/) || ['·'])[0];
+      const b = el('button', '', el('b', '', anio), corto);
+      b.type = 'button'; b.title = e.titulo || '';
+      b.onclick = () => li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      li.boton = b; nav.append(b); ol.append(li);
+    });
+    this.shadowRoot.replaceChildren(el('style', '', css), nav, ol);
+    this.ojo = new IntersectionObserver(xs => xs.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vista'); x.target.boton.classList.add('vista'); this.ojo.unobserve(x.target); } }), { rootMargin: '0px 0px -35% 0px' });
+    ol.childNodes.forEach(li => this.ojo.observe(li));
+  }
+}
+customElements.define('pm-timeline', PmTimeline);
+})();
+// <pm-enredo>: un enredo de piezas que el visitante ordena arrastrando una barra. .piezas = ['web', 'pagos', ...]
+// .remate = 'frase' (opcional): al final el panal se recoge y queda el logotipo de autonix. La barra es su sexto lado.
+// La barra es también el cursor: parpadea despacio hasta que alguien la toca.
+(() => {
+const NS = 'http://www.w3.org/2000/svg', W = 760, H = 430, R = 62, CARRIL = H + 40, ALTO = H + 80, X0 = 30, X1 = W - 30;
+// El logotipo, tal cual en logos/autonix-simbolo.svg: el anillo de cinco lados, y la barra de x 52.6 a 86.6 y de y -95 a 95.
+const ANILLO = 'M55.6 -67.9L0 -100L-86.6 -50L-86.6 50L0 100L55.6 67.9L55.6 28.64L0 60.74L-52.6 30.37L-52.6 -30.37L0 -60.74L55.6 -28.64Z';
+const LE = 1.7, BX = 52.6 * LE, BY = -95 * LE, BW = 34 * LE, BH = 190 * LE, CX = W / 2, CY = H / 2;
+const s = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
+const azar = i => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x - Math.floor(x); };
+const entre = (v, a, b) => Math.max(a, Math.min(b, v)), suave = v => v * v * (3 - 2 * v), m = (x, y, q) => x + (y - x) * q;
+const vertice = (i, r) => { const a = Math.PI / 180 * (60 * i - 90); return [r * Math.cos(a), r * Math.sin(a)]; };
+const css = `:host{display:block;font-family:var(--pm-font,system-ui,sans-serif);color:var(--pm-muted,#9a96a8);--barra:var(--pm-bar,#f2b84b)}
+.lienzo{position:relative}svg{display:block;width:100%;height:auto;overflow:visible}.hilo{fill:none;stroke:var(--pm-hilo,var(--pm-bad,#e8776f));stroke-width:2}
+.pieza polygon{stroke-width:var(--pm-pieza-trazo,5)}text{font-size:17px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--pm-pieza-texto,var(--pm-bg,#1b1922))}
+.carril{stroke:var(--pm-border,#403c4d);stroke-width:6;stroke-linecap:round}.fin{fill:none;stroke:var(--barra);stroke-width:3;stroke-dasharray:5 5}
+.anillo{fill:var(--pm-anillo,#fff3ef)}.barra{fill:var(--barra)}.espera .barra{animation:late 1.8s ease-in-out infinite}@keyframes late{0%,45%{opacity:1}70%,80%{opacity:.12}100%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.espera .barra{animation:none}}
+input{-webkit-appearance:none;appearance:none;position:absolute;margin:0;left:calc(${X0 / W * 100}% - 22px);width:calc(${(X1 - X0) / W * 100}% + 44px);top:${H / ALTO * 100}%;height:${(ALTO - H) / ALTO * 100}%;background:none;cursor:grab;touch-action:pan-y;outline:none}
+input:active{cursor:grabbing}input::-webkit-slider-runnable-track{height:100%;background:none}input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;background:none}
+input::-moz-range-track{background:none}input::-moz-range-thumb{width:44px;height:100%;border:0;background:none}
+.lienzo:has(input:focus-visible){outline:2px solid var(--barra);outline-offset:8px;border-radius:8px}
+.pies{display:flex;justify-content:space-between;color:var(--pm-strong,#fff);font-size:15px;margin-top:2px}p{margin:6px 0 0;font-size:14px;min-height:1.5em}p.fin-frase{color:var(--pm-strong,#fff);font-size:17px;font-weight:600}
+@media(max-width:600px){text{font-size:21px}}`;
+class PmEnredo extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  set remate(t) { this._remate = t || ''; this.mueve?.(); }
+  set piezas(ps) {
+    ps = (ps || []).slice(0, 12); this.hidden = ps.length < 3; const clave = ps.join('|');
+    if (this.hidden || clave === this.clave) return; this.clave = clave;
+    const cols = Math.ceil(ps.length / 2), dx = R * Math.sqrt(3), x0 = (W - (cols - .5) * dx) / 2 + dx / 4;
+    const n = ps.map((t, i) => { const f = i < cols ? 0 : 1, c = f ? i - cols : i;
+      return { t, x1: x0 + c * dx + f * dx / 2, y1: H / 2 - R * .75 + f * R * 1.5, x0: 70 + (i * 7 % ps.length + azar(i)) / ps.length * (W - 140), y0: 65 + azar(i + 40) * (H - 130), g: (azar(i + 80) - .5) * 60 }; });
+    // En el enredo se cruzan las líneas, no los nombres: se apartan las piezas hasta que ninguna pisa a otra.
+    const D = 2 * R + 2;
+    for (let v = 0, choca = true; choca && v < 4000; v++) { choca = false;
+      n.forEach((a, i) => n.slice(i + 1).forEach(b => { let x = b.x0 - a.x0, y = b.y0 - a.y0; const d = Math.hypot(x, y) || 1; if (d >= D) return; choca = true;
+        const k = (D - d + 1) / d / 2; x *= k; y *= k; a.x0 -= x; a.y0 -= y; b.x0 += x; b.y0 += y; }));
+      n.forEach(o => { o.x0 = entre(o.x0, 64, W - 64); o.y0 = entre(o.y0, 64, H - 64); }); }
+    const svg = s('svg', { viewBox: `0 0 ${W} ${ALTO}`, 'aria-hidden': 'true' }), panal = s('g', {}), logo = s('g', {});
+    const hilos = n.flatMap((_, i) => [3, 4, 7].map(k => [i, (i + k) % n.length])).filter(([a, b]) => a !== b).map(([a, b], i) => { const p = s('path', { class: 'hilo' }); panal.append(p); return { a, b, p, k: (azar(i + 9) - .5) * 240 }; });
+    const pts = Array.from({ length: 6 }, (_, i) => vertice(i, R).join()).join(' ');
+    n.forEach(o => { o.n = s('g', { class: 'pieza' }); o.f = s('polygon', { points: pts }); const t = s('text', {}), w = o.t.split(' de '); w.forEach((x, i) => { const u = s('tspan', { x: 0, dy: i ? 21 : w.length > 1 ? -9 : 0 }); u.textContent = i ? 'de ' + x : x; t.append(u); }); o.n.append(o.f, t); panal.append(o.n); });
+    logo.append(s('path', { class: 'anillo', d: ANILLO }));
+    const carril = s('line', { class: 'carril', x1: X0, x2: X1, y1: CARRIL, y2: CARRIL }), fin = s('circle', { class: 'fin', cx: X1, cy: CARRIL, r: 14 }), barra = s('rect', { class: 'barra' });
+    svg.append(panal, carril, fin, logo, barra);
+    const caja = el('div'), mando = el('input'), pies = el('div'), nota = el('p'); caja.className = 'lienzo espera'; pies.className = 'pies';
+    Object.assign(mando, { type: 'range', min: 0, max: 1000, step: 'any', value: 0 }); mando.setAttribute('aria-label', 'Ordenar el sistema');
+    mando.onkeydown = e => { const d = { ArrowRight: 50, ArrowUp: 50, ArrowLeft: -50, ArrowDown: -50 }[e.key]; if (d) { e.preventDefault(); mando.value = +mando.value + d; this.mueve(); } };
+    pies.append(el('span', 'Así lo encuentro'), el('span', 'Así lo dejo')); caja.append(svg, mando);
+    this.mueve = () => { const v = mando.value / 1000, hay = !!this._remate, o1 = hay ? entre(v / .72, 0, 1) : v, q = suave(o1), f = hay ? suave(entre((v - .8) / .2, 0, 1)) : 0;
+      n.forEach((o, i) => { o.x = m(o.x0, o.x1, q); o.y = m(o.y0, o.y1, q); o.n.setAttribute('transform', `translate(${m(o.x, CX, f)} ${m(o.y, CY, f)}) rotate(${m(o.g, 0, q)}) scale(${1 - f})`);
+        const k = entre(o1 * 1.8 - i / n.length * .8, 0, 1) * 100;
+        o.f.style.fill = `color-mix(in oklab, var(--pm-orden,var(--pm-good,#7fc98b)) ${k}%, var(--pm-lio,var(--pm-bad,#e8776f)))`;
+        o.f.style.stroke = `color-mix(in oklab, var(--pm-orden-borde,var(--pm-bg,#1b1922)) ${k}%, var(--pm-hilo-borde,var(--pm-bg,#1b1922)))`; });
+      hilos.forEach(h => { const A = n[h.a], B = n[h.b], k = h.k * (1 - q); h.p.setAttribute('d', `M${A.x} ${A.y}Q${(A.x + B.x) / 2 + k} ${(A.y + B.y) / 2 - k} ${B.x} ${B.y}`); h.p.style.opacity = .75 * (1 - q); });
+      logo.setAttribute('transform', `translate(${CX} ${CY}) scale(${f * LE})`); logo.style.opacity = f; fin.style.opacity = hay ? (f ? 1 : .55) : 0;
+      const r = { x: m(X0 + v * (X1 - X0) - 8, CX + BX, f), y: m(CARRIL - 30, CY + BY, f), width: m(16, BW, f), height: m(60, BH, f) }; for (const k in r) barra.setAttribute(k, r[k]);
+      const acaba = f > .98; nota.className = acaba ? 'fin-frase' : ''; nota.textContent = acaba ? this._remate : 'Arrastra la barra. Es un dibujo, con piezas inventadas.';
+      mando.setAttribute('aria-valuetext', acaba ? this._remate : o1 < .1 ? 'enredado' : o1 > .95 ? 'ordenado' : 'a medias'); };
+    const tocada = () => caja.classList.remove('espera');
+    mando.oninput = this.mueve; mando.onpointerdown = tocada; mando.addEventListener('input', tocada); mando.addEventListener('focus', tocada); this.mueve();
+    const st = el('style', css); this.shadowRoot.replaceChildren(st, caja, pies, nota);
+  }
+}
+customElements.define('pm-enredo', PmEnredo);
+})();
+// <pm-tarjetas>: lo que vamos haciendo. .tarjetas = [{ titulo, estado, es, para, ver?: [{ texto, url }], borrador?, logo? }]
+// logo: una imagen data:image/…, o 'hueco' para reservar el sitio.
+// Los datos entran como texto, nunca como HTML. Aspecto: las mismas variables --pm-* que pm-timeline.
+(() => {
+const css = `:host{display:block;margin:0 0 88px;container-type:inline-size;font:400 16px/1.5 var(--pm-font,system-ui,sans-serif);color:var(--pm-text,#c9c7d1)}
+*{box-sizing:border-box;margin:0}ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px}
+li{display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--pm-surface,#282531);border:1px solid transparent;border-radius:14px}
+li.borrador{background:none;border:1px dashed var(--pm-border,#403c4d)}
+.estado{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--pm-muted,#9a96a8)}
+.estado::before{content:'';width:13px;height:15px;background:var(--c);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.nombre{display:flex;flex-wrap:nowrap;align-items:center;gap:14px;margin:0;padding:0}.logo{flex:none;width:56px;height:56px;border-radius:10px}span.logo{border:1px dashed var(--pm-muted,#9a96a8)}
+h3{font-size:22px;line-height:1.2;color:var(--pm-strong,#f5f3fa)}.es{color:var(--pm-strong,#f5f3fa)}
+div{display:flex;flex-wrap:wrap;gap:14px;margin-top:auto;padding-top:6px}a{color:var(--pm-accent,#7cb0ea);text-underline-offset:4px}a:focus-visible{outline:2px solid;outline-offset:3px}`;
+const COLOR = { 'en uso': 'var(--pm-good,#7fc98b)', 'en pruebas': 'var(--pm-accent,#7cb0ea)', 'en camino': 'var(--pm-muted,#9a96a8)' };
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+const buena = u => { try { return /^https?:$/.test(new URL(u, location.href).protocol); } catch { return false; } };
+class PmTarjetas extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  set tarjetas(ts) {
+    const ul = el('ul'); this.hidden = !ts?.length;
+    (ts || []).forEach(t => {
+      const li = el('li', t.borrador ? 'borrador' : ''), e = el('p', 'estado', (t.estado || '') + (t.borrador ? ' · borrador' : ''));
+      e.style.setProperty('--c', COLOR[t.estado] || COLOR['en camino']);
+      const h = el('h3', '', t.titulo || 'Sin título'); let nombre = h;
+      if (t.logo) { const l = el(/^data:image\//.test(t.logo) ? 'img' : 'span', 'logo'); if (l.localName === 'img') { l.src = t.logo; l.alt = ''; } nombre = el('div', 'nombre'); nombre.append(l, h); }
+      li.append(e, nombre, el('p', 'es', t.es), el('p', '', t.para));
+      const ver = (t.borrador ? [] : t.ver || []).filter(v => v.url && buena(v.url));
+      if (ver.length) { const d = el('div'); ver.forEach(v => { const a = el('a', '', v.texto || v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener'; d.append(a); }); li.append(d); }
+      ul.append(li);
+    });
+    this.shadowRoot.replaceChildren(el('style', '', css), ul);
+  }
+}
+customElements.define('pm-tarjetas', PmTarjetas);
+})();
+// <pm-video>: un vídeo que no pesa ni arranca hasta que alguien le da. .video = { titulo, url? }
+// Sin url enseña el hueco, y no es un botón: no se promete lo que no hay.
+(() => {
+const css = `:host{display:block;font:400 16px/1.4 var(--pm-font,system-ui,sans-serif)}*{box-sizing:border-box}
+.caja{all:unset;box-sizing:border-box;display:block;position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--pm-surface,#282531)}
+button.caja{cursor:pointer}button.caja:focus-visible{outline:3px solid var(--pm-accent,#7cb0ea);outline-offset:4px}
+svg{position:absolute;inset:0;width:100%;height:100%}.c{fill:var(--pm-border,#403c4d);opacity:.55}.m{fill:var(--pm-accent,#7cb0ea);transition:fill .2s}button:hover .m{fill:var(--pm-strong,#f5f3fa)}.t{fill:var(--pm-bg,#1b1922)}
+.pie{position:absolute;left:18px;right:18px;bottom:14px;color:var(--pm-strong,#f5f3fa);font-weight:600}.hueco{border:1px dashed var(--pm-muted,#9a96a8)}
+@media(max-width:600px){.f1{display:none}.pie{font-size:15px}}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#000}`;
+const NS = 'http://www.w3.org/2000/svg', s = (t, a) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
+const hex = (x, y, r) => Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i - 90); return `${(x + r * Math.cos(a)).toFixed(1)},${(y + r * Math.sin(a)).toFixed(1)}`; }).join(' ');
+const buena = u => { try { const p = new URL(u, location.href).protocol; return p === 'https:' || p === 'http:' || p === location.protocol; } catch { return false; } };
+class PmVideo extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  set video(v) {
+    const clave = JSON.stringify(v || null); if (clave === this.clave) return; this.clave = clave;
+    this.hidden = !v; if (!v) return this.shadowRoot.replaceChildren();
+    const hay = v.url && buena(v.url), st = document.createElement('style'), b = document.createElement(hay ? 'button' : 'div'), pie = document.createElement('span');
+    st.textContent = css; b.className = hay ? 'caja' : 'caja hueco'; pie.className = 'pie'; pie.textContent = hay ? v.titulo : `${v.titulo} · en preparación`;
+    const g = s('svg', { viewBox: '0 0 640 360', 'aria-hidden': 'true', preserveAspectRatio: 'xMidYMid slice' }), R = 52, dx = R * Math.sqrt(3);
+    [[-2, 0], [-1, 0], [1, 0], [2, 0], [-1.5, -1], [-.5, -1], [.5, -1], [1.5, -1], [-.5, 1], [.5, 1]].forEach(([c, f]) => g.append(s('polygon', { class: `c f${f}`, points: hex(320 + c * dx, 165 + f * R * 1.5, R - 3) })));
+    if (hay) g.append(s('polygon', { class: 'm', points: hex(320, 165, R - 3) }), s('path', { class: 't', d: 'M306 143v44l36-22z' }));
+    b.append(g, pie);
+    if (hay) { b.type = 'button'; b.setAttribute('aria-label', `Ver el vídeo: ${v.titulo}`);
+      b.onclick = () => { const x = document.createElement('video'); Object.assign(x, { controls: true, playsInline: true, src: v.url }); x.setAttribute('aria-label', v.titulo); b.replaceWith(x); x.focus(); x.play().catch(() => {}); }; }
+    this.shadowRoot.replaceChildren(st, b);
+  }
+}
+customElements.define('pm-video', PmVideo);
+})();
+// <pm-pasos>: herramientas publicadas, en orden. .pasos = [{ titulo, cuando, estado, es, codigo?, puertas?: [{ nombre, como }], ver?, borrador? }]
+// <pm-ahora>: en qué estamos. .cosas = [{ titulo, texto, repo? }]. La versión y la fecha salen de GitHub; si no contesta, queda el texto.
+(() => {
+const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; };
+const buena = u => { try { return /^https?:$/.test(new URL(u, location.href).protocol); } catch { return false; } };
+const enlace = v => { const a = el('a', '', v.texto || v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener'; return a; };
+const base = `:host{display:block;container-type:inline-size;font:400 16px/1.5 var(--pm-font,system-ui,sans-serif);color:var(--pm-text,#c9c7d1)}*{box-sizing:border-box;margin:0}
+h3{font-size:22px;line-height:1.2;color:var(--pm-strong,#f5f3fa)}a{color:var(--pm-accent,#7cb0ea);text-underline-offset:4px}a:focus-visible{outline:2px solid;outline-offset:3px}`;
+const cssPasos = `${base}ol{list-style:none;padding:0;display:grid;gap:36px 32px;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr)}
+li{position:relative;padding-top:44px;display:flex;flex-direction:column;gap:10px}li::before{content:'';position:absolute;left:0;right:-32px;top:15px;height:2px;background:var(--pm-border,#403c4d)}li:last-child::before{right:0}
+li::after{content:'';position:absolute;left:0;top:0;width:28px;height:32px;background:var(--pm-good,#7fc98b);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}li.camino::after{background:var(--pm-bar,#f2b84b)}
+li.camino::before{background:none;border-top:2px dashed var(--pm-border,#403c4d)}.cuando{font-size:14px;color:var(--pm-muted,#9a96a8)}
+pre{overflow-x:auto;padding:16px 18px;border-radius:12px;background:var(--pm-surface,#282531);color:var(--pm-strong,#f5f3fa);font:13.5px/1.6 ui-monospace,"Hack Nerd Font",monospace}pre:focus-visible{outline:2px solid var(--pm-accent,#7cb0ea)}
+.da{margin-top:4px;color:var(--pm-strong,#f5f3fa);font-weight:600}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}dt{font-weight:600;color:var(--pm-good,#7fc98b)}dd{font-size:14px;overflow-wrap:anywhere}
+.ver{display:flex;flex-wrap:wrap;gap:14px}@container(max-width:860px){ol{grid-template-columns:minmax(0,1fr)}li{padding:0 0 0 46px}li::before,li.camino::before{left:13px;right:auto;top:0;bottom:-36px;width:2px;height:auto}li:last-child::before{bottom:0}pre{font-size:12px}}
+@container(max-width:420px){dl{grid-template-columns:minmax(0,1fr)}}`;
+class PmPasos extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  set pasos(ps) {
+    const ol = el('ol'); this.hidden = !ps?.length;
+    (ps || []).forEach(p => { const li = el('li', p.estado === 'en camino' ? 'camino' : '');
+      li.append(el('p', 'cuando', p.cuando || p.estado), el('h3', '', p.titulo), el('p', '', p.es));
+      if (p.codigo) { const pre = el('pre', '', p.codigo); pre.tabIndex = 0; pre.setAttribute('aria-label', 'Ejemplo de código'); li.append(pre); }
+      if (p.puertas?.length) { const dl = el('dl'); p.puertas.forEach(x => { const d = el('div'); d.append(el('dt', '', x.nombre), el('dd', '', x.como)); dl.append(d); }); li.append(el('p', 'da', 'Y salen solas:'), dl); }
+      const v = (p.ver || []).filter(x => buena(x.url)); if (v.length) { const d = el('div', 'ver'); d.append(...v.map(enlace)); li.append(d); }
+      ol.append(li); });
+    this.shadowRoot.replaceChildren(el('style', '', cssPasos), ol);
+  }
+}
+const cssAhora = `${base}ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:24px 48px}
+li{padding-left:18px;border-left:4px solid var(--pm-bar,#f2b84b)}h3{font-size:19px;margin-bottom:4px}.vivo{margin-top:4px;font-size:14px;color:var(--pm-muted,#9a96a8)}`;
+const pide = async ruta => { const k = 'pm-gh:' + ruta; try { const g = sessionStorage.getItem(k); if (g) return JSON.parse(g); } catch {}
+  const r = await fetch('https://api.github.com/repos/' + ruta, { signal: AbortSignal.timeout(6000) }); if (!r.ok) throw new Error(r.status);
+  const d = await r.json(); try { sessionStorage.setItem(k, JSON.stringify(d)); } catch {} return d; };
+const numeros = t => (t.match(/\d+/g) || []).map(Number), mayor = (a, b) => { const x = numeros(b), y = numeros(a); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || 0; };
+class PmAhora extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  set cosas(cs) {
+    const clave = JSON.stringify(cs || []); if (clave === this.clave) return; this.clave = clave;
+    const ul = el('ul'); this.hidden = !cs?.length;
+    (cs || []).forEach(c => { const li = el('li'); li.append(el('h3', '', c.titulo), el('p', '', c.texto)); ul.append(li); if (/^[\w.-]+\/[\w.-]+$/.test(c.repo || '')) this.vivo(li, c.repo); });
+    this.shadowRoot.replaceChildren(el('style', '', cssAhora), ul);
+  }
+  async vivo(li, repo) {
+    const [c, t] = await Promise.allSettled([pide(`${repo}/commits?per_page=1`), pide(`${repo}/tags`)]), partes = [];
+    const v = t.status === 'fulfilled' && Array.isArray(t.value) && t.value.map(x => x.name).filter(x => /^v?\d+\.\d+\.\d+$/.test(x)).sort(mayor)[0]; if (v) partes.push('Versión ' + v.replace(/^v/, ''));
+    const f = c.status === 'fulfilled' && new Date(c.value?.[0]?.commit?.committer?.date); if (f && !isNaN(f)) partes.push('Último cambio, ' + f.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }));
+    if (!partes.length) return; const p = el('p', 'vivo', partes.join(' · ') + ' · '); p.append(enlace({ texto: 'en GitHub', url: 'https://github.com/' + repo })); li.append(p);
+  }
+}
+customElements.define('pm-pasos', PmPasos); customElements.define('pm-ahora', PmAhora);
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s), P=JSON.parse($('#perfiles').textContent), raiz=document.documentElement;
+let d;
+const nodo=(t,x)=>{const n=document.createElement(t);if(x)n.textContent=x;return n}, enlace=(t,u)=>{const a=nodo('a',t);a.href=u;return a};
+function pinta(){const p=d.persona||{},a=d.aspecto;$('#nombre').textContent=p.nombre||'';$('h1').textContent=p.titular||'';$('#entradilla').textContent=p.entradilla||'';
+ raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$("pm-enredo").remate=d.remate;$("pm-enredo").piezas=d.piezas;$('pm-timeline').data=d;$('pm-video').video=d.video;$('pm-tarjetas').tarjetas=d.tarjetas;$('#t2').hidden=!d.tarjetas?.length;
+ const c=d.compartimos||{};$('#compartimos').hidden=!c.pasos?.length;$('#compartimos .sub').textContent=c.texto||'';$('pm-pasos').pasos=c.pasos;$('#ahora').hidden=!d.ahora?.length;$('pm-ahora').cosas=d.ahora;
+ $('#leer').hidden=!d.leer?.length;$('#leer ul').replaceChildren(...(d.leer||[]).map(w=>{const x=nodo('li');x.append(enlace(w.titulo,w.url),nodo('p',w.texto));return x}));
+ $('#gente').hidden=!d.gente?.length;$('#gente ul').replaceChildren(...(d.gente||[]).map(w=>{const x=nodo('li'),i=nodo('img'),t=nodo('div'),u='https://github.com/'+encodeURIComponent(w.github);i.src=u+'.png?size=104';i.alt='';i.loading='lazy';i.onerror=()=>{i.style.visibility='hidden'};t.append(enlace(w.titulo,u),nodo('p',w.texto));x.append(i,t);return x}));
+ const pal=d.idioma||[];$('#idioma').hidden=!pal.length;$('dl').replaceChildren(...pal.map(w=>{const x=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');t.textContent=w.palabra||'';e.textContent=w.def||'';x.append(t,e);return x}))}
+{d=P.pascual;pinta()}
+</script></body></html>
