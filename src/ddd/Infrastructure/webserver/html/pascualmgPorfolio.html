@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es" data-tema="marca"><head><meta charset="utf-8"><script>if (location.pathname.endsWith('/pascualmgPorfolio.html')) history.replaceState(null, '', '/' + location.search + location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
-<meta name="description" content="Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
+<meta name="description" content="Llevo más de quince años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://pascualmg.dev/"><meta property="og:title" content="Pascual Muñoz Galián"><meta property="og:description" content="Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.">
 <meta name="theme-color" content="#08262b"><link rel="icon" href="data:,">
 <style>
@@ -13,13 +13,13 @@
 h1,h2,h3{color:var(--pm-strong);text-wrap:balance;margin:0}h1{font-size:clamp(34px,5.4vw,68px);line-height:1.04;letter-spacing:-.025em}h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.015em}h3{font-size:21px;line-height:1.25}p{margin:0}
 a{color:var(--pm-accent);text-underline-offset:4px}:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px;border-radius:3px}button{font:inherit;color:inherit;cursor:pointer}
 nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 32px}nav a{color:var(--pm-text);text-decoration:none;padding:6px 0;font-size:16px}nav a:hover{color:var(--pm-accent);text-decoration:underline}#nombre{margin-right:auto;color:var(--pm-accent);font-weight:600}
-header h1{max-width:16em;margin-bottom:20px}#arriba{display:grid;grid-template:"t d" auto "v d" 1fr/minmax(0,.62fr) minmax(0,1fr);gap:22px 48px}#entradilla{grid-area:t;font-size:19px;max-width:38em}pm-video{grid-area:v}pm-enredo{grid-area:d}
+#hoja>header h1{max-width:16em;margin-bottom:20px}#arriba{display:grid;grid-template:"t d" auto "v d" 1fr/minmax(0,.62fr) minmax(0,1fr);gap:22px 48px}#entradilla{grid-area:t;font-size:19px;max-width:38em}pm-video{grid-area:v}pm-enredo{grid-area:d}
 .casa>section{margin-top:88px;scroll-margin-top:24px}.casa>section>h2{margin-bottom:28px}
-.principal{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--pm-bar);color:#1b0f0d;font-weight:600;text-decoration:none}
+.principal{display:inline-block;border:0;font-size:17px;padding:12px 22px;border-radius:8px;background:var(--pm-bar);color:#1b0f0d;font-weight:600;text-decoration:none}
 /* consultor */
 #consultor{padding:clamp(26px,4.4cqi,56px);border-radius:22px;background:var(--pm-surface)}#consultor h2{font-size:clamp(32px,4.8vw,58px);margin-bottom:36px}#consultor ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;counter-reset:p}
 #consultor li{counter-increment:p;border-top:3px solid var(--pm-accent);padding-top:18px}#consultor li h3{font-size:24px;margin-bottom:8px}#consultor li h3::before{content:counter(p) ". "}
-.metodo{display:flex;align-items:center;gap:20px 28px;margin-top:44px}.metodo img{width:64px;height:64px;border-radius:14px;flex:none}.metodo p{flex:1;max-width:36em}.metodo a:not(.principal){white-space:nowrap}
+.metodo{display:flex;align-items:center;gap:20px 36px;margin-top:40px}.metodo .ficha{flex:1;display:flex;align-items:center;gap:24px;padding:20px 26px;background:var(--pm-bg)}.metodo img{width:72px;height:72px;border-radius:14px;flex:none}.metodo h3{font-size:26px}.metodo .ficha p{margin-top:2px;max-width:34em}
 /* dónde estoy, camino y gente */
 .ficha-ancha,.ficha{display:block;position:relative;border-radius:18px;background:var(--pm-surface);padding:28px 30px}.ficha-ancha:hover,.ficha:hover,.fichas article:hover{background:color-mix(in srgb,var(--pm-surface),var(--pm-border) 60%)}
 .abre{color:inherit;text-decoration:none}.abre::before{content:"";position:absolute;inset:0;border-radius:18px}.abre::after{content:"\00a0→";color:var(--pm-accent)}.ficha,.ficha-ancha{transition:transform .15s}.ficha:active,.ficha-ancha:active{transform:scale(.985)}@keyframes picame{0%{scale:1}35%{scale:1.035}60%{scale:.99}80%{scale:1.012}to{scale:1}}@media(prefers-reduced-motion:no-preference){.ficha:hover,.ficha-ancha:hover,.ficha.picame,.ficha-ancha.picame{animation:picame .55s ease-out}}.abre:focus-visible{outline:0}.abre:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:3px}
@@ -30,8 +30,19 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 /* píldoras */
 .filtros,.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.filtros button,.ejemplos button,.todas,.copia,.volver{padding:10px 16px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong);font-size:16px;font-weight:600;line-height:1.2}.filtros button:hover,.ejemplos button:hover,.todas:hover,.copia:hover,.volver:hover{border-color:var(--pm-accent)}[aria-pressed=true]{background:var(--pm-good)!important;border-color:var(--pm-good)!important;color:#08262b!important}
 .fichas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}.fichas li{display:grid}.fichas article{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:var(--pm-surface)}.fichas h3 a{color:inherit;text-decoration:none}.fichas h3 a::before{content:"";position:absolute;inset:0;border-radius:14px}.fichas h3 a[target]::after,.fichas h3 a[href^="/"]::after{content:" ↗";color:var(--pm-accent)}.fichas h3 a:focus-visible{outline:0}.fichas h3 a:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:2px}.fichas p{font-size:16px;line-height:1.4}.fichas small{margin-top:auto;padding-top:4px;font-size:14px;color:var(--pm-muted)}.fichas small::first-letter{text-transform:uppercase}.todas{margin-top:18px}
+/* sobre mí */
+#yo{grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:0;overflow:hidden;min-height:210px}#yo img{flex:none;width:260px;height:auto;align-self:stretch;object-fit:cover}#yo>div{padding:26px 28px 26px 0}#yo p{font-size:19px;max-width:30em}
+.yo-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center}.yo-cab img{display:block;width:100%;max-width:440px;height:auto;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}.yo-cab h1{font-size:clamp(36px,5cqi,62px);margin-bottom:24px}.yo-cab p{font-size:20px;max-width:32em}.yo-cab p+p{margin-top:14px}
+.yo-pasos{list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.yo-pasos li{padding:24px 26px 28px;border-radius:18px;background:var(--pm-surface)}.yo-pasos code{display:flex;align-items:center;min-height:96px;margin-bottom:20px;padding:14px 18px;border-radius:10px;background:var(--pm-bg);color:var(--pm-good);font:600 clamp(17px,1.9cqi,24px)/1.2 ui-monospace,"Hack Nerd Font",monospace}.yo-pasos h2{font-size:22px;letter-spacing:0;margin-bottom:6px}
+/* la página de autonix */
+.ax-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 72px;align-items:center;margin-bottom:56px}.ax-marca{display:grid;justify-items:center;gap:22px;padding:44px 24px 36px;border-radius:22px;background:var(--pm-surface);color:var(--pm-strong);font-size:clamp(38px,4.6cqi,56px);font-weight:700;letter-spacing:-.03em;line-height:1}.ax-marca svg{width:min(62%,250px);height:auto}.anillo{fill:var(--pm-anillo,var(--pm-strong))}.barra{fill:var(--pm-bar)}
+.ax-cab h1{font-size:clamp(38px,5.4cqi,68px);margin-bottom:22px}.ax-cab div p{font-size:20px;max-width:34em;margin-bottom:28px}[data-pagina=autonix]>section{margin-top:88px}[data-pagina=autonix]>section>h2{margin-bottom:28px}
+.ax-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ax-chat{display:flex;flex-direction:column;padding:26px 28px 28px;border-radius:18px;background:var(--pm-surface)}.ax-chat h3{font-size:24px;margin-bottom:18px}.mal h3{color:var(--pm-bad)}.bien h3{color:var(--pm-good)}.ax-chat ol{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;justify-items:start}.ax-chat li{max-width:88%;padding:10px 16px 12px;border-radius:14px;background:var(--pm-bg)}.ax-chat li.ia{justify-self:end;background:var(--pm-border);color:var(--pm-strong)}.ax-chat li strong{display:block;font-size:14px;color:var(--pm-muted)}.ax-chat li.ia strong{color:inherit}.ax-chat>p{margin-top:auto;font-size:19px;line-height:1.4;color:var(--pm-strong)}
+.ax-gana,.ax-usos{list-style:none;margin:0;padding:0;display:grid;gap:28px 44px;grid-template-columns:repeat(3,minmax(0,1fr))}.ax-gana li{border-top:3px solid var(--pm-accent);padding-top:16px}pm-pildoras>.sub{margin-bottom:22px}.ax-gana h3{font-size:24px;margin-bottom:8px}.ax-usos{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ax-usos li{position:relative;padding:22px 24px;border-radius:16px;background:var(--pm-surface)}.ax-usos li:hover{background:color-mix(in srgb,var(--pm-surface),var(--pm-border) 60%)}.ax-usos a{color:inherit;text-decoration:none}.ax-usos a::before{content:"";position:absolute;inset:0;border-radius:16px}.ax-usos a::after{content:"\00a0↗";color:var(--pm-accent)}.ax-usos a:focus-visible{outline:0}.ax-usos a:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:2px}.ax-usos p{margin:6px 0 10px}.ax-usos small{color:var(--pm-muted);font-size:14px}
+.ax-idioma{margin:0;gap:28px 48px;grid-template-columns:repeat(2,minmax(0,1fr))}.ax-idioma>div{display:flex;gap:22px;align-items:center}.ax-idioma dt{flex:none;display:grid;place-items:center;width:138px;height:158px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-good);color:var(--pm-bg);font-size:17px;text-align:center}.ax-idioma>div:nth-child(even) dt{background:var(--pm-bar)}
+.ax-sigo{padding:clamp(26px,4.4cqi,52px);border-radius:22px;background:var(--pm-surface)}.ax-sigo>h2{margin-bottom:12px!important}.ax-sigo>p{font-size:20px;max-width:34em}.ax-sigo .enlaces{margin-top:20px;font-size:17px}
 /* las páginas de dentro */
-.dentro .casa,.dentro #arriba,.dentro header h1{display:none}[data-pagina]>pm-timeline{display:block;margin-top:32px}[data-pagina]>h1{max-width:16em;margin-bottom:18px}.volver{display:block;margin:0 0 36px}.siguiente{display:inline-block;margin-top:64px;padding:12px 18px;border:1px solid var(--pm-border);border-radius:8px;color:var(--pm-strong);font-weight:600;text-decoration:none}.siguiente:hover{border-color:var(--pm-accent)}
+.dentro .casa,.dentro #arriba,.dentro #hoja>header h1{display:none}[data-pagina]>pm-timeline{display:block;margin-top:32px}[data-pagina]>h1{max-width:16em;margin-bottom:18px}.volver{display:block;margin:0 0 36px}.siguiente{display:inline-block;margin-top:64px;padding:12px 18px;border:1px solid var(--pm-border);border-radius:8px;color:var(--pm-strong);font-weight:600;text-decoration:none}.siguiente:hover{border-color:var(--pm-accent)}
 .sub{font-size:20px;max-width:36em;margin-bottom:36px}.cuerpo{display:grid;gap:40px 64px}.con-demo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.texto{max-width:40em;min-width:0}.texto>*+*{margin-top:16px}.enlaces{display:flex;flex-wrap:wrap;gap:6px 24px}.enlaces a{padding:4px 0}.vivo,.nota{font-size:15px;color:var(--pm-muted)}.vivo:empty{display:none}.nota{margin-top:14px}.veredicto strong{color:var(--pm-bar)}
 .demo{min-width:0}.llevatelo{margin-top:44px}.llevatelo h2{font-size:26px;margin-bottom:8px}.llevatelo pre{margin:16px 0;max-height:320px;font-size:13px}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin:36px 0 0}dt{font-size:22px;font-weight:600;color:var(--pm-accent)}dd{margin:4px 0 0}
 .historia{list-style:none;margin:36px 0 48px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px}.historia li{border-top:3px solid var(--pm-accent);padding-top:14px}.historia li:first-child{border-color:var(--pm-bad)}.historia h2{font-size:20px;letter-spacing:0;margin-bottom:8px}.historia+div{max-width:860px}.frase{font-size:26px;line-height:1.35;color:var(--pm-strong);max-width:24em;text-wrap:balance;margin-bottom:28px}
@@ -40,15 +51,16 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 #contacto{margin-top:88px;scroll-margin-top:24px}#contacto h2{margin-bottom:12px}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pulsa a{padding:12px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa .principal{background:var(--pm-bar);border-color:var(--pm-bar);color:#1b0f0d}
 ::view-transition-group(ficha){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @container(max-width:860px){#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}#consultor ol,.ficha-ancha,#linea,.con-demo{grid-template-columns:minmax(0,1fr)}.ficha-ancha pre{display:none}.casa>section{margin-top:56px}#contacto{margin-top:56px}}
-@container(max-width:560px){nav{gap:0 14px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{flex-wrap:wrap;margin-top:28px}.metodo img{width:48px;height:48px}.metodo p{flex:1 1 200px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas small{display:none}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
+@container(max-width:860px){.ax-cab,.ax-dos,.ax-gana,.ax-idioma,.yo-cab,.yo-pasos{grid-template-columns:minmax(0,1fr)}.ax-usos{grid-template-columns:repeat(2,minmax(0,1fr))}[data-pagina=autonix]>section{margin-top:56px}}
+@container(max-width:560px){#yo{align-items:stretch;gap:16px;min-height:0}#yo img{width:112px}#yo>div{padding:18px 18px 18px 0}#yo p{font-size:16px;margin-top:4px}.yo-cab img{max-width:270px;margin:0 auto}.yo-cab p{font-size:18px}.yo-pasos{margin-top:40px;gap:10px}.yo-pasos li{padding:16px 18px 20px}.yo-pasos code{min-height:60px;margin-bottom:12px}.ax-cab{gap:28px;margin-bottom:0}.ax-marca{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:26px 16px}.ax-marca svg{width:84px}.ax-cab div p{font-size:18px}.ax-chat{padding:20px 18px 22px}.ax-chat>p{font-size:18px}.ax-usos li{padding:16px}.ax-usos h3{font-size:19px}#pildoras>h2{margin-bottom:8px!important}pm-pildoras>.sub{margin-bottom:16px}.ax-idioma>div{gap:16px}.ax-idioma dt{width:112px;height:128px;font-size:14px}nav{gap:0 11px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{display:grid;justify-items:start;margin-top:26px}.metodo .ficha{padding:16px 18px;gap:16px}.metodo img{width:52px;height:52px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas small{display:none}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
 </style></head><body>
 <div id="todo">
 <div id="hoja">
-<header><nav aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="#consultor">Qué hago</a><a href="#donde">Dónde estoy</a><a href="#pildoras">Píldoras</a><a href="/blog">Blog</a><a href="/cv">CV</a></nav>
-<h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div></header>
+<header><nav aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="#consultor">Qué hago</a><a href="#donde">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#pildoras">Píldoras</a><a href="/blog">Blog</a><a href="/cv">CV</a></nav>
+<h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de quince años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div></header>
 <main><pm-tablero>
 <div class="casa">
-<section id="consultor" aria-labelledby="t-consultor"><h2 id="t-consultor"></h2><ol></ol><div class="metodo" data-ficha="autonix"><img alt="" width="64" height="64"><p></p><a href="#autonix">Ver autonix</a><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a></div></section>
+<section id="consultor" aria-labelledby="t-consultor"><h2 id="t-consultor"></h2><ol></ol><div class="metodo"><article class="ficha" data-ficha="autonix"><img alt="" width="72" height="72"><div><h3><a class="abre" href="#autonix">autonix</a></h3><p></p></div></article><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a></div></section>
 <section id="donde" aria-label="Dónde estoy"><article class="ficha-ancha" data-ficha="trabajo"><div><p class="antetitulo"></p><h2><a class="abre" href="#trabajo"></a></h2><p></p></div><pre aria-hidden="true">$ nix run .#check
   api-identidad  <b>OK</b> 200
   web-prueba     <b>OK</b> 200
@@ -56,12 +68,13 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
   infra          <b>OK</b>
 
 $ nix run .#dev -- full</pre></article></section>
-<section id="linea" aria-label="Mi camino y mi gente"><article class="ficha" data-ficha="camino"><h2><a class="abre" href="#camino">Cómo he llegado aquí</a></h2><pm-mapa></pm-mapa></article><article class="ficha" data-ficha="gente"><h2><a class="abre" href="#gente">Mi gente</a></h2><p></p><div class="caras"></div></article></section>
+<section id="linea" aria-label="Mi camino y mi gente"><article class="ficha" data-ficha="camino"><h2><a class="abre" href="#camino">Cómo he llegado aquí</a></h2><pm-mapa></pm-mapa></article><article class="ficha" data-ficha="gente"><h2><a class="abre" href="#gente">Mi gente</a></h2><p></p><div class="caras"></div></article><article class="ficha" id="yo" data-ficha="sobre-mi"><img alt="" width="600" height="600" loading="lazy"><div><h2><a class="abre" href="#sobre-mi">Sobre mí</a></h2><p></p></div></article></section>
 <section id="pildoras" aria-labelledby="t-pildoras"><h2 id="t-pildoras">Píldoras</h2><pm-pildoras src="/cv-data/pildoras.json"></pm-pildoras></section>
 </div>
 <article data-pagina="autonix" data-nombre="autonix" hidden></article>
 <article data-pagina="trabajo" data-nombre="Dónde estoy" hidden></article>
 <article data-pagina="camino" data-nombre="Cómo he llegado aquí" hidden><h1>Cómo he llegado aquí</h1><pm-timeline></pm-timeline></article>
+<article data-pagina="sobre-mi" data-nombre="Sobre mí" hidden></article>
 <article data-pagina="gente" data-nombre="Mi gente" hidden></article>
 </pm-tablero></main>
 <footer id="contacto"><h2>Hablamos</h2><p>Desde Murcia. Híbrido flexible o remoto completo.</p><p class="pulsa"><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a><a href="https://www.linkedin.com/in/pascual-mu%C3%B1oz-gali%C3%A1n-7b4b3896/">LinkedIn</a><a href="https://github.com/pascualmg">GitHub</a><a href="/cv">CV para imprimir</a></p></footer>
@@ -71,7 +84,7 @@ $ nix run .#dev -- full</pre></article></section>
     "persona": {
       "nombre": "Pascual Muñoz Galián",
       "titular": "Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.",
-      "entradilla": "Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."
+      "entradilla": "Llevo más de quince años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."
     },
     "aspecto": {
       "tema": "marca",
@@ -94,7 +107,7 @@ $ nix run .#dev -- full</pre></article></section>
     "publicable": true,
     "consultor": {
       "titular": "Cuando entro en tu equipo",
-      "metodo": "Detrás hay un método, autonix: una persona dirige a varios agentes de IA sin perder el mando.",
+      "metodo": "El método que hay detrás: una persona dirige a varios agentes de IA sin perder el mando.",
       "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ImF1dG9uaXgiPjx0aXRsZT5hdXRvbml4PC90aXRsZT48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzBiM2Y0NSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1NiAyNTYpIHNjYWxlKDEuNjIpIj48cGF0aCBmaWxsPSIjZmZmM2VmIiBkPSJNNTUuNiAtNjcuOUwwIC0xMDBMLTg2LjYgLTUwTC04Ni42IDUwTDAgMTAwTDU1LjYgNjcuOUw1NS42IDI4LjY0TDAgNjAuNzRMLTUyLjYgMzAuMzdMLTUyLjYgLTMwLjM3TDAgLTYwLjc0TDU1LjYgLTI4LjY0WiIvPjxwYXRoIGZpbGw9IiNmZjdmNzIiIGQ9Ik01Mi42IC05NUw4Ni42IC05NUw4Ni42IDk1TDUyLjYgOTVaIi8+PC9nPjwvc3ZnPgo=",
       "pasos": [
         {
@@ -110,6 +123,141 @@ $ nix run .#dev -- full</pre></article></section>
           "texto": "Hacemos una tarea real con la IA y tu gente delante. La siguiente ya la lleváis vosotros."
         }
       ]
+    },
+    "autonix": {
+      "titular": "La IA trabaja. Tú llevas el mando.",
+      "entrada": "autonix es mi método para que las personas dirijan a varios agentes de IA en un proyecto de software. No te pide cambiar de tecnología. Cambia cómo se pide, cómo se prueba y quién decide.",
+      "caso": "¿Quién ha dicho 30 días?",
+      "sin": [
+        [
+          "Negocio",
+          "Haz las devoluciones."
+        ],
+        [
+          "La IA",
+          "Hecho. El límite son 30 días."
+        ],
+        [
+          "Una clienta",
+          "Vengo a los 40 y no me deja."
+        ],
+        [
+          "",
+          "Nadie dijo 30. La IA rellenó el hueco con algo que sonaba bien."
+        ]
+      ],
+      "con": [
+        [
+          "Negocio",
+          "Haz las devoluciones."
+        ],
+        [
+          "La IA",
+          "Me falta un dato: ¿y si vienen a los 40 días?"
+        ],
+        [
+          "Negocio",
+          "Se le da un vale."
+        ],
+        [
+          "",
+          "Esa respuesta es la prueba del programa. Queda escrito qué se dijo y quién lo dijo."
+        ]
+      ],
+      "gana": [
+        [
+          "Negocio",
+          "Dices que sí antes de que haya código",
+          "Cuentas el caso con tus palabras, apruebas unos ejemplos y al final lo pruebas tú."
+        ],
+        [
+          "IT",
+          "Sabes qué está pasando",
+          "Qué se ha pedido, quién lo ha decidido, en qué está la IA y qué funciona ya."
+        ],
+        [
+          "Quien programa",
+          "Diriges, en vez de pegar chats",
+          "Un agente construye, otro revisa y tú decides. Con las mismas normas en todos los proyectos."
+        ]
+      ],
+      "idioma": "Todos llaman igual a lo mismo",
+      "palabras": [
+        {
+          "palabra": "Autonixificar",
+          "def": "Dejar un proyecto listo para que cualquiera, persona o IA, lo arranque, lo pruebe y lo entienda. «¿Ese ya está autonixificado?»"
+        },
+        {
+          "palabra": "Burbuja",
+          "def": "El proyecto con todo lo que necesita, sin tocar producción. «Rómpelo tranquilo, que estás en la burbuja.»"
+        },
+        {
+          "palabra": "Arnés",
+          "def": "Lo que deja trabajar a la IA sin que se caiga nadie. «Primero el arnés.»"
+        },
+        {
+          "palabra": "El mando",
+          "def": "Lo que no se delega. «La IA propone, pero el mando lo tienes tú.»"
+        }
+      ],
+      "usado": "Funciona en cosas que no se parecen",
+      "usos": [
+        [
+          "Casas de empeño",
+          "Contratos, caja y subastas.",
+          "prenda.",
+          "https://prenda.pascualmg.dev/"
+        ],
+        [
+          "Un bar",
+          "Pedidos a la barra, al momento.",
+          "Marchando",
+          "https://marchan.do"
+        ],
+        [
+          "Memoria para una IA",
+          "Un servidor en Haskell.",
+          "alma",
+          "https://alma.pascualmg.dev"
+        ],
+        [
+          "Un estudio de música",
+          "Canciones escritas como programas.",
+          "canciones",
+          "https://github.com/pascualmg/canciones"
+        ]
+      ],
+      "sigo": [
+        "Soy consultor, y sigo programando",
+        "Todos los días. Lo que te propongo lo uso yo antes, y cuando algo falla, mejora el método."
+      ],
+      "video": null
+    },
+    "sobremi": {
+      "titular": "Consultor que no ha dejado de programar",
+      "corto": "Empecé con un Commodore PC10. Hoy soy consultor, y sigo programando.",
+      "parrafos": [
+        "Hoy me considero consultor antes que programador. Lo que más me interesa es cómo trabaja un equipo, dónde se atasca y cómo se desatasca.",
+        "¿Y cuando no trabajo? Programo. Mucho, y cada vez más rápido. Es lo que me mantiene activo y me hace mejorar cada día."
+      ],
+      "pasos": [
+        [
+          "De crío",
+          "A:\\>",
+          "Un Commodore PC10. Llevo programando casi toda la vida."
+        ],
+        [
+          "De profesional",
+          "$ git push",
+          "Más de quince años haciendo software para empresas."
+        ],
+        [
+          "Hoy",
+          "¿Dónde se atasca?",
+          "Puedo auditar cómo trabaja tu empresa y ayudarte a mejorarlo, con la IA como herramienta."
+        ]
+      ],
+      "foto": "/img/pascual.png"
     },
     "gente": {
       "titular": "Yo no soy yo sin la gente con la que he trabajado.",
@@ -536,7 +684,7 @@ customElements.define('pm-tablero', PmTablero);
 // <pm-pildoras src="/cv-data/pildoras.json">: fichas pequeñas, las nuevas primero, con filtro por tipo. Añadir una es añadir una entrada al JSON.
 // Entrada: { id, titulo, fecha: 'AAAA-MM-DD' o 'AAAA', tipo, linea, enlaces: [{ texto, url }],
 //            parrafos?, codigo?, palabras?: [{ palabra, def }], repo?: 'usuario/repo', me_lo_quedo?, demo? }
-//   demo = { etiqueta, modulo?, atributos?, datos? | ejemplos?: { nombre: datos }, memoria?: clave, incrusta?: true }
+//   demo = { etiqueta, modulo?, atributos?, datos? | ejemplos?: { nombre: datos }, memoria?: clave, incrusta?: true, boton?: 'texto', nota?: 'texto' }
 //   memoria la envuelve en <pm-persist>; incrusta enseña el código para llevársela.
 // Con solo título, línea y un enlace, la ficha lleva derecha al enlace. Con algo más, se abre dentro de <pm-tablero>, en #id.
 // Va en el DOM de la página, sin sombra: los estilos son los suyos. Los datos entran como texto, nunca como HTML.
@@ -556,17 +704,17 @@ async function vivo(p, repo) { if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return; con
 function demo(d) {
   const caja = el('div', 'demo'), pieza = document.createElement(d.etiqueta), datos = d.ejemplos || (d.datos ? { '': d.datos } : null), nombres = Object.keys(datos || {}); let guarda, pre;
   for (const [k, v] of Object.entries(d.atributos || {})) pieza.setAttribute(k, v);
-  const mods = [d.modulo, d.memoria && PERSIST].filter(Boolean);
+  const mods = [d.modulo, d.memoria && PERSIST].filter(Boolean); if (d.boton) pieza.append(boton('principal', d.boton));
   const codigo = () => { if (!pre) return; const at = Object.entries({ ...d.atributos, tema: 'papel' }).map(([k, v]) => v ? ` ${k}="${v}"` : ' ' + k).join('');
-    const dentro = `<${d.etiqueta}${at}><script type="application/json">\n[${(pieza.data || []).map(n => JSON.stringify(n).replace(/</g, '\\u003c')).join(',\n ')}]\n<\/script></${d.etiqueta}>`;
+    const dentro = d.boton ? `<${d.etiqueta}>\n  <button>${d.boton}</button>\n</${d.etiqueta}>` : `<${d.etiqueta}${at}><script type="application/json">\n[${(pieza.data || []).map(n => JSON.stringify(n).replace(/</g, '\\u003c')).join(',\n ')}]\n<\/script></${d.etiqueta}>`;
     pre.textContent = mods.map(m => `<script type="module"\n  src="${m}"><\/script>`).join('\n') + '\n' + (d.memoria ? `<pm-persist clave="${d.memoria}">${dentro}</pm-persist>` : dentro); };
   const elige = n => { guarda?.setAttribute('clave', (d.memoria + ' ' + n).trim()); if ('estado' in pieza) pieza.estado = { nodos: datos[n] }; else pieza.data = datos[n]; codigo(); caja.querySelectorAll('.ejemplos button').forEach(b => b.setAttribute('aria-pressed', b.textContent === n)); };
   if (d.memoria) { guarda = el('pm-persist', '', pieza); guarda.addEventListener('recuperado', codigo); guarda.addEventListener('click', () => setTimeout(codigo)); }
   if (nombres.length > 1) { const g = el('p', 'ejemplos', ...nombres.map(n => boton('', n, () => elige(n)))); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Ejemplos'); caja.append(g); }
-  caja.append(guarda || pieza); if (d.memoria) caja.append(el('p', 'nota', 'Marca una tarea y recarga la página: se acuerda.'));
+  caja.append(guarda || pieza); if (d.memoria) caja.append(el('p', 'nota', 'Marca una tarea y recarga la página: se acuerda.')); if (d.nota) caja.append(el('p', 'nota', d.nota));
   if (d.incrusta) { pre = el('pre'); pre.tabIndex = 0; pre.setAttribute('aria-label', 'Código para incrustar'); const co = boton('copia', 'Copiar el código', async () => { try { await navigator.clipboard.writeText(pre.textContent); co.textContent = 'Copiado'; } catch { getSelection().selectAllChildren(pre); co.textContent = 'Seleccionado: cópialo tú'; } setTimeout(() => { co.textContent = 'Copiar el código'; }, 2000); });
-    caja.append(el('section', 'llevatelo', el('h2', '', 'Llévatelo a tu web'), el('p', '', 'Pega esto y sale tal como lo has dejado.'), pre, co)); pieza.addEventListener('cambio', codigo); }
-  Promise.all(mods.map(m => import(m))).then(() => { if (nombres.length) elige(nombres[0]); }).catch(() => { caja.replaceChildren(el('p', 'nota', 'La demo no ha cargado. Recarga la página, o míralo en los enlaces.')); });
+    caja.append(el('section', 'llevatelo', el('h2', '', 'Llévatelo a tu web'), el('p', '', d.boton ? 'Pega esto y ya está.' : 'Pega esto y sale tal como lo has dejado.'), pre, co)); pieza.addEventListener('cambio', codigo); }
+  Promise.all(mods.filter(m => m !== d.modulo || !customElements.get(d.etiqueta)).map(m => import(m))).then(() => { if (nombres.length) elige(nombres[0]); else codigo(); }).catch(() => { caja.replaceChildren(el('p', 'nota', 'La demo no ha cargado. Recarga la página, o míralo en los enlaces.')); });
   return caja;
 }
 function pagina(p) {
@@ -591,7 +739,9 @@ class PmPildoras extends HTMLElement {
     const vale = this.ps.filter(p => !this.tipo || p.tipo === this.tipo), corta = !this.todas && !this.tipo && vale.length > PRIMERAS + 2;
     const ul = el('ul', 'fichas', ...(corta ? vale.slice(0, PRIMERAS) : vale).map(p => { const d = this.directa(p), a = enlace({ texto: p.titulo, url: d ? p.enlaces[0].url : '/' }); if (!d) { a.href = '#' + encodeURIComponent(p.id); a.removeAttribute('target'); }
       const art = el('article', '', el('h3', '', a), el('p', '', p.linea), el('small', '', `${p.tipo}, ${cuando(p.fecha)}`)), li = el('li', '', art); li.dataset.ficha = p.id; return li; }));
-    this.replaceChildren(g, ul, ...(corta ? [boton('todas', `Ver las ${vale.length}`, () => { this.todas = true; this.pinta(); this.querySelectorAll('.fichas a')[PRIMERAS]?.focus(); })] : []));
+    const dias = Math.round((new Date().setHours(12, 0, 0, 0) - new Date(this.ps[0]?.fecha + 'T12:00')) / 864e5), ultima = dias === 0 ? 'de hoy' : dias === 1 ? 'de ayer' : 'del ' + new Date(this.ps[0]?.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
+    const ritmo = el('p', 'sub', `No paro. Van ${this.ps.length}, y la última es ${ultima}.`);
+    this.replaceChildren(ritmo, g, ul, ...(corta ? [boton('todas', `Ver las ${vale.length}`, () => { this.todas = true; this.pinta(); this.querySelectorAll('.fichas a')[PRIMERAS]?.focus(); })] : []));
   }
 }
 customElements.define('pm-pildoras', PmPildoras);
@@ -606,14 +756,28 @@ const cara=w=>{const k=nodo('span',(w.titulo||'')[0],'cara');k.setAttribute('ari
 const llena=(id,...h)=>{const a=$('[data-pagina='+id+']');[...a.children].forEach(x=>x.matches('.volver,.siguiente')||x.remove());const s=a.querySelector(':scope>.siguiente');h.filter(Boolean).forEach(x=>a.insertBefore(x,s))};
 const historia=e=>{const o=nodo('ol','','historia');[['Qué problema había',e.problema],['Qué hice',e.hice],['Qué cambió',e.cambio]].filter(x=>x[1]).forEach(([t,x])=>{const l=nodo('li');l.append(nodo('h2',t),nodo('p',x));o.append(l)});return o};
 const lista=v=>{const p=nodo('p','','enlaces');(v||[]).filter(e=>/^(https?:\/\/|\/)/.test(e.url)).forEach(e=>{const a=enlace(e.texto,e.url);a.target='_blank';a.rel='noopener';p.append(a)});return p.childNodes.length?p:null};
-function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').textContent=p.nombre||'';$('header h1').textContent=p.titular||'';$('#entradilla').textContent=p.entradilla||'';
+// La página de autonix: la lee quien contrata.
+const seccion=(t,...h)=>{const s=nodo('section');s.append(nodo('h2',t),...h);return s}, hazLista=(c,xs)=>{const u=nodo('ul','',c);u.append(...xs);return u};
+const metodo=x=>{const NS='http://www.w3.org/2000/svg',L=window.PM_LOGOTIPO,sv=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n};
+ const logo=sv('svg',{viewBox:'-90 -102 182 204','aria-hidden':'true'});logo.append(sv('path',{class:'anillo',d:L.resto}),sv('rect',{class:'barra',x:L.barra.x,y:L.barra.y,width:L.barra.ancho,height:L.barra.alto}));
+ const cab=nodo('header','','ax-cab'),marca=nodo('p','','ax-marca'),dice=nodo('div'),esc=enlace('Escríbeme','mailto:info@pascualmg.dev?subject=autonix'),vid=nodo('pm-video');esc.className='principal';marca.append(logo,nodo('span','autonix'));dice.append(nodo('h1',x.titular),nodo('p',x.entrada),esc);cab.append(marca,dice);vid.video=x.video;
+ const chat=(t,ls,c)=>{const a=nodo('article','','ax-chat '+c),o=nodo('ol');a.append(nodo('h3',t),o);ls.forEach(([q,y])=>{if(!q)return a.append(nodo('p',y));const l=nodo('li');l.append(nodo('strong',q),nodo('span',y));if(q==='La IA')l.className='ia';o.append(l)});return a};
+ const dos=nodo('div','','ax-dos');dos.append(chat('Sin método',x.sin,'mal'),chat('Con autonix',x.con,'bien'));
+ const gana=hazLista('ax-gana',x.gana.map(([q,t,y])=>{const l=nodo('li');l.append(nodo('p',q,'antetitulo'),nodo('h3',t),nodo('p',y));return l}));
+ const idioma=nodo('dl','','ax-idioma');(x.palabras||[]).forEach(w=>{const g=nodo('div'),t=nodo('dt');t.append(nodo('span',w.palabra));g.append(t,nodo('dd',w.def));idioma.append(g)});
+ const usos=hazLista('ax-usos',x.usos.map(([q,y,t,u])=>{const l=nodo('li'),a=enlace(q,u),h=nodo('h3');a.target='_blank';a.rel='noopener';h.append(a);l.append(h,nodo('p',y),nodo('small',t));return l}));
+ const sigo=seccion(x.sigo[0],nodo('p',x.sigo[1]),nodo('p','','enlaces'));sigo.className='ax-sigo';sigo.lastChild.append(enlace('Lo último que he hecho','#pildoras'),enlace('Mi código','https://github.com/pascualmg'),enlace('Cómo he llegado aquí','#camino'));
+ return [cab,vid,seccion(x.caso,dos),seccion('Qué gana cada uno',gana),seccion(x.idioma,idioma),seccion(x.usado,usos),sigo]};
+function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').textContent=p.nombre||'';$('#hoja>header h1').textContent=p.titular||'';$('#entradilla').textContent=p.entradilla||'';
  raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-timeline').data=d;$('[data-ficha=camino]').hidden=!et.length;
  const c=d.consultor||{};$('#consultor').hidden=$('nav a[href="#consultor"]').hidden=!c.pasos?.length;$('#t-consultor').textContent=c.titular||'';$('#consultor ol').replaceChildren(...(c.pasos||[]).map(s=>{const l=nodo('li');l.append(nodo('h3',s.titulo),nodo('p',s.texto));return l}));$('.metodo p').textContent=c.metodo||'';$('.metodo img').hidden=!c.logo;if(c.logo)$('.metodo img').src=c.logo;
- const m=et.find(e=>/^autonix/.test(e.titulo||''));$('.metodo a[href="#autonix"]').hidden=!m;if(m)llena('autonix',nodo('p','Mi método','antetitulo'),nodo('h1',m.titulo),m.frase&&nodo('p',m.frase,'frase'),historia(m),lista(m.ver));
+ const ax=d.autonix;$('.metodo .ficha').hidden=!ax?.titular;if(ax?.titular)llena('autonix',...metodo(ax));
  const w=et.find(e=>e.destaca);$('#donde').hidden=$('nav a[href="#donde"]').hidden=!w;if(w){const an=w.destaca+(w.cuando?', '+w.cuando.replace(/, sigue$/,''):'');$('#donde .antetitulo').textContent=an;$('#donde .abre').textContent=w.titulo;$('#donde p:last-child').textContent=w.cambio||'';
   const cast=(w.ver||[]).find(v=>/\.cast$/.test(v.url)),de=nodo('div'),local=cast&&/^http/.test(location.protocol)&&new URL(cast.url,location.href).origin===location.origin;
   if(local){const t=nodo('terminal-cast'),ruta=new URL(cast.url,location.href).pathname,movil=innerWidth<620;t.setAttribute('src',(movil?ruta.replace(/\.cast$/,'-movil.cast'):ruta)+'?v=2');t.setAttribute('titulo',(movil?'El principio de una grabación real':'Grabación real')+', con los nombres cambiados.');de.append(t);import('/js/atomic/atom/TerminalCast.js').catch(()=>de.replaceChildren(lista([cast])))}else de.append(lista(w.ver)||'');
   llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),historia(w),de)}
+ const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Pascual, con auriculares y gafas de sol pixeladas';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
+  llena('sobre-mi',c,hazLista('yo-pasos',yo.pasos.map(([q,k,x])=>{const l=nodo('li'),o=nodo('code',k);o.setAttribute('aria-hidden','true');l.append(o,nodo('h2',q),nodo('p',x));return l})))}
  const g=d.gente||{},per=g.personas||[];$('[data-ficha=gente]').hidden=!per.length;$('[data-ficha=gente] p').textContent=g.titular||'';$('.caras').replaceChildren(...per.slice(0,8).map(cara));
  const ul=nodo('ul','','personas'+(per.length>8?' muchos':''));ul.append(...per.map(w=>{const l=nodo('li'),t=nodo('div'),h=nodo('h2'),gh=w.github&&'https://github.com/'+encodeURIComponent(w.github),u=/^https:\/\//.test(w.enlace||'')?w.enlace:gh;h.append(u?enlace(w.titulo,u):w.titulo);t.append(nodo('p',w.texto),h);if(w.de)t.append(nodo('small',w.de));l.append(cara(w),t);return l}));
  llena('gente',nodo('h1',g.titular),nodo('p',g.entrada,'sub'),ul);
