@@ -17,7 +17,7 @@ h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em;color
 section{margin:0 0 88px}section>p.sub{max-width:38em;margin:0 0 28px;font-size:18px}h2+p.sub{margin-top:-14px}
 .menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 26px}.menu a{color:var(--pm-text);text-decoration:none;padding:6px 0}.menu a:hover{color:var(--pm-accent);text-decoration:underline;text-underline-offset:5px}.menu a:first-child{margin-right:auto;color:var(--pm-accent);font-weight:600}
 main a:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px}.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 48px}.lista a{font-size:19px;font-weight:600;color:var(--pm-accent);text-underline-offset:4px}.lista p{margin:4px 0 0}
-#gente .lista{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#gente li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}#gente img{width:52px;height:52px;border-radius:50%;background:var(--pm-surface)}#gente a{font-size:17px}
+#gente .lista{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#gente li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}.cara{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--pm-surface);color:var(--pm-accent);font-size:20px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%}#gente a{font-size:17px}
 #reclutadores{scroll-margin-top:24px;margin-bottom:0}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin:0}.pulsa a{padding:11px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa a:first-child{background:var(--pm-bar);border-color:var(--pm-bar);color:#1b0f0d}
 </style></head><body>
 <div id="todo">
@@ -252,6 +252,18 @@ main a:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px}.list
           {
             "texto": "Las canciones",
             "url": "https://github.com/pascualmg/canciones"
+          }
+        ]
+      },
+      {
+        "estado": "en uso",
+        "titulo": "Esta web",
+        "es": "La página que estás leyendo, hecha desde cero con autonix.",
+        "para": "Para ver el método funcionando. Yo decido y la IA construye: esta portada pasó del primer borrador a estar publicada en poco más de una hora.",
+        "ver": [
+          {
+            "texto": "El código",
+            "url": "https://github.com/pascualmg/cohete"
           }
         ]
       }
@@ -674,7 +686,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto;$('#nombre').textContent=p.no
  raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$("pm-enredo").remate=d.remate;$("pm-enredo").piezas=d.piezas;$('pm-timeline').data=d;$('pm-video').video=d.video;$('pm-tarjetas').tarjetas=d.tarjetas;$('#t2').hidden=!d.tarjetas?.length;
  const c=d.compartimos||{};$('#compartimos').hidden=!c.pasos?.length;$('#compartimos .sub').textContent=c.texto||'';$('pm-pasos').pasos=c.pasos;$('#ahora').hidden=!d.ahora?.length;$('pm-ahora').cosas=d.ahora;
  $('#leer').hidden=!d.leer?.length;$('#leer ul').replaceChildren(...(d.leer||[]).map(w=>{const x=nodo('li');x.append(enlace(w.titulo,w.url),nodo('p',w.texto));return x}));
- $('#gente').hidden=!d.gente?.length;$('#gente ul').replaceChildren(...(d.gente||[]).map(w=>{const x=nodo('li'),i=nodo('img'),t=nodo('div'),u='https://github.com/'+encodeURIComponent(w.github);i.src=u+'.png?size=104';i.alt='';i.loading='lazy';i.onerror=()=>{i.style.visibility='hidden'};t.append(enlace(w.titulo,u),nodo('p',w.texto));x.append(i,t);return x}));
+ $('#gente').hidden=!d.gente?.length;$('#gente ul').replaceChildren(...(d.gente||[]).map(w=>{const x=nodo('li'),k=nodo('span',(w.titulo||'')[0]),i=nodo('img'),t=nodo('div'),u='https://github.com/'+encodeURIComponent(w.github);i.src=u+'.png?size=104';i.alt='';i.loading='lazy';i.onerror=()=>i.remove();k.className='cara';k.setAttribute('aria-hidden','true');k.append(i);t.append(enlace(w.titulo,u),nodo('p',w.texto));x.append(k,t);return x}));
  const pal=d.idioma||[];$('#idioma').hidden=!pal.length;$('dl').replaceChildren(...pal.map(w=>{const x=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');t.textContent=w.palabra||'';e.textContent=w.def||'';x.append(t,e);return x}))}
 {d=P.pascual;pinta()}
 </script></body></html>
