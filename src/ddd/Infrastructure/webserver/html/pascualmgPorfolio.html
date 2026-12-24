@@ -36,7 +36,7 @@ h3{font-size:24px;line-height:1.2;color:var(--pm-strong);margin:0}article p,#tr 
 pm-tablero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin:0 0 72px}pm-tablero>section{margin:0;grid-column:span 4;background:var(--pm-surface);border-radius:18px;transition:background .2s}#camino{grid-column:span 7}#gente{grid-column:span 5}#oferta{grid-column:1/-1}#idioma,#leer{grid-column:span 6}
 .corto{position:relative;height:100%;min-height:150px;padding:26px 28px 58px;cursor:pointer}.corto h2{font-size:26px;margin:0}.corto button{all:unset;cursor:pointer}.corto button::after{content:"Abrir";position:absolute;left:28px;bottom:22px;font-size:15px;font-weight:600;letter-spacing:0;color:var(--pm-accent)}.corto button:focus-visible{outline:2px solid var(--pm-accent);outline-offset:6px;border-radius:4px}
 .corto p{margin:10px 0 0;max-width:34em}pm-tablero>section:not(.abierta):hover{background:var(--pm-border)}.corto pm-mapa{margin-top:22px}#idioma .corto,#leer .corto{min-height:0}#obra .corto img{width:56px;height:56px;border-radius:12px;margin-bottom:12px}#oferta .corto h2{font-size:clamp(28px,3.4vw,40px)}#oferta:not(.abierta){background:var(--pm-orden)}#oferta .corto p,#oferta .corto button::after{color:#fff}
-#arbol{grid-column:1/-1!important}#arbol .corto:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 56px}#ejemplos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}#ejemplos button,.copia{font:600 16px/1 var(--pm-font);cursor:pointer;padding:12px 18px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong)}#ejemplos button[aria-pressed=true]{background:var(--pm-good);border-color:var(--pm-good);color:#08262b}#ejemplos button:focus-visible,.copia:focus-visible{outline:2px solid var(--pm-accent);outline-offset:3px}#prueba{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px 64px;align-items:start}#prueba p{margin:10px 0 0}#prueba pre{background:var(--pm-surface);max-height:340px;overflow:auto;font-size:13px}.copia{margin-top:16px}@container(max-width:860px){#prueba,#arbol .corto:not([hidden]){grid-template-columns:minmax(0,1fr)}}
+#arbol{grid-column:1/-1!important}#arbol .corto:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 56px}#ejemplos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}#ejemplos button,.copia{font:600 16px/1 var(--pm-font);cursor:pointer;padding:12px 18px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong)}#ejemplos button[aria-pressed=true]{background:var(--pm-good);border-color:var(--pm-good);color:#08262b}#ejemplos button:focus-visible,.copia:focus-visible{outline:2px solid var(--pm-accent);outline-offset:3px}#prueba{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px 64px;align-items:start}#prueba p{margin:10px 0 0}#prueba #acuerda{margin:0 0 28px;font-size:21px;line-height:1.35;color:var(--pm-strong)}#prueba pre{background:var(--pm-surface);max-height:340px;overflow:auto;font-size:13px}.copia{margin-top:16px}@container(max-width:860px){#prueba,#arbol .corto:not([hidden]){grid-template-columns:minmax(0,1fr)}}
 .nombres span{display:block;padding:3px 0;color:var(--pm-strong)}.caras{display:flex;margin-top:20px}.caras .cara{width:68px;height:68px;margin-right:-12px;border:3px solid var(--pm-surface);background:var(--pm-bg)}
 .dentro #arriba,.dentro h1,.dentro #mientras,.dentro pm-tablero>section:not(.abierta){display:none}.dentro pm-tablero{display:block}pm-tablero>.abierta{background:none}.largo{padding-top:8px}.largo>h2{font-size:clamp(32px,5vw,58px)}
 .volver,.siguiente{font:600 16px/1 var(--pm-font);cursor:pointer;color:var(--pm-strong);background:none;border:1px solid var(--pm-border);border-radius:8px;padding:13px 18px}.volver:hover,.siguiente:hover{border-color:var(--pm-accent)}.volver:focus-visible,.siguiente:focus-visible{outline:2px solid var(--pm-accent);outline-offset:3px}.volver{display:block;margin:0 0 36px}.siguiente{display:block;margin:64px 0 0}
@@ -52,7 +52,7 @@ pm-tablero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;
 <section id="trabajo" data-nombre="Mi trabajo de ahora"><div class="corto"><h2><button type="button">Mi trabajo de ahora</button></h2><p></p></div><div class="largo"><div id="tr"></div></div></section>
 <section id="librerias" data-nombre="Mis librerías"><div class="corto"><h2><button type="button">Mis librerías</button></h2><p class="nombres"></p></div><div class="largo"><h2>Las librerías que estoy haciendo</h2><p class="sub"></p><article id="estrella"></article><div id="libs"></div></div></section>
 <section id="obra" data-nombre="autonix"><div class="corto"><img alt=""><h2><button type="button">autonix</button></h2><p></p></div><div class="largo"><h2>Lo que construyo con mi método</h2><div id="reparto"><article id="metodo"></article><ul id="productos"></ul></div></div></section>
-<section id="arbol" data-nombre="Un árbol de tareas"><div class="corto"><div><h2><button type="button">Un árbol de tareas</button></h2><p>La idea nació para mí: ver qué hacen mis agentes de IA y qué me toca decidir. Ahora la puedes poner en tu web.</p></div><pm-tree aria-hidden="true" inert></pm-tree></div><div class="largo"><h2>Un árbol de tareas</h2><p class="sub">Vale para la compra del sábado y para un proyecto entero. Tócalo: cambia un nombre, añade una tarea o contesta la pregunta.</p><p id="ejemplos" role="group" aria-label="Ejemplos"></p><div id="prueba"><pm-tree editable></pm-tree><div><h3>Llévatelo a tu web</h3><p>Pega esto y sale el árbol tal como lo has dejado. No guarda nada: cada cambio avisa, y tú decides dónde guardarlo.</p><pre tabindex="0" aria-label="Código para incrustar"></pre><button class="copia" type="button">Copiar el código</button></div></div></div></section>
+<section id="arbol" data-nombre="Un árbol de tareas"><div class="corto"><div><h2><button type="button">Un árbol de tareas</button></h2><p>La idea nació para mí: ver qué hacen mis agentes de IA y qué me toca decidir. Ahora la puedes poner en tu web.</p></div><pm-tree aria-hidden="true" inert></pm-tree></div><div class="largo"><h2>Un árbol de tareas</h2><p class="sub">Vale para la compra del sábado y para un proyecto entero. Tócalo: cambia un nombre, añade una tarea o contesta la pregunta.</p><p id="ejemplos" role="group" aria-label="Ejemplos"></p><div id="prueba"><pm-persist><pm-tree editable></pm-tree></pm-persist><div><p id="acuerda">Marca una tarea y recarga la página: se acuerda.</p><h3>Llévatelo a tu web</h3><p>Pega esto y sale el árbol tal como lo has dejado. Son dos piezas: el árbol, y otra que lo envuelve y le da memoria.</p><pre tabindex="0" aria-label="Código para incrustar"></pre><button class="copia" type="button">Copiar el código</button></div></div></div></section>
 <section id="idioma" data-nombre="Un idioma común"><div class="corto"><h2><button type="button">Un idioma común</button></h2><p>Para que negocio, desarrollo y la IA hablen de lo mismo.</p></div><div class="largo"><h2>Un idioma común</h2><p>Media reunión se va en averiguar si todos hablan de lo mismo. Estas palabras las usan igual quien programa, quien no, y la IA.</p><dl></dl></div></section>
 <section id="leer" data-nombre="Para leer"><div class="corto"><h2><button type="button">Para leer</button></h2><p></p></div><div class="largo"><h2>Para leer</h2><ul class="lista"></ul></div></section>
 </pm-tablero>
@@ -784,8 +784,9 @@ customElements.define('pm-timeline', PmTimeline);
 //   Con «te toca» y «pregunta», quien mira contesta desde el árbol. Opcionales: espera (a qué), que y sigue (textos), enlace y enlaceTexto.
 // Atributos: editable · tema = noche | papel | terminal (sin él, hereda las variables --pm-* de la página).
 // Desde código: .nodos (leer y poner), .pon({ id, ... }) crea o cambia una tarea, .quita(id).
-// Eventos: 'cambio' con detail = { tipo: 'crear' | 'editar' | 'mover' | 'quitar' | 'responder', nodo, nodos }.
-// No guarda nada: escucha 'cambio' y guárdalo donde quieras. Los datos entran como texto, nunca como HTML.
+// .estado (leer y poner) es lo mismo más las ramas plegadas: { nodos, plegados }.
+// Eventos: 'pliega' al abrir o cerrar una rama, y 'cambio' con detail = { tipo: 'crear' | 'editar' | 'mover' | 'quitar' | 'responder', nodo, nodos }.
+// No guarda nada: escucha 'cambio' y guárdalo donde quieras, o envuélvelo en <pm-persist>. Los datos entran como texto, nunca como HTML.
 (() => {
 const ESTADOS = ['pendiente', 'en marcha', 'en espera', 'te toca', 'hecho'], CORTO = { R: 'en marcha', S: 'en espera', T: 'te toca', ok: 'hecho' }, CLASE = { 'en marcha': 'marcha', 'en espera': 'espera', 'te toca': 'toca' };
 const estado = n => { const e = CORTO[n.estado] || n.estado; return ESTADOS.includes(e) ? e : 'pendiente'; };
@@ -811,6 +812,8 @@ class PmTree extends HTMLElement {
   get nodos() { return structuredClone(this.lista); }
   set nodos(ns) { this.puesto = true; const vistos = new Set(); this.lista = (Array.isArray(ns) ? ns : []).filter(n => n && n.id != null && !vistos.has(String(n.id)) && vistos.add(String(n.id))).map(n => ({ ...n, id: String(n.id), padre: n.padre == null ? undefined : String(n.padre) }));
     this.lista.forEach(n => { const paso = new Set([n.id]); let p = n; while (p?.padre != null) { const s = this.busca(p.padre); if (!s || paso.has(s.id)) { p.padre = undefined; break; } paso.add(s.id); p = s; } }); this.pinta(); }
+  get estado() { return { nodos: this.nodos, plegados: [...this.plegados] }; }
+  set estado(e) { this.plegados = new Set((e?.plegados || []).map(String)); this.nodos = e?.nodos; }
   get data() { return this.nodos; }
   set data(ns) { this.nodos = ns; }
   busca(id) { return this.lista.find(n => n.id === String(id)); }
@@ -847,7 +850,7 @@ class PmTree extends HTMLElement {
     else if (n.pregunta && est === 'te toca') { const ops = el('div'); (n.opciones?.length ? n.opciones : ['Sí', 'No']).forEach(o => ops.append(boton('', String(o), '', () => { n.respuesta = String(o); n.estado = 'en marcha'; this.avisa('responder', n); this.pinta(['.n,.e', n.id]); }))); c.append(el('div', 'q', el('p', '', String(n.pregunta)), ops)); }
     const f = el('div', 'fila', e, c); li.append(f);
     if (edit && this.editando !== n.id) f.append(el('div', 'h', boton('', '+', 'Añadir dentro de ' + nombre, () => this.nueva(n.id)), boton('', '×', 'Quitar ' + nombre, () => { const copia = { ...n }; this.quita(n.id); this.avisa('quitar', copia); })));
-    if (hs.length) { const ab = !this.plegados.has(n.id), p = boton('p', '', (ab ? 'Plegar ' : 'Abrir ') + nombre, () => { ab ? this.plegados.add(n.id) : this.plegados.delete(n.id); this.pinta(['.p', n.id]); }); p.setAttribute('aria-expanded', ab); f.append(p); if (ab) li.append(el('ul', '', ...hs.map(h => this.fila(h, nivel + 1)))); }
+    if (hs.length) { const ab = !this.plegados.has(n.id), p = boton('p', '', (ab ? 'Plegar ' : 'Abrir ') + nombre, () => { ab ? this.plegados.add(n.id) : this.plegados.delete(n.id); this.pinta(['.p', n.id]); this.dispatchEvent(new CustomEvent('pliega', { bubbles: true, composed: true, detail: { id: n.id, abierto: !ab } })); }); p.setAttribute('aria-expanded', ab); f.append(p); if (ab) li.append(el('ul', '', ...hs.map(h => this.fila(h, nivel + 1)))); }
     return li;
   }
   foco([sel, id]) { [...this.shadowRoot.querySelectorAll('li')].find(l => l.dataset.id === id)?.querySelector(sel)?.focus({ preventScroll: true }); }
@@ -857,6 +860,46 @@ class PmTree extends HTMLElement {
     this.shadowRoot.replaceChildren(...cosas); if (foco) this.foco(foco); }
 }
 if (!customElements.get('pm-tree')) customElements.define('pm-tree', PmTree);
+})();
+// <pm-persist>: le da memoria a otro componente. Lo envuelve y ya está: ninguno de los dos sabe nada del otro.
+//
+//   <pm-persist clave="mudanza"><pm-tree editable>…</pm-tree></pm-persist>
+//
+// 1. Al pintarse, el componente trae su estado de partida. No se guarda nada.
+// 2. Cuando el usuario cambia algo, se guarda el estado nuevo en el navegador (localStorage), con la huella del de partida.
+// 3. Al volver, se recupera lo del usuario. Si la huella no cuadra, el autor ha cambiado el punto de partida: se avisa y elige el usuario.
+//
+// Vale para cualquier componente con una propiedad que se lea y se escriba (JSON) y un evento que avise de los cambios.
+// Atributos: clave (nombre con el que se guarda; por defecto, la página y la etiqueta) · prop (por defecto «estado», o «data») ·
+//            eventos (por defecto "cambio pliega change") · mudo (sin la línea de abajo; se puede borrar con .olvida()).
+// Eventos: 'guardado' y 'recuperado', con detail = { clave }.
+// Se queda en ese navegador y lo puede leer cualquier código de la página: no es sitio para secretos.
+(() => {
+const css = `:host{display:block}:host([hidden]){display:none}p{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:14px 0 0;font:400 14px/1.4 var(--pm-font,system-ui,sans-serif);color:var(--pm-muted,#666)}p[hidden]{display:none}button{font:inherit;font-weight:600;cursor:pointer;color:var(--pm-accent,#2f6fab);background:none;border:0;padding:8px 0;text-decoration:underline;text-underline-offset:4px}button:focus-visible{outline:2px solid;outline-offset:3px;border-radius:3px}`;
+const huella = x => { let h = 2166136261; for (const c of JSON.stringify(x) ?? '') h = Math.imul(h ^ c.codePointAt(0), 16777619); return (h >>> 0).toString(36); };
+class PmPersist extends HTMLElement {
+  static observedAttributes = ['clave', 'mudo'];
+  constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = `<style>${css}</style><slot></slot><p role="status" hidden></p>`; this.oye = e => { if (e.target === this.pieza) this.guarda(); }; this.otra = e => { if (e.key === this.llave && e.newValue !== e.oldValue) this.recupera(); }; }
+  connectedCallback() { addEventListener('storage', this.otra); this.prepara(); }
+  disconnectedCallback() { removeEventListener('storage', this.otra); (this.oidos || []).forEach(t => this.removeEventListener(t, this.oye)); this.oidos = null; this.lista = false; }
+  attributeChangedCallback(n) { if (!this.isConnected) return; if (n === 'mudo') this.dice(this.aviso); else this.prepara(); }
+  // En un microtask: así da igual si los datos del componente se ponen justo antes o justo después de la clave.
+  prepara() { this.lista = false; const turno = this.turno = {}; queueMicrotask(async () => { const p = this.firstElementChild; if (!p) return; if (p.localName.includes('-')) await customElements.whenDefined(p.localName); if (turno !== this.turno || !this.isConnected) return;
+    this.pieza = p; this.prop = this.getAttribute('prop') || ('estado' in p ? 'estado' : 'data'); this.llave = 'pm-persist:' + (this.getAttribute('clave') || location.pathname + ' ' + p.localName);
+    (this.oidos || []).forEach(t => this.removeEventListener(t, this.oye)); this.oidos = (this.getAttribute('eventos') || 'cambio pliega change').split(/\s+/).filter(Boolean); this.oidos.forEach(t => this.addEventListener(t, this.oye));
+    this.partida = structuredClone(p[this.prop]); this.lista = true; this.recupera(); }); }
+  lee() { try { const g = JSON.parse(localStorage.getItem(this.llave)); return g && typeof g === 'object' && 'estado' in g ? g : null; } catch { return null; } }
+  recupera() { if (!this.lista) return; const g = this.lee(); if (!g) { this.pieza[this.prop] = structuredClone(this.partida); return this.dice(null); }
+    this.pieza[this.prop] = g.estado; this.dice(g.partida === huella(this.partida) ? 'guardado' : 'desfase'); this.dispatchEvent(new CustomEvent('recuperado', { bubbles: true, detail: { clave: this.llave } })); }
+  guarda() { if (!this.lista) return; const antes = this.lee();
+    try { localStorage.setItem(this.llave, JSON.stringify({ partida: antes?.partida ?? huella(this.partida), estado: this.pieza[this.prop] })); } catch { return this.dice('error'); }
+    this.dice(this.aviso === 'desfase' ? 'desfase' : 'guardado'); this.dispatchEvent(new CustomEvent('guardado', { bubbles: true, detail: { clave: this.llave } })); }
+  olvida() { try { localStorage.removeItem(this.llave); } catch {} this.recupera(); }
+  dice(a) { this.aviso = a; const p = this.shadowRoot.querySelector('p'); p.hidden = !a || this.hasAttribute('mudo'); if (p.dataset.a === String(a)) return; p.dataset.a = a;
+    const b = document.createElement('button'); b.type = 'button'; b.onclick = () => this.olvida(); b.textContent = a === 'desfase' ? 'Ver la nueva y perder la mía' : 'Volver al principio';
+    p.replaceChildren({ guardado: 'Guardado en este navegador.', desfase: 'El punto de partida ha cambiado. Sigues viendo tu versión.', error: 'Este navegador no deja guardar. Al cerrar, se pierde.' }[a] || '', ...(a && a !== 'error' ? [b] : [])); }
+}
+if (!customElements.get('pm-persist')) customElements.define('pm-persist', PmPersist);
 })();
 // <pm-tablero>: bloques cortos que se abren a página entera, sin recargar.
 // Cada <section id="x" data-nombre="Título"> lleva dentro un <div class="corto"> con un <button> y un <div class="largo">.
@@ -903,10 +946,10 @@ const pide=async r=>{const k='pm-gh:'+r;try{const g=sessionStorage.getItem(k);if
 // La versión y la fecha salen de GitHub. Si no contesta, no se pone nada.
 async function vivo(p,repo){if(!/^[\w.-]+\/[\w.-]+$/.test(repo))return;const[c,t]=await Promise.allSettled([pide(repo+'/commits?per_page=1'),pide(repo+'/tags')]),v=t.status==='fulfilled'&&t.value.map(x=>x.name).filter(x=>/^v?\d+\.\d+\.\d+$/.test(x)).sort(mayor)[0],f=new Date(c.value?.[0]?.commit?.committer?.date);
  p.textContent=[v&&'Versión '+v.replace(/^v/,''),!isNaN(f)&&'último cambio, '+f.toLocaleDateString('es-ES',{day:'numeric',month:'long',year:'numeric'})].filter(Boolean).join('; ')}
-function ponArbol(ej){const vivo=$('#prueba pm-tree'),pre=$('#prueba pre');$('#arbol').hidden=!ej;if(!ej)return;const ns=Object.keys(ej);$('#arbol .corto pm-tree').nodos=ej[ns[0]];
- const codigo=()=>{pre.textContent='<script type="module"\n  src="https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.8.0/src/pm-tree.js"><\/script>\n<pm-tree editable tema="papel"><script type="application/json">\n['+vivo.nodos.map(n=>JSON.stringify(n).replace(/</g,'\\u003c')).join(',\n ')+']\n<\/script></pm-tree>'};
- const elige=n=>{vivo.nodos=ej[n];codigo();document.querySelectorAll('#ejemplos button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))};
- $('#ejemplos').replaceChildren(...ns.map(n=>{const b=nodo('button',n);b.type='button';b.onclick=()=>elige(n);return b}));vivo.addEventListener('cambio',codigo);
+function ponArbol(ej){const vivo=$('#prueba pm-tree'),pre=$('#prueba pre');$('#arbol').hidden=!ej;if(!ej)return;const ns=Object.keys(ej),guarda=$('#prueba pm-persist'),cdn='https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.9.0/src/';$('#arbol .corto pm-tree').nodos=ej[ns[0]];
+ const codigo=()=>{pre.textContent='<script type="module"\n  src="'+cdn+'pm-tree.js"><\/script>\n<script type="module"\n  src="'+cdn+'pm-persist.js"><\/script>\n<pm-persist clave="mi-arbol"><pm-tree editable tema="papel"><script type="application/json">\n['+vivo.nodos.map(n=>JSON.stringify(n).replace(/</g,'\\u003c')).join(',\n ')+']\n<\/script></pm-tree></pm-persist>'};
+ const elige=n=>{guarda.setAttribute('clave','portfolio '+n);vivo.estado={nodos:ej[n]};codigo();document.querySelectorAll('#ejemplos button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))};
+ $('#ejemplos').replaceChildren(...ns.map(n=>{const b=nodo('button',n);b.type='button';b.onclick=()=>elige(n);return b}));vivo.addEventListener('cambio',codigo);guarda.addEventListener('recuperado',codigo);guarda.shadowRoot.addEventListener('click',()=>codigo());
  const co=$('.copia');co.onclick=async()=>{try{await navigator.clipboard.writeText(pre.textContent);co.textContent='Copiado'}catch{getSelection().selectAllChildren(pre);co.textContent='Seleccionado: cópialo tú'}setTimeout(()=>co.textContent='Copiar el código',2000)};elige(ns[0])}
 function pinta(){ponArbol(d.arbol);const p=d.persona||{},a=d.aspecto;$('#nombre').textContent=p.nombre||'';$('h1').textContent=p.titular||'';$('#entradilla').textContent=p.entradilla||'';
  raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$("pm-enredo").remate=d.remate;$("pm-enredo").piezas=d.piezas;$('pm-mapa').etapas=d.etapas;$('pm-timeline').data=d;$('#camino').hidden=!d.etapas?.length;$('pm-video').video=d.video;
