@@ -45,6 +45,22 @@ final class OrgToHtmlConverterTest extends TestCase
         $this->assertStringContainsString('<strong>mundo</strong>', $html);
     }
 
+    public function test_dado_un_org_que_incluye_un_fichero_cuando_convierte_entonces_el_fichero_no_sale(): void
+    {
+        // Dado
+        $fichero = tempnam(sys_get_temp_dir(), "ajeno");
+        $this->scripts[] = $fichero;
+        file_put_contents($fichero, "TEXTO-QUE-NO-DEBE-SALIR\n");
+
+        // Cuando
+        $html = await((new OrgToHtmlConverter("pandoc"))->convert("Hola\n\n#+INCLUDE: \"$fichero\"\n\nAdiós\n"));
+
+        // Entonces
+        $this->assertStringNotContainsString("TEXTO-QUE-NO-DEBE-SALIR", $html);
+        $this->assertStringContainsString("Hola", $html);
+        $this->assertStringContainsString("Adiós", $html);
+    }
+
     public function test_dado_un_pandoc_lento_cuando_convierte_entonces_el_loop_no_se_bloquea(): void
     {
         // Dado

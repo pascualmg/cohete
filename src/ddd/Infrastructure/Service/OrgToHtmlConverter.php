@@ -33,7 +33,7 @@ class OrgToHtmlConverter
         $settled = false;
 
         $process = new Process(
-            'exec ' . implode(' ', array_map('escapeshellarg', [$this->pandocPath, '-f', 'org', '-t', 'html']))
+            'exec ' . implode(' ', array_map('escapeshellarg', [$this->pandocPath, '--sandbox', '-f', 'org', '-t', 'html']))
         );
 
         try {

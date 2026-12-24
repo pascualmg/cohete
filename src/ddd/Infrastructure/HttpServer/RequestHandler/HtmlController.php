@@ -27,13 +27,13 @@ class HtmlController implements HttpRequestHandler, StatusCodeInterface
         //omg :) nice
         $foo = new ThroughStream(static fn ($id) => $id);
 
-        $filename = dirname(__DIR__, 2) . '/webserver/html' . $routeParams['params'] ?? "";
+        $requested = $routeParams['params'] ?? '';
+        $root = (string) realpath(dirname(__DIR__, 2) . '/webserver/html');
+        $filename = str_contains($requested, "\0") ? false : realpath($root . $requested);
 
-        if(
-            !file_exists($filename) ||
-            is_dir($filename)
-        ) {
-            return JsonResponse::notFound($filename);
+        // Solo sale lo que, una vez resueltos los '..' y los enlaces, sigue dentro de la carpeta pública.
+        if ($filename === false || !str_starts_with($filename, $root . '/') || !is_file($filename)) {
+            return JsonResponse::notFound($requested);
         }
         $html = new ReadableResourceStream(
             fopen(

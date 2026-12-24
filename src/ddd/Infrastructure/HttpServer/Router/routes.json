@@ -10,11 +10,6 @@
     "handler": "pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\FindAllPostsController"
   },
   {
-    "method": "POST",
-    "path": "/test",
-    "handler": "pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\TestController"
-  },
-  {
     "method": "GET,PUT post, patch",
     "path": "/echo",
     "handler": "pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\EchoController"
