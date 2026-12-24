@@ -17,12 +17,15 @@ h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.015em;color
 section{margin:0 0 88px}section>p.sub{max-width:38em;margin:0 0 28px;font-size:18px}h2+p.sub{margin-top:-14px}
 .menu{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 26px}.menu a{color:var(--pm-text);text-decoration:none;padding:6px 0}.menu a:hover{color:var(--pm-accent);text-decoration:underline;text-underline-offset:5px}.menu a:first-child{margin-right:auto;color:var(--pm-accent);font-weight:600}
 main a:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px}.lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:26px 48px}.lista a{font-size:19px;font-weight:600;color:var(--pm-accent);text-underline-offset:4px}.lista p{margin:4px 0 0}
-#gente .lista{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#gente li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}.cara{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;overflow:hidden;background:var(--pm-surface);color:var(--pm-accent);font-size:20px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%}#gente a{font-size:17px}
+#gente{scroll-margin-top:24px}#gente h2{max-width:17em;font-size:clamp(32px,5vw,58px);line-height:1.12;margin-bottom:22px;text-wrap:balance}#gente ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 40px}
+#gente li{display:grid;grid-template-columns:76px 1fr;gap:18px;align-items:center}.quien{font-size:21px;font-weight:600;color:var(--pm-strong)}a.quien{color:var(--pm-accent);text-underline-offset:4px}#gente li p{margin:3px 0 0}#gente li small{color:var(--pm-muted);font-size:14px}
+.cara{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--pm-surface);color:var(--pm-accent);font-size:28px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#gente .muchos{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 32px}#gente .muchos li{grid-template-columns:52px 1fr;gap:14px;align-items:start}#gente .muchos .cara{width:52px;height:52px;font-size:20px}#gente .muchos .quien{font-size:17px}#gente .muchos p{font-size:16px}
 #reclutadores{scroll-margin-top:24px;margin-bottom:0}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin:0}.pulsa a{padding:11px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa a:first-child{background:var(--pm-bar);border-color:var(--pm-bar);color:#1b0f0d}
 </style></head><body>
 <div id="todo">
-<main><nav class="menu" aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="/blog">Blog</a><a href="/cv">CV</a><a href="https://pascualmg.github.io/web-components/lab/">Laboratorio</a><a href="#reclutadores">Contacto</a></nav><h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div><h2 id="t2">Lo que vamos haciendo</h2><pm-tarjetas></pm-tarjetas><section id="compartimos"><h2>Lo que compartimos</h2><p class="sub"></p><pm-pasos></pm-pasos></section><section id="ahora"><h2>Ahora mismo</h2><pm-ahora></pm-ahora></section><h2>Cómo he llegado aquí</h2><pm-timeline></pm-timeline><section id="idioma"><h2>Un idioma común</h2><p>Media reunión se va en averiguar si todos hablan de lo mismo. Estas palabras las usan igual quien programa, quien no, y la IA.</p><dl></dl></section>
-<section id="leer"><h2>Para leer</h2><ul class="lista"></ul></section><section id="gente"><h2>Gente que me ha marcado</h2><ul class="lista"></ul></section>
+<main><nav class="menu" aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="/blog">Blog</a><a href="/cv">CV</a><a href="https://pascualmg.github.io/web-components/lab/">Laboratorio</a><a href="#gente">Mi gente</a><a href="#reclutadores">Contacto</a></nav><h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div><h2 id="t2">Lo que vamos haciendo</h2><pm-tarjetas></pm-tarjetas><section id="gente"><h2></h2><p class="sub"></p><ul></ul></section><section id="compartimos"><h2>Lo que compartimos</h2><p class="sub"></p><pm-pasos></pm-pasos></section><section id="ahora"><h2>Ahora mismo</h2><pm-ahora></pm-ahora></section><h2>Cómo he llegado aquí</h2><pm-timeline></pm-timeline><section id="idioma"><h2>Un idioma común</h2><p>Media reunión se va en averiguar si todos hablan de lo mismo. Estas palabras las usan igual quien programa, quien no, y la IA.</p><dl></dl></section>
+<section id="leer"><h2>Para leer</h2><ul class="lista"></ul></section>
 <section id="reclutadores"><h2>Hablamos</h2><p class="sub">Desde Murcia. Híbrido flexible o remoto completo.</p><p class="pulsa"><a href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a><a href="https://www.linkedin.com/in/pascual-mu%C3%B1oz-gali%C3%A1n-7b4b3896/">LinkedIn</a><a href="https://github.com/pascualmg">GitHub</a><a href="/cv">CV para imprimir</a></p></section>
 </main></div>
 <script id="perfiles" type="application/json">{
@@ -139,28 +142,32 @@ main a:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px}.list
         "url": "/blog/ambrosio/web-components-sin-miedo"
       }
     ],
-    "gente": [
-      {
-        "titulo": "Carlos Buenosvinos",
-        "texto": "El profesor que me marcó.",
-        "github": "carlosbuenosvinos"
-      },
-      {
-        "titulo": "Daniel Aguilera",
-        "texto": "El mejor TL que he tenido.",
-        "github": "Twinber"
-      },
-      {
-        "titulo": "José Manuel Lucas",
-        "texto": "El front de mi vida.",
-        "github": "jmlweb"
-      },
-      {
-        "titulo": "Jesús Perera",
-        "texto": "Las mónadas, Haskell y el mejor Black Friday de mi vida.",
-        "github": "egosum"
-      }
-    ],
+    "gente": {
+      "titular": "Yo no soy yo sin la gente con la que trabajo o he trabajado.",
+      "entrada": "Lo más importante es la gente. Estos son algunos de los míos.",
+      "personas": [
+        {
+          "titulo": "Carlos Buenosvinos",
+          "github": "carlosbuenosvinos",
+          "texto": "El profesor que me marcó."
+        },
+        {
+          "titulo": "Daniel Aguilera",
+          "github": "Twinber",
+          "texto": "El mejor TL que he tenido."
+        },
+        {
+          "titulo": "José Manuel Lucas",
+          "github": "jmlweb",
+          "texto": "El front de mi vida."
+        },
+        {
+          "titulo": "Jesús Perera",
+          "github": "egosum",
+          "texto": "Las mónadas, Haskell y el mejor Black Friday de mi vida."
+        }
+      ]
+    },
     "publicable": true,
     "oferta": null,
     "piezas": [
@@ -395,10 +402,11 @@ main a:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px}.list
       },
       {
         "cuando": "2013-2023",
-        "titulo": "PcComponentes: diez años dentro de una tienda grande",
-        "problema": "La postventa y la atención al cliente dependían de mucho trabajo a mano.",
-        "hice": "Automaticé esos procesos para que avanzaran solos de un paso al siguiente. También hice microservicios, el configurador de ordenadores y campañas de Black Friday. Ahí me formé en DDD con Carlos Buenosvinos.",
-        "cambio": "Lo que se hacía a mano pasó a hacerse solo."
+        "titulo": "PcComponentes: donde me curtí",
+        "problema": "Una tienda grande no puede parar, y yo tenía un oficio que aprender.",
+        "hice": "Mi primera tarea fue la conexión de la cantina. Después vinieron el buscador, con Doofinder, el configurador de ordenadores, los microservicios y las campañas de Black Friday. Y la postventa, que automaticé para que avanzara sola de un paso al siguiente.",
+        "cambio": "Lo que en postventa se hacía a mano pasó a hacerse solo. Y yo aprendí el oficio: ahí me formé en DDD con Carlos Buenosvinos.",
+        "frase": "Fue mi empresa madre."
       }
     ]
   }
@@ -686,7 +694,10 @@ function pinta(){const p=d.persona||{},a=d.aspecto;$('#nombre').textContent=p.no
  raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$("pm-enredo").remate=d.remate;$("pm-enredo").piezas=d.piezas;$('pm-timeline').data=d;$('pm-video').video=d.video;$('pm-tarjetas').tarjetas=d.tarjetas;$('#t2').hidden=!d.tarjetas?.length;
  const c=d.compartimos||{};$('#compartimos').hidden=!c.pasos?.length;$('#compartimos .sub').textContent=c.texto||'';$('pm-pasos').pasos=c.pasos;$('#ahora').hidden=!d.ahora?.length;$('pm-ahora').cosas=d.ahora;
  $('#leer').hidden=!d.leer?.length;$('#leer ul').replaceChildren(...(d.leer||[]).map(w=>{const x=nodo('li');x.append(enlace(w.titulo,w.url),nodo('p',w.texto));return x}));
- $('#gente').hidden=!d.gente?.length;$('#gente ul').replaceChildren(...(d.gente||[]).map(w=>{const x=nodo('li'),k=nodo('span',(w.titulo||'')[0]),i=nodo('img'),t=nodo('div'),u='https://github.com/'+encodeURIComponent(w.github);i.src=u+'.png?size=104';i.alt='';i.loading='lazy';i.onerror=()=>i.remove();k.className='cara';k.setAttribute('aria-hidden','true');k.append(i);t.append(enlace(w.titulo,u),nodo('p',w.texto));x.append(k,t);return x}));
+ const g=d.gente||{},per=g.personas||[];$('#gente').hidden=$('.menu a[href="#gente"]').hidden=!per.length;$('#gente h2').textContent=g.titular||'';$('#gente .sub').textContent=g.entrada||'';$('#gente ul').className=per.length>8?'muchos':'';
+ $('#gente ul').replaceChildren(...per.map(w=>{const x=nodo('li'),k=nodo('span',(w.titulo||'')[0]),t=nodo('div'),gh=w.github&&'https://github.com/'+encodeURIComponent(w.github),u=/^https:\/\//.test(w.enlace||'')?w.enlace:gh,n=u?enlace(w.titulo,u):nodo('span',w.titulo);
+  k.className='cara';k.setAttribute('aria-hidden','true');n.className='quien';if(gh){const i=nodo('img');i.alt='';i.loading='lazy';i.onerror=()=>i.remove();i.src=gh+'.png?size=152';k.append(i)}
+  t.append(n,nodo('p',w.texto));if(w.de)t.append(nodo('small',w.de));x.append(k,t);return x}));
  const pal=d.idioma||[];$('#idioma').hidden=!pal.length;$('dl').replaceChildren(...pal.map(w=>{const x=document.createElement('div'),t=document.createElement('dt'),e=document.createElement('dd');t.textContent=w.palabra||'';e.textContent=w.def||'';x.append(t,e);return x}))}
 {d=P.pascual;pinta()}
 </script></body></html>
