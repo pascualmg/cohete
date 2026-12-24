@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="marca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
+<html lang="es" data-tema="marca"><head><meta charset="utf-8"><script>if (location.pathname.endsWith('/pascualmgPorfolio.html')) history.replaceState(null, '', '/' + location.search + location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
 <meta name="description" content="Llevo más de trece años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://pascualmg.dev/"><meta property="og:title" content="Pascual Muñoz Galián"><meta property="og:description" content="Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.">
 <meta name="theme-color" content="#08262b"><link rel="icon" href="data:,">
@@ -514,7 +514,7 @@ class PmTablero extends HTMLElement {
     if (!p.a) { p.a = document.createElement('article'); p.a.dataset.pagina = id; p.a.hidden = true; p.a.append(p.crea()); this.append(p.a); }
     if (p.vestida) return; p.vestida = true;
     const v = document.createElement('button'), s = document.createElement('a'); v.className = 'volver'; v.type = 'button'; v.textContent = '← Volver'; v.onclick = () => this.cierra(); p.a.prepend(v);
-    s.className = 'siguiente'; s.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); location.replace(s.href); }; p.a.append(s);
+    s.className = 'siguiente'; s.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); history.replaceState(null, '', s.hash); this.muestra(); }; p.a.append(s);
   }
   muestra(primera) {
     const id = decodeURIComponent(location.hash.slice(1)), p = this.paginas.get(id), antes = this.abierta; if ((p ? id : null) === (antes ?? null)) return;

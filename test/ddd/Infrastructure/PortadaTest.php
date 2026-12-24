@@ -43,4 +43,12 @@ class PortadaTest extends TestCase
     {
         self::assertDoesNotMatchRegularExpression('/Un mes en tu empresa|"borrador"|Por contar\.?"|@quita|@@/', file_get_contents(self::HTML));
     }
+
+    public function test_given_the_old_address_when_visited_then_the_address_bar_shows_the_root(): void
+    {
+        self::assertStringContainsString(
+            "if (location.pathname.endsWith('/pascualmgPorfolio.html')) history.replaceState(null, '', '/' + location.search + location.hash)",
+            file_get_contents(self::HTML)
+        );
+    }
 }
