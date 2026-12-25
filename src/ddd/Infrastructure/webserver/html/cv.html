@@ -4,341 +4,203 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pascual Muñoz Galián — CV</title>
-  <link rel="icon" href="data:,">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="canonical" href="https://pascualmg.dev/cv">
+  <meta name="theme-color" content="#08262b">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDYuMyAtMTA2LjMgMjEyLjYgMjEyLjYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iYXV0b25peCI+PHRpdGxlPmF1dG9uaXg8L3RpdGxlPjxnPjxwYXRoIGZpbGw9IiNkNjI4MjgiIHN0cm9rZT0iIzExMTExNCIgc3Ryb2tlLXdpZHRoPSIxMC43NiIgZD0iTTEwMCAwTDUwIDg2LjZMLTUwIDg2LjZMLTEwMCAwTC01MCAtODYuNkw1MCAtODYuNloiLz48cGF0aCBmaWxsPSIjMTExMTE0IiBkPSJNLTMwLjkgMS43MUw3Ljc3IDY4LjdMLTEwIDY4Ljg2TC0yMC4zMyA1MC44N0wtMzAuNzIgNjguNzdMLTM5LjU1IDY4Ljc3TC00NC4wOCA2MC45NUwtMjkuMjYgMzUuNDhMLTM5Ljc4IDE3LjE4Wk0tMTYuOTMgLTI1LjkxTC01NS42MSA0MS4wOEwtNjQuNjQgMjUuNzdMLTU0LjIyIDcuODNMLTc0LjkyIDcuNzhMLTc5LjMzIDAuMTNMLTc0LjgyIC03LjY5TC00NS4zNiAtNy42TC0zNC43NyAtMjUuODZaTTEzLjk3IC0yNy42MkwtNjMuMzggLTI3LjYyTC01NC42NCAtNDMuMDlMLTMzLjg5IC00My4wNEwtNDQuMTkgLTYwLjk5TC0zOS43OCAtNjguNjRMLTMwLjc1IC02OC42NUwtMTYuMSAtNDMuMDhMNS4wMSAtNDMuMDRaTTMwLjkgLTEuNzFMLTcuNzcgLTY4LjdMMTAgLTY4Ljg2TDIwLjMzIC01MC44N0wzMC43MiAtNjguNzdMMzkuNTUgLTY4Ljc3TDQ0LjA4IC02MC45NUwyOS4yNiAtMzUuNDhMMzkuNzggLTE3LjE4Wk0xNi45MyAyNS45MUw1NS42MSAtNDEuMDhMNjQuNjQgLTI1Ljc3TDU0LjIyIC03LjgzTDc0LjkyIC03Ljc4TDc5LjMzIC0wLjEzTDc0LjgyIDcuNjlMNDUuMzYgNy42TDM0Ljc3IDI1Ljg2Wk0tMTMuOTcgMjcuNjJMNjMuMzggMjcuNjJMNTQuNjQgNDMuMDlMMzMuODkgNDMuMDRMNDQuMTkgNjAuOTlMMzkuNzggNjguNjRMMzAuNzUgNjguNjVMMTYuMSA0My4wOEwtNS4wMSA0My4wNFoiLz48L2c+PC9zdmc+Cg==">
   <style>
+    /* Los colores y las letras son los de la portada (pascualmgPorfolio.html, tema «marca»). */
     :root {
-      --ink: #1f2328;
-      --ink-soft: #4a5159;
-      --ink-faint: #6e7781;
-      --line: #e3e6ea;
-      --sidebar-bg: #20262e;
-      --sidebar-ink: #e8ecf1;
-      --sidebar-soft: #aab4c0;
-      --accent: #2f6f9f;
-      --chip-bg: #eef1f4;
-      --chip-ink: #3a4149;
-      --page-w: 210mm;
-      --page-h: 297mm;
-      --pad: 14mm;
+      --bg: #08262b; --surface: #0f363c; --text: #c3d6d6; --strong: #fff3ef;
+      --muted: #93b0b1; --border: #23525a; --accent: #8fd0c6; --bar: #ff7f72;
+      --font: "Segoe UI", system-ui, sans-serif;
     }
-
     * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--font); }
+    h1, h2, h3, h4 { margin: 0; color: var(--strong); text-wrap: balance; }
+    p, ul { margin: 0; }
+    ul { padding: 0; list-style: none; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #6b7280;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: var(--ink);
-      -webkit-font-smoothing: antialiased;
-    }
+    .resto::first-letter { text-transform: uppercase; }
 
-    /* Toolbar (no se imprime) */
-    .toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      padding: 14px;
-      background: #2b3138;
-    }
-    .toolbar button {
-      font: inherit;
-      font-weight: 600;
-      font-size: 14px;
-      color: #fff;
-      background: var(--accent);
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 20px;
-      cursor: pointer;
-    }
-    .toolbar button:hover { filter: brightness(1.08); }
-    .toolbar .hint { color: #aab4c0; font-size: 13px; align-self: center; }
+    @media screen {
+      #hoja { max-width: 1120px; margin: 0 auto; padding: clamp(28px, 3.4vw, 44px) clamp(20px, 5vw, 72px) 72px; }
+      nav { display: flex; flex-wrap: wrap; gap: 6px 26px; align-items: baseline; margin-bottom: 40px; }
+      nav a { color: var(--text); text-decoration: none; padding: 6px 0; font-size: 16px; }
+      nav a:hover { color: var(--accent); text-decoration: underline; }
+      nav a:first-child { margin-right: auto; color: var(--accent); font-weight: 600; }
 
-    /* Hoja A4 */
-    .page {
-      width: var(--page-w);
-      min-height: var(--page-h);
-      margin: 18px auto;
-      /* La franja oscura se pinta en el contenedor para que cubra TODA la
-         altura, también en la 2ª página (un sidebar de color no rellena el
-         alto de página en impresión multipágina). */
-      background: linear-gradient(to right, var(--sidebar-bg) 0 64mm, #fff 64mm 100%);
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-      display: grid;
-      grid-template-columns: 64mm 1fr;
-      box-shadow: 0 6px 30px rgba(0,0,0,.25);
-      overflow: hidden;
-    }
+      h1 { font-size: clamp(34px, 5.4vw, 64px); line-height: 1.04; letter-spacing: -.025em; }
+      #title { margin-top: 14px; color: var(--bar); font-weight: 600; font-size: 18px; }
+      #contact { display: flex; flex-wrap: wrap; gap: 2px 24px; margin-top: 18px; }
+      #contact > * { padding: 5px 0; }
+      .pulsa { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+      .pulsa button { padding: 12px 22px; border-radius: 8px; border: 1px solid var(--border); background: none; color: var(--strong); font-weight: 600; }
+      .pulsa .principal { border-color: var(--bar); background: var(--bar); color: #1b0f0d; }
+      #summary { display: grid; gap: 16px; max-width: 44em; margin-top: 44px; }
+      #summary p:first-child { color: var(--strong); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; }
 
-    /* ---------- Sidebar ---------- */
-    .sidebar {
-      background: transparent;
-      color: var(--sidebar-ink);
-      padding: var(--pad) 11mm;
-    }
-    .photo {
-      width: 42mm;
-      height: 42mm;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 10mm;
-      border: 3px solid rgba(255,255,255,.12);
-    }
-    .side-section { margin-bottom: 9mm; }
-    .side-section h2 {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: #fff;
-      margin: 0 0 4mm;
-      padding-bottom: 2mm;
-      border-bottom: 1px solid rgba(255,255,255,.16);
-    }
-    .contact-item {
-      display: flex;
-      gap: 8px;
-      align-items: baseline;
-      font-size: 11.5px;
-      color: var(--sidebar-soft);
-      margin-bottom: 3mm;
-      word-break: break-word;
-    }
-    .contact-item .ico { color: var(--sidebar-ink); flex: 0 0 auto; min-width: 14px; }
-    .contact-item a { color: var(--sidebar-soft); text-decoration: none; }
+      section { margin-top: 64px; }
+      h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -.015em; margin-bottom: 22px; }
 
-    .side-list { list-style: none; margin: 0; padding: 0; }
-    .side-list li {
-      font-size: 11.5px;
-      line-height: 1.5;
-      color: var(--sidebar-soft);
-      margin-bottom: 3mm;
-      padding-left: 10px;
-      position: relative;
-    }
-    .side-list li::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 7px;
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-    .edu-item, .lang-item { margin-bottom: 4mm; }
-    .edu-item .t, .lang-item .t { font-size: 12px; font-weight: 600; color: var(--sidebar-ink); }
-    .edu-item .d, .lang-item .d { font-size: 11px; color: var(--sidebar-soft); }
-    .edu-item .p { font-size: 10.5px; color: var(--ink-faint); }
+      /* Una etapa: se ve el puesto, la empresa y las fechas; lo demás se abre al pulsar. */
+      .job { border-radius: 18px; background: var(--surface); }
+      .job + .job { margin-top: 12px; }
+      .job h3 { font-size: clamp(20px, 2.4vw, 25px); line-height: 1.25; }
+      .job h3 button { all: unset; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 20px; width: 100%; padding: 22px 26px; border-radius: 18px; cursor: pointer; }
+      .job h3 button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+      .job h3 button::after { content: "+"; grid-area: 1 / 2 / span 3; align-self: center; color: var(--accent); font-size: 30px; font-weight: 400; line-height: 1; }
+      .job h3 button[aria-expanded=true]::after { content: "−"; }
+      .job h3 button:hover .puesto { color: var(--accent); }
+      .donde { grid-row: 1; color: var(--bar); font-size: 16px; font-weight: 600; }
+      .donde .fechas { color: var(--muted); font-weight: 400; }
+      .puesto, .resto { grid-column: 1; }
+      .resto { color: var(--text); font-size: 17px; font-weight: 400; }
+      .dentro { padding: 0 26px 28px; }
+      .dentro[hidden] { padding-block: 0 !important; }
+      .project { padding-top: 20px; border-top: 1px solid var(--border); }
+      .project + .project { margin-top: 26px; }
+      .project h4 { font-size: 19px; line-height: 1.3; }
+      .rol { color: var(--muted); font-size: 16px; }
+      .project ul { display: grid; gap: 10px; margin-top: 12px; max-width: 46em; }
+      .project li { position: relative; padding-left: 20px; }
+      .project li::before { content: ""; position: absolute; left: 0; top: .55em; width: 9px; height: 10px; background: var(--accent); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+      .project li.logro { color: var(--strong); }
+      .project li.logro::before { background: var(--bar); }
+      .tags { margin-top: 14px; color: var(--muted); font-size: 16px; }
+      .links { display: flex; flex-wrap: wrap; gap: 2px 22px; margin-top: 8px; }
+      .links a { padding: 5px 0; }
 
-    /* ---------- Main ---------- */
-    .main { padding: var(--pad) 14mm; }
-    .name {
-      font-size: 30px;
-      font-weight: 700;
-      letter-spacing: -.01em;
-      line-height: 1.05;
-      margin: 0;
-      color: var(--ink);
+      #datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+      #soft-skills { display: grid; gap: 10px; }
+      #soft-skills li { padding-top: 10px; border-top: 1px solid var(--border); }
+      #education li + li, #languages li + li { margin-top: 14px; }
+      #education b, #languages b { color: var(--strong); font-weight: 600; }
+      #education span, #languages span { display: block; color: var(--muted); font-size: 16px; }
     }
-    .role {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin: 4mm 0 5mm;
-    }
-    .summary {
-      font-size: 12.5px;
-      line-height: 1.6;
-      color: var(--ink-soft);
-      margin: 0 0 8mm;
+    @media screen and (max-width: 640px) {
+      nav { gap: 2px 20px; margin-bottom: 28px; }
+      nav a:first-child { flex-basis: 100%; }
+      #datos { grid-template-columns: minmax(0, 1fr); }
+      .job h3 button { padding: 18px; }
+      .dentro { padding: 0 18px 22px; }
+      section { margin-top: 48px; }
     }
 
-    .summary p { margin: 0 0 .7em; }
-    .summary p:last-child { margin: 0; }
-
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: .04em;
-      text-transform: uppercase;
-      color: var(--ink);
-      margin: 0 0 5mm;
-      padding-bottom: 2mm;
-      border-bottom: 2px solid var(--line);
-    }
-
-    .job { margin-bottom: 5mm; }
-    .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; break-inside: avoid; break-after: avoid; }
-    .job-company { font-size: 14px; font-weight: 700; color: var(--ink); }
-    .job-dates { font-size: 11px; font-weight: 600; color: var(--ink-faint); white-space: nowrap; }
-    .job-position { font-size: 12px; font-weight: 500; color: var(--accent); margin-top: 1mm; }
-
-    .project { margin: 3mm 0 0 0; break-inside: avoid; }
-    .project-name { font-size: 12px; font-weight: 600; color: var(--ink); }
-    .project-role { font-size: 10.5px; font-weight: 500; color: var(--ink-faint); }
-    .project ul { margin: 2mm 0 0; padding-left: 5mm; }
-    .project li { font-size: 11px; line-height: 1.5; color: var(--ink-soft); margin-bottom: 1.5mm; }
-
-    .tags { margin-top: 2.5mm; display: flex; flex-wrap: wrap; gap: 4px; }
-    .tag {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--chip-ink);
-      background: var(--chip-bg);
-      border-radius: 4px;
-      padding: 2px 7px;
-    }
-
-    .tech-cloud { display: flex; flex-wrap: wrap; gap: 5px; }
-    .tech-cloud .tag { font-size: 10.5px; padding: 3px 9px; }
-
-    /* Enlaces de "prueba" por proyecto (GitHub, Packagist...). Discretos;
-       en el PDF del navegador siguen siendo clicables. */
-    .proj-links { margin-top: 1.5mm; display: flex; flex-wrap: wrap; gap: 4px 10px; }
-    .proj-links a {
-      font-size: 9.5px;
-      font-weight: 500;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .proj-links a::before { content: "\2197 "; }
-
-    /* ---------- Pantalla estrecha: una columna ----------
-       Solo "screen": al imprimir, también desde el móvil, manda la hoja A4 de arriba.
-       Las dos columnas se deshacen (display: contents) para poder poner el contacto tras el resumen. */
-    @media screen and (max-width: 820px) {
-      .toolbar { padding: 10px 20px; }
-      .toolbar .hint { display: none; }
-      .page { display: flex; flex-direction: column; width: auto; margin: 0; background: #fff; box-shadow: none; }
-      .sidebar, .main { display: contents; }
-      .main > * { order: 1; margin-inline: 20px; }
-      .name { margin-top: 28px; }
-      .role { font-size: 14px; letter-spacing: .08em; line-height: 1.5; margin-block: 12px 16px; }
-      .summary { font-size: 16px; margin-block: 0 24px; }
-      .main > section { order: 3; margin-bottom: 28px; }
-      .side-section { order: 4; margin: 0; padding: 20px; background: var(--sidebar-bg); }
-      #contact-section { order: 2; margin-bottom: 28px; }
-      .side-section h2 { font-size: 13px; }
-      .contact-item, .side-list li, .edu-item .t, .lang-item .t { font-size: 15px; }
-      .contact-item { margin: 0; }
-      .contact-item a { padding: 8px 0; }
-      .contact-item .ico { min-width: 20px; }
-      .side-list li::before { top: 9px; }
-      .edu-item .d, .lang-item .d, .edu-item .p { font-size: 14px; }
-      .edu-item .p { color: var(--sidebar-soft); }
-      .section-title { font-size: 16px; }
-      .job { margin-bottom: 28px; }
-      .job-head { flex-wrap: wrap; gap: 2px 10px; }
-      .job-company { font-size: 17px; }
-      .job-dates, .project-role { font-size: 13px; }
-      .job-position, .project-name { font-size: 15px; }
-      .project { margin-top: 16px; }
-      .project li { font-size: 15px; }
-      .tag, .tech-cloud .tag { font-size: 13px; }
-      .proj-links { gap: 4px 20px; }
-      .proj-links a { font-size: 15px; padding: 6px 0; }
-    }
-
-    /* ---------- Print ---------- */
-    @page { size: A4; margin: 0; }
+    /* El papel: dos páginas A4 a dos columnas y con todo abierto, aunque en la pantalla esté plegado. */
+    @page { size: A4; margin: 10mm 11mm; }
     @media print {
+      :root { --text: #2b3a3c; --strong: #08262b; --muted: #56696b; --border: #b9cccd; --accent: #1d6a72; --bar: #b8382b; }
       html, body { background: #fff; }
-      .toolbar { display: none !important; }
-      .page {
-        margin: 0;
-        box-shadow: none;
-        width: auto;
-        min-height: auto;
-      }
-      .sidebar, .tag, .role, .side-list li::before {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .project, .edu-item { break-inside: avoid; }
-      .job-head { break-inside: avoid; break-after: avoid; }
+      body { font-size: 7.7pt; line-height: 1.33; }
+      nav, .pulsa { display: none; }
+      [hidden] { display: block !important; content-visibility: visible !important; }
+      a { text-decoration: none; }
+      button { all: unset; }
+      p, li { orphans: 2; widows: 2; }
+
+      header { padding-bottom: 2.5mm; margin-bottom: 3mm; border-bottom: .5mm solid var(--accent); }
+      h1 { font-size: 20pt; line-height: 1.05; letter-spacing: -.02em; }
+      #title { margin-top: 1mm; color: var(--bar); font-size: 9pt; font-weight: 600; }
+      #contact { display: flex; flex-wrap: wrap; gap: 0 4.5mm; margin-top: 1mm; }
+      #cuerpo { columns: 2; column-gap: 7mm; column-fill: auto; }
+      #summary p + p { margin-top: 1mm; }
+      section { margin-top: 3.5mm; }
+      h2 { font-size: 10.5pt; line-height: 1.2; color: var(--accent); break-after: avoid; margin-bottom: 1.2mm; }
+      .job + .job { margin-top: 2.8mm; }
+      .job h3 { font-size: 9pt; line-height: 1.25; break-after: avoid; break-inside: avoid; }
+      .job h3 span { display: block; }
+      .donde { font-size: 7.7pt; font-weight: 600; color: var(--bar); }
+      .job h3 .fechas { display: inline; font-weight: 400; color: var(--muted); }
+      .resto { font-size: 7.7pt; font-weight: 400; color: var(--text); }
+      .project { margin-top: 1.4mm; break-inside: avoid; }
+      .project h4 { font-size: 7.9pt; line-height: 1.3; break-after: avoid; }
+      .rol { color: var(--muted); }
+      .project li, #soft-skills li { position: relative; padding-left: 2.6mm; break-inside: avoid; }
+      .project li::before, #soft-skills li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
+      .project li.logro { color: var(--strong); font-weight: 600; }
+      .tags { color: var(--muted); }
+      .links a { margin-right: 2.5mm; }
+      #datos section { break-inside: avoid; }
+      #education span, #languages span { color: var(--muted); }
+      #education span::before, #languages span::before { content: " · "; }
     }
   </style>
 </head>
 <body>
-  <div class="toolbar">
-    <button id="print-btn">Descargar / Imprimir PDF</button>
-    <span class="hint">Consejo: en el diálogo, desactiva "Encabezados y pies de página" y deja márgenes "Ninguno".</span>
+  <div id="hoja">
+    <header>
+      <nav aria-label="Principal"><a href="/">Pascual Muñoz Galián</a><a href="/#consultor">Qué hago</a><a href="/#donde">Trabajo</a><a href="/#sobre-mi">Sobre mí</a><a href="/#pildoras">Píldoras</a><a href="/blog">Blog</a></nav>
+      <h1 id="name"></h1>
+      <p id="title"></p>
+      <div id="contact"></div>
+      <div class="pulsa"><button class="principal" id="print-btn" type="button">Descargar en PDF</button><button id="todo" type="button" aria-pressed="false">Abrir todo</button></div>
+    </header>
+    <main id="cuerpo">
+      <div id="summary"></div>
+      <section><h2>Experiencia</h2><div id="experience"></div></section>
+      <section><h2>Proyectos propios</h2><div id="own-projects"></div></section>
+      <section><h2>Stack técnico</h2><p id="tech-cloud"></p></section>
+      <div id="datos">
+        <section><h2>Competencias</h2><ul id="soft-skills"></ul></section>
+        <div>
+          <section><h2>Formación</h2><ul id="education"></ul></section>
+          <section><h2>Idiomas</h2><ul id="languages"></ul></section>
+        </div>
+      </div>
+    </main>
   </div>
 
-  <article class="page" id="cv">
-    <aside class="sidebar">
-      <div class="side-section" id="contact-section">
-        <h2>Contacto</h2>
-        <div id="contact"></div>
-      </div>
-      <div class="side-section">
-        <h2>Competencias</h2>
-        <ul class="side-list" id="soft-skills"></ul>
-      </div>
-      <div class="side-section">
-        <h2>Formación</h2>
-        <div id="education"></div>
-      </div>
-      <div class="side-section">
-        <h2>Idiomas</h2>
-        <div id="languages"></div>
-      </div>
-    </aside>
-
-    <main class="main">
-      <h1 class="name" id="name"></h1>
-      <div class="role" id="title"></div>
-      <div class="summary" id="summary"></div>
-
-      <section>
-        <h2 class="section-title">Experiencia</h2>
-        <div id="experience"></div>
-      </section>
-
-      <section style="margin-top:7mm">
-        <h2 class="section-title">Proyectos propios</h2>
-        <div id="own-projects"></div>
-      </section>
-
-      <section style="margin-top:7mm">
-        <h2 class="section-title">Stack técnico</h2>
-        <div class="tech-cloud" id="tech-cloud"></div>
-      </section>
-    </main>
-  </article>
-
   <script>
-    const ICONS = {
-      email: "✉", phone: "☎", website: "🌐",
-      LinkedIn: "in", GitHub: "GH", Twitter: "X"
-    };
     const MONTHS = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-
+    const $ = id => document.getElementById(id);
     function fmtDate(iso) {
       if (!iso) return "Actualidad";
       const [y, m] = iso.split("-");
-      return `${MONTHS[parseInt(m,10)-1]} ${y}`;
+      return `${MONTHS[parseInt(m, 10) - 1]} ${y}`;
     }
-    function el(tag, cls, text) {
+    function el(tag, cls, ...hijos) {
       const e = document.createElement(tag);
       if (cls) e.className = cls;
-      if (text != null) e.textContent = text;
+      e.append(...hijos.filter(h => h != null));
       return e;
     }
-    function tags(list) {
-      const wrap = el("div", "tags");
-      (list || []).forEach(t => wrap.appendChild(el("span", "tag", t)));
-      return wrap;
+    function link(text, href) { const a = el("a", "", text); a.href = href; return a; }
+
+    // Lo plegado sigue en la página: el buscador del navegador lo encuentra (until-found) y el papel lo imprime abierto.
+    function abre(boton, si) {
+      const dentro = $(boton.getAttribute("aria-controls"));
+      boton.setAttribute("aria-expanded", si);
+      if (si) dentro.removeAttribute("hidden"); else dentro.setAttribute("hidden", "until-found");
+      const todos = [...document.querySelectorAll(".job button")], abiertos = todos.every(b => b.getAttribute("aria-expanded") === "true");
+      $("todo").textContent = abiertos ? "Cerrar todo" : "Abrir todo";
+      $("todo").setAttribute("aria-pressed", abiertos);
+    }
+
+    function project(p) {
+      const pr = el("div", "project", el("h4", "", p.name), p.role ? el("p", "rol", p.role) : null);
+      const ul = el("ul", "", ...(p.highlights || []).map(h => el("li", "", h)), ...(p.achievements || []).map(a => el("li", "logro", a)));
+      if (ul.childNodes.length) pr.append(ul);
+      if (p.technologies?.length) pr.append(el("p", "tags", p.technologies.join(" · ")));
+      if (p.links?.length) pr.append(el("p", "links", ...p.links.flatMap(l => [link(l.label, l.url), " "])));
+      return pr;
+    }
+
+    // Lo que es trabajo va con fechas; lo propio (framework, librerías) no es un empleo y va sin duración.
+    function job(j, i) {
+      const [puesto, ...resto] = j.position.split(" · "), boton = el("button");
+      boton.type = "button";
+      boton.setAttribute("aria-controls", "etapa-" + i);
+      boton.append(
+        el("span", "donde", j.company, j.tipo === "propio" ? null : el("span", "fechas", ` · ${fmtDate(j.startDate)} — ${fmtDate(j.endDate)}`)), " ",
+        el("span", "puesto", puesto), " ", ...(resto.length ? [el("span", "resto", resto.join(" · "))] : []));
+      const dentro = el("div", "dentro", ...(j.projects || []).map(project));
+      dentro.id = "etapa-" + i;
+      boton.onclick = () => abre(boton, boton.getAttribute("aria-expanded") !== "true");
+      dentro.addEventListener("beforematch", () => abre(boton, true));
+      return el("article", "job", el("h3", "", boton), dentro);
     }
 
     async function load() {
@@ -347,93 +209,30 @@
         fetch("/html/cv-data/skills.json?v=2026122501").then(r => r.json()),
         fetch("/html/cv-data/timeline.json?v=2026122501").then(r => r.json()),
       ]);
-
-      document.getElementById("name").textContent = contact.name;
-      document.getElementById("title").textContent = contact.title;
-      document.getElementById("summary").replaceChildren(...contact.summary.split(/\n{2,}/).map(t => el("p", null, t)));
       document.title = `${contact.name} — CV`;
+      $("name").textContent = contact.name;
+      $("title").textContent = contact.title;
+      $("contact").append(...[
+        link(contact.email, "mailto:" + contact.email),
+        contact.phone ? link(contact.phone, "tel:" + contact.phone.replace(/\s/g, "")) : null,
+        link(contact.website, "https://" + contact.website),
+        ...(contact.links || []).map(l => link(l.name, l.url)),
+        contact.location ? el("span", "", contact.location) : null,
+      ].filter(Boolean));
+      $("summary").replaceChildren(...contact.summary.split(/\n{2,}/).map(t => el("p", "", t)));
 
-      // Contacto
-      const c = document.getElementById("contact");
-      const row = (ico, text, href) => {
-        const d = el("div", "contact-item");
-        d.appendChild(el("span", "ico", ico));
-        if (href) { const a = el("a", null, text); a.href = href; d.appendChild(a); }
-        else d.appendChild(el("span", null, text));
-        return d;
-      };
-      c.appendChild(row(ICONS.email, contact.email, "mailto:" + contact.email));
-      if (contact.phone) c.appendChild(row(ICONS.phone, contact.phone, "tel:" + contact.phone.replace(/\s/g,"")));
-      c.appendChild(row(ICONS.website, contact.website, "https://" + contact.website));
-      (contact.links || []).forEach(l => c.appendChild(row(ICONS[l.name] || "·", l.name, l.url)));
-      if (contact.location) c.appendChild(row("⌖", contact.location));
+      timeline.forEach((j, i) => $(j.tipo === "propio" ? "own-projects" : "experience").append(job(j, i)));
+      document.querySelectorAll(".job button").forEach(b => abre(b, false));
 
-      // Soft skills
-      const ss = document.getElementById("soft-skills");
-      (skills.softSkills || []).forEach(s => ss.appendChild(el("li", null, s)));
-
-      // Educación
-      const edu = document.getElementById("education");
-      (skills.education || []).forEach(e => {
-        const box = el("div", "edu-item");
-        box.appendChild(el("div", "t", e.title));
-        if (e.detail) box.appendChild(el("div", "d", e.detail));
-        box.appendChild(el("div", "p", e.period));
-        edu.appendChild(box);
-      });
-
-      // Idiomas
-      const langs = document.getElementById("languages");
-      (skills.languages || []).forEach(l => {
-        const box = el("div", "lang-item");
-        box.appendChild(el("div", "t", l.name));
-        box.appendChild(el("div", "d", l.level));
-        langs.appendChild(box);
-      });
-
-      // Experiencia
-      // Lo que es trabajo va con fechas; lo propio (framework, librerías) no es un empleo y va sin duración.
-      const exp = document.getElementById("experience");
-      const own = document.getElementById("own-projects");
-      timeline.forEach(job => {
-        const propio = job.tipo === "propio";
-        const j = el("div", "job");
-        const head = el("div", "job-head");
-        head.appendChild(el("span", "job-company", job.company));
-        if (!propio) head.appendChild(el("span", "job-dates", `${fmtDate(job.startDate)} — ${fmtDate(job.endDate)}`));
-        j.appendChild(head);
-        j.appendChild(el("div", "job-position", job.position));
-        (job.projects || []).forEach(p => {
-          const pr = el("div", "project");
-          const pname = el("div", "project-name", p.name);
-          if (p.role) { const r = el("span", "project-role", "  ·  " + p.role); pname.appendChild(r); }
-          pr.appendChild(pname);
-          if (p.highlights && p.highlights.length) {
-            const ul = el("ul");
-            p.highlights.forEach(h => ul.appendChild(el("li", null, h)));
-            (p.achievements || []).forEach(a => { const li = el("li", null, a); li.style.fontWeight = "500"; ul.appendChild(li); });
-            pr.appendChild(ul);
-          }
-          if (p.technologies) pr.appendChild(tags(p.technologies));
-          if (p.links && p.links.length) {
-            const lr = el("div", "proj-links");
-            p.links.forEach(l => { const a = el("a", null, l.label); a.href = l.url; lr.appendChild(a); });
-            pr.appendChild(lr);
-          }
-          j.appendChild(pr);
-        });
-        (propio ? own : exp).appendChild(j);
-      });
-
-      // Stack técnico
-      const tc = document.getElementById("tech-cloud");
-      (skills.technologies || []).forEach(t => tc.appendChild(el("span", "tag", t)));
+      $("tech-cloud").textContent = (skills.technologies || []).join(" · ");
+      $("soft-skills").append(...(skills.softSkills || []).map(s => el("li", "", s)));
+      $("education").append(...(skills.education || []).map(e => el("li", "", el("b", "", e.title), e.detail ? el("span", "", e.detail) : null, el("span", "", e.period))));
+      $("languages").append(...(skills.languages || []).map(l => el("li", "", el("b", "", l.name), el("span", "", l.level))));
     }
 
-    document.getElementById("print-btn").addEventListener("click", () => window.print());
-    load().catch(err => {
-      document.getElementById("summary").textContent = "Error cargando datos del CV: " + err;
-    });
+    $("print-btn").onclick = () => window.print();
+    $("todo").onclick = () => { const si = $("todo").getAttribute("aria-pressed") !== "true"; document.querySelectorAll(".job button").forEach(b => abre(b, si)); };
+    load().catch(err => { $("summary").textContent = "Error cargando datos del CV: " + err; });
   </script>
 </body>
 </html>
