@@ -23,7 +23,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 32p
 /* dónde estoy, camino y gente */
 .ficha-ancha,.ficha{display:block;position:relative;border-radius:18px;background:var(--pm-surface);padding:28px 30px}.ficha-ancha:hover,.ficha:hover,.fichas article:hover{background:color-mix(in srgb,var(--pm-surface),var(--pm-border) 60%)}
 .abre{color:inherit;text-decoration:none}.abre::before{content:"";position:absolute;inset:0;border-radius:18px}.abre::after{content:"\00a0→";color:var(--pm-accent)}.ficha,.ficha-ancha{transition:transform .15s}.ficha:active,.ficha-ancha:active{transform:scale(.985)}@keyframes picame{0%{scale:1}35%{scale:1.035}60%{scale:.99}80%{scale:1.012}to{scale:1}}@media(prefers-reduced-motion:no-preference){.ficha:hover,.ficha-ancha:hover,.ficha.picame,.ficha-ancha.picame{animation:picame .55s ease-out}}.abre:focus-visible{outline:0}.abre:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:3px}
-.ficha-ancha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}.antetitulo{color:var(--pm-bar);font-weight:600;font-size:16px;margin-bottom:8px}.antetitulo::first-letter{text-transform:uppercase}.ficha-ancha h2{margin-bottom:14px}.ficha-ancha p:last-child{font-size:19px;max-width:30em}
+.ficha-ancha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}.antetitulo{color:var(--pm-bar);font-weight:600;font-size:16px;margin-bottom:8px}.antetitulo::first-letter{text-transform:uppercase}.ficha-ancha h2{margin-bottom:14px}.puesto{color:var(--pm-strong);font-weight:600;font-size:19px}.ficha-ancha .puesto{margin-bottom:10px}.puesto:empty{display:none}.ficha-ancha p:last-child{font-size:19px;max-width:30em}
 pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(--pm-surface);color:var(--pm-strong);font:14px/1.6 ui-monospace,"Hack Nerd Font",monospace}.ficha-ancha pre{background:var(--pm-bg)}.ficha-ancha pre b{color:var(--pm-good);font-weight:600}
 #linea{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:16px!important}.ficha h2{font-size:28px}.ficha p{margin-top:10px}.ficha pm-mapa{margin-top:22px}
 .cara{position:relative;display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--pm-bg);color:var(--pm-accent);font-size:28px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.caras{display:flex;margin-top:22px}.caras .cara{width:68px;height:68px;margin-right:-12px;border:3px solid var(--pm-surface)}
@@ -66,7 +66,7 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 <main><pm-tablero>
 <div class="casa">
 <section id="consultor" aria-labelledby="t-consultor"><h2 id="t-consultor"></h2><ol></ol><div class="metodo"><article class="ficha" data-ficha="autonix"><pm-logo></pm-logo><div><h3><a class="abre" href="#autonix">autonix</a></h3><p></p></div></article><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a></div></section>
-<section id="donde" aria-label="Dónde estoy"><article class="ficha-ancha" data-ficha="trabajo"><div><p class="antetitulo"></p><h2><a class="abre" href="#trabajo"></a></h2><p></p></div><pre aria-hidden="true">$ nix run .#check
+<section id="donde" aria-label="Dónde estoy"><article class="ficha-ancha" data-ficha="trabajo"><div><p class="antetitulo"></p><h2><a class="abre" href="#trabajo"></a></h2><p class="puesto"></p><p></p></div><pre aria-hidden="true">$ nix run .#check
   api-identidad  <b>OK</b> 200
   web-prueba     <b>OK</b> 200
   framework      <b>OK</b> 200
@@ -467,7 +467,8 @@ $ nix run .#dev -- full</pre></article></section>
         "titulo": "Un equipo con mucho código antiguo",
         "corto": "Código antiguo",
         "destaca": "Dónde estoy",
-        "problema": "Unos veinte servicios, escritos durante más de diez años. Montar el entorno en un ordenador nuevo costaba días, y casi todo se probaba en entornos compartidos.",
+        "donde": "UST, para Vocento · Team Lead del equipo de Identity",
+        "problema": "Unos veinte proyectos, muchos con código antiguo. Arrancar uno en un ordenador nuevo costaba días.",
         "hice": "Primero conseguí que cada proyecto arrancara igual en cualquier ordenador. Después los uní para levantarlos juntos con un comando. Y con negocio, las tareas se escriben como ejemplos que se pueden probar.",
         "cambio": "El sistema entero arranca con un comando. Personas y agentes prueban en local, sin tocar producción.",
         "ver": [
@@ -756,7 +757,7 @@ customElements.define('pm-mapa', PmMapa);
 // OJO: la librería web-components (v0.10.0) tiene otro <pm-timeline>. Antes de cargarlo en la web, renombrar este.
 // <pm-timeline>: una trayectoria contada por etapas. Cada una: qué problema había, qué hice, qué cambió y qué se ve.
 // Datos: el atributo src (URL de un JSON) o la propiedad .data = { etapas: [...] }.
-// Etapa: { cuando, titulo, problema, hice, cambio, frase?, ver?: [{ texto, url }], pendiente? }
+// Etapa: { cuando, titulo, donde?, problema, hice, cambio, frase?, ver?: [{ texto, url }], pendiente? }
 // Aspecto: variables --pm-* desde fuera. Sin dependencias. Los datos entran como texto, nunca como HTML.
 (() => {
 const css = `
@@ -779,6 +780,7 @@ li:last-child::before { bottom:auto; height:28px; }
 .hex { position:absolute; left:167px; top:4px; width:30px; height:34px; background:var(--mal);
   clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); transition:background 1s .35s; }
 li.vista .hex { background:var(--bien); }
+.donde { margin:-6px 0 14px; color:var(--pm-accent,#8fd0c6); font-size:17px; font-weight:600; }
 .cuando { text-align:right; color:var(--tenue); font-size:15px; padding-top:9px; }
 h2 { font-size:clamp(23px,4cqi,32px); line-height:1.15; color:var(--fuerte); text-wrap:balance; margin-bottom:22px; }
 .pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
@@ -824,7 +826,7 @@ class PmTimeline extends HTMLElement {
     etapas.forEach((e, i) => {
       const enlaces = (e.ver || []).filter(v => v.url && urlBuena(v.url)).map(v => { const a = el('a', '', v.texto || v.url); a.href = v.url; a.target = '_blank'; a.rel = 'noopener'; if (/\.cast$/.test(v.url)) reproduce(a, v); return a; });
       const li = el('li', '', el('p', 'cuando', e.cuando || ''), el('span', 'hex'), el('div', '',
-        el('h2', '', e.titulo || 'Sin título'),
+        el('h2', '', e.titulo || 'Sin título'), e.donde ? el('p', 'donde', e.donde) : null,
         el('div', 'pasos', ...[['p1', 'Qué problema había', 'problema'], ['p2', 'Qué hice', 'hice'], ['p3', 'Qué cambió', 'cambio']].filter(([, , k]) => e[k] || !d.publicable).map(([c, t, k]) => paso(c, t, e[k]))),
         e.frase ? el('blockquote', '', e.frase) : null, enlaces.length ? el('div', 'ver', ...enlaces) : null));
       const corto = e.corto || (e.titulo || '').split(':')[0], anio = ((e.cuando || '').match(/\d{4}/) || ['·'])[0];
@@ -1131,10 +1133,10 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
  raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-timeline').data=d;$('[data-ficha=camino]').hidden=!et.length;
  const c=d.consultor||{};$('#consultor').hidden=$('nav a[href="#consultor"]').hidden=!c.pasos?.length;$('#t-consultor').textContent=c.titular||'';$('#consultor ol').replaceChildren(...(c.pasos||[]).map(s=>{const l=nodo('li');l.append(nodo('h3',s.titulo),nodo('p',s.texto));return l}));$('.metodo p').textContent=c.metodo||'';
  const ax=d.autonix;$('.metodo .ficha').hidden=!ax?.titular;if(ax?.titular)llena('autonix',...metodo(ax));
- const w=et.find(e=>e.destaca);$('#donde').hidden=$('nav a[href="#donde"]').hidden=!w;if(w){const an=w.destaca+(w.cuando?', '+w.cuando.replace(/, sigue$/,''):'');$('#donde .antetitulo').textContent=an;$('#donde .abre').textContent=w.titulo;$('#donde p:last-child').textContent=w.cambio||'';
+ const w=et.find(e=>e.destaca);$('#donde').hidden=$('nav a[href="#donde"]').hidden=!w;if(w){const an=w.destaca+(w.cuando?', '+w.cuando.replace(/, sigue$/,''):'');$('#donde .antetitulo').textContent=an;$('#donde .abre').textContent=w.titulo;$('#donde .puesto').textContent=w.donde||'';$('#donde p:last-child').textContent=w.cambio||'';
   const cast=(w.ver||[]).find(v=>/\.cast$/.test(v.url)),de=nodo('div'),local=cast&&/^http/.test(location.protocol)&&new URL(cast.url,location.href).origin===location.origin;
   if(local){const t=nodo('terminal-cast'),ruta=new URL(cast.url,location.href).pathname,movil=innerWidth<620;t.setAttribute('src',(movil?ruta.replace(/\.cast$/,'-movil.cast'):ruta)+'?v=2');t.setAttribute('titulo',(movil?'El principio de una grabación real':'Grabación real')+', con los nombres cambiados.');de.append(t);import('/js/atomic/atom/TerminalCast.js').catch(()=>de.replaceChildren(lista([cast])))}else de.append(lista(w.ver)||'');
-  llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),historia(w),de)}
+  llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),nodo('p',w.donde||'','puesto'),historia(w),de)}
  const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Pascual, con auriculares y gafas de sol pixeladas';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
   llena('sobre-mi',c,hazLista('yo-pasos',yo.pasos.map(([q,k,x])=>{const l=nodo('li'),o=nodo('code',k);o.setAttribute('aria-hidden','true');l.append(o,nodo('h2',q),nodo('p',x));return l})))}
  const g=d.gente||{},per=g.personas||[];$('[data-ficha=gente]').hidden=!per.length;$('[data-ficha=gente] p').textContent=g.titular||'';$('.caras').replaceChildren(...per.slice(0,8).map(cara));
