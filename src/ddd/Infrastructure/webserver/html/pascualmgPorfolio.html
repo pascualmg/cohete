@@ -23,7 +23,7 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 32p
 /* dónde estoy, camino y gente */
 .ficha-ancha,.ficha{display:block;position:relative;border-radius:18px;background:var(--pm-surface);padding:28px 30px}.ficha-ancha:hover,.ficha:hover,.fichas article:hover{background:color-mix(in srgb,var(--pm-surface),var(--pm-border) 60%)}
 .abre{color:inherit;text-decoration:none}.abre::before{content:"";position:absolute;inset:0;border-radius:18px}.abre::after{content:"\00a0→";color:var(--pm-accent)}.ficha,.ficha-ancha{transition:transform .15s}.ficha:active,.ficha-ancha:active{transform:scale(.985)}@keyframes picame{0%{scale:1}35%{scale:1.035}60%{scale:.99}80%{scale:1.012}to{scale:1}}@media(prefers-reduced-motion:no-preference){.ficha:hover,.ficha-ancha:hover,.ficha.picame,.ficha-ancha.picame{animation:picame .55s ease-out}}.abre:focus-visible{outline:0}.abre:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:3px}
-.ficha-ancha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}.antetitulo{color:var(--pm-bar);font-weight:600;font-size:16px;margin-bottom:8px}.antetitulo::first-letter{text-transform:uppercase}.ficha-ancha h2{margin-bottom:14px}.puesto{color:var(--pm-strong);font-weight:600;font-size:19px}.ficha-ancha .puesto{margin-bottom:10px}.puesto:empty{display:none}.ficha-ancha p:last-child{font-size:19px;max-width:30em}
+.ficha-ancha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 56px;align-items:center}.fotos:empty{display:none}.fotos+div{margin-top:40px}.fotos{display:grid;gap:32px;margin-top:40px}.foto{margin:0;max-width:1000px}.foto img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--pm-border)}.foto figcaption{margin-top:10px;font-size:16px;color:var(--pm-muted)}.antetitulo{color:var(--pm-bar);font-weight:600;font-size:16px;margin-bottom:8px}.antetitulo::first-letter{text-transform:uppercase}.ficha-ancha h2{margin-bottom:14px}.puesto{color:var(--pm-strong);font-weight:600;font-size:19px}.ficha-ancha .puesto{margin-bottom:10px}.puesto:empty{display:none}.ficha-ancha p:last-child{font-size:19px;max-width:30em}
 pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(--pm-surface);color:var(--pm-strong);font:14px/1.6 ui-monospace,"Hack Nerd Font",monospace}.ficha-ancha pre{background:var(--pm-bg)}.ficha-ancha pre b{color:var(--pm-good);font-weight:600}
 #linea{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:16px!important}.ficha h2{font-size:28px}.ficha p{margin-top:10px}.ficha pm-mapa{margin-top:22px}
 .cara{position:relative;display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--pm-bg);color:var(--pm-accent);font-size:28px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.caras{display:flex;margin-top:22px}.caras .cara{width:68px;height:68px;margin-right:-12px;border:3px solid var(--pm-surface)}
@@ -468,10 +468,14 @@ $ nix run .#dev -- full</pre></article></section>
         "corto": "Código antiguo",
         "destaca": "Dónde estoy",
         "donde": "UST, para Vocento · Team Lead del equipo de Identity",
-        "problema": "Unos veinte proyectos, muchos con código antiguo. Arrancar uno en un ordenador nuevo costaba días.",
-        "hice": "Primero conseguí que cada proyecto arrancara igual en cualquier ordenador. Después los uní para levantarlos juntos con un comando. Y con negocio, las tareas se escriben como ejemplos que se pueden probar.",
-        "cambio": "El sistema entero arranca con un comando. Personas y agentes prueban en local, sin tocar producción.",
+        "problema": "Unos veinte proyectos, muchos con código antiguo, y servicios que dependen unos de otros. Levantarlos y saber cuál fallaba era trabajo manual.",
+        "hice": "El entorno entero se levanta con una orden, con Nix y process-compose. Y me hice un panel visual dentro del editor para verlo y manejarlo, en mi máquina o en otra por ssh. Con negocio, las tareas se escriben como ejemplos que se pueden probar.",
+        "cambio": "De un vistazo veo qué corre, qué ha fallado y quién habla con quién, con el log al lado. Personas y agentes prueban en local, sin tocar producción.",
         "ver": [
+          {
+            "texto": "panel, con una tienda inventada",
+            "url": "/img/arnes-ficha-mapa.png"
+          },
           {
             "texto": "grabación de la terminal",
             "url": "/casts/entorno-dev.cast"
@@ -1035,7 +1039,7 @@ customElements.define('pm-matrix', PmMatrix);
 })();
 // <pm-pildoras src="/cv-data/pildoras.json">: fichas pequeñas, las nuevas primero, con filtro por tipo. Añadir una es añadir una entrada al JSON.
 // Entrada: { id, titulo, fecha: 'AAAA-MM-DD' o 'AAAA', tipo, linea, enlaces: [{ texto, url }],
-//            parrafos?, codigo?, palabras?: [{ palabra, def }], repo?: 'usuario/repo', me_lo_quedo?, demo? }
+//            parrafos?, codigo?, fotos?: [{ url, alt, pie }], palabras?: [{ palabra, def }], repo?: 'usuario/repo', me_lo_quedo?, demo? }
 //   demo = { etiqueta, modulo?, atributos?, datos? | ejemplos?: { nombre: datos }, memoria?: clave, incrusta?: true, boton?: 'texto', nota?: 'texto' }
 //   memoria la envuelve en <pm-persist>; incrusta enseña el código para llevársela.
 // Con solo título, línea y un enlace, la ficha lleva derecha al enlace. Con algo más, se abre dentro de <pm-tablero>, en #id.
@@ -1070,13 +1074,14 @@ function demo(d) {
   return caja;
 }
 function pagina(p) {
-  const f = document.createDocumentFragment(), texto = el('div', 'texto', ...(p.parrafos || []).map(t => el('p', '', t))), v = el('p', 'vivo');
+  const f = document.createDocumentFragment(), fotos = el('div', 'fotos'), texto = el('div', 'texto', ...(p.parrafos || []).map(t => el('p', '', t))), v = el('p', 'vivo');
   if (p.codigo) { const pre = el('pre', '', p.codigo); pre.tabIndex = 0; pre.setAttribute('aria-label', 'Ejemplo de código'); texto.append(pre); }
+  for (const i of (p.fotos || []).filter(i => buena(i.url))) { const g = el('img'), a = el('a', '', g); g.src = a.href = i.url; g.alt = i.alt || ''; g.loading = 'lazy'; g.width = 1280; g.height = 800; a.target = '_blank'; a.rel = 'noopener'; fotos.append(el('figure', 'foto', a, el('figcaption', '', i.pie || ''))); }
   if (p.me_lo_quedo) texto.append(el('p', 'veredicto', el('strong', '', '¿Me lo quedo? '), p.me_lo_quedo));
   if (p.repo) { texto.append(v); vivo(v, p.repo); }
   const ls = (p.enlaces || []).filter(e => buena(e.url)); if (ls.length) texto.append(el('p', 'enlaces', ...ls.map(enlace)));
   const cuerpo = el('div', 'cuerpo' + (p.demo ? ' con-demo' : ''), texto); if (p.demo) cuerpo.append(demo(p.demo));
-  f.append(el('p', 'antetitulo', `${p.tipo}, ${cuando(p.fecha)}`), el('h1', '', p.titulo), el('p', 'sub', p.linea), cuerpo);
+  f.append(el('p', 'antetitulo', `${p.tipo}, ${cuando(p.fecha)}`), el('h1', '', p.titulo), el('p', 'sub', p.linea), cuerpo, ...(fotos.childNodes.length ? [fotos] : []));
   if (p.palabras) { const dl = el('dl'); p.palabras.forEach(w => dl.append(el('div', '', el('dt', '', w.palabra), el('dd', '', w.def)))); f.append(dl); }
   return f;
 }
@@ -1135,8 +1140,9 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
  const ax=d.autonix;$('.metodo .ficha').hidden=!ax?.titular;if(ax?.titular)llena('autonix',...metodo(ax));
  const w=et.find(e=>e.destaca);$('#donde').hidden=$('nav a[href="#donde"]').hidden=!w;if(w){const an=w.destaca+(w.cuando?', '+w.cuando.replace(/, sigue$/,''):'');$('#donde .antetitulo').textContent=an;$('#donde .abre').textContent=w.titulo;$('#donde .puesto').textContent=w.donde||'';$('#donde p:last-child').textContent=w.cambio||'';
   const cast=(w.ver||[]).find(v=>/\.cast$/.test(v.url)),de=nodo('div'),local=cast&&/^http/.test(location.protocol)&&new URL(cast.url,location.href).origin===location.origin;
-  if(local){const t=nodo('terminal-cast'),ruta=new URL(cast.url,location.href).pathname,movil=innerWidth<620;t.setAttribute('src',(movil?ruta.replace(/\.cast$/,'-movil.cast'):ruta)+'?v=2');t.setAttribute('titulo',(movil?'El principio de una grabación real':'Grabación real')+', con los nombres cambiados.');de.append(t);import('/js/atomic/atom/TerminalCast.js').catch(()=>de.replaceChildren(lista([cast])))}else de.append(lista(w.ver)||'');
-  llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),nodo('p',w.donde||'','puesto'),historia(w),de)}
+  if(local){const t=nodo('terminal-cast'),ruta=new URL(cast.url,location.href).pathname,movil=innerWidth<620;t.setAttribute('src',(movil?ruta.replace(/\.cast$/,'-movil.cast'):ruta)+'?v=2');t.setAttribute('titulo',(movil?'El principio de una grabación real':'Grabación real')+', con los nombres cambiados.');de.append(t);import('/js/atomic/atom/TerminalCast.js').catch(()=>de.replaceChildren(lista([cast])))}else de.append(lista((w.ver||[]).filter(v=>!/\.png$/.test(v.url)))||'');
+  const fo=nodo('div','','fotos');(w.ver||[]).filter(v=>/^(https:\/)?\/.*\.png$/.test(v.url)).forEach(v=>{const g=nodo('figure','','foto'),a=nodo('a'),i=nodo('img');i.src=a.href=v.url;i.alt='Panel de servicios en hexágonos unidos por flechas; uno ha fallado y se ve su log al lado';i.width=1280;i.height=800;i.loading='lazy';a.target='_blank';a.rel='noopener';a.append(i);g.append(a,nodo('figcaption',v.texto[0].toUpperCase()+v.texto.slice(1)+'.'));fo.append(g)});
+  llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),nodo('p',w.donde||'','puesto'),historia(w),fo,de)}
  const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Pascual, con auriculares y gafas de sol pixeladas';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
   llena('sobre-mi',c,hazLista('yo-pasos',yo.pasos.map(([q,k,x])=>{const l=nodo('li'),o=nodo('code',k);o.setAttribute('aria-hidden','true');l.append(o,nodo('h2',q),nodo('p',x));return l})))}
  const g=d.gente||{},per=g.personas||[];$('[data-ficha=gente]').hidden=!per.length;$('[data-ficha=gente] p').textContent=g.titular||'';$('.caras').replaceChildren(...per.slice(0,8).map(cara));
