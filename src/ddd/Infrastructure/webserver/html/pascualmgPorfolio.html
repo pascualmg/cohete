@@ -939,11 +939,12 @@ customElements.define('pm-historia', PmHistoria);
 //   <pm-matrix konami></pm-matrix>                    sin nada a la vista: el código Konami. O desde tu código: .entra() y .sal()
 // Tres fases: cada letra se vuelve un signo sin moverse de su sitio; los signos se desprenden y caen; y acaba en lluvia con fondo.
 // La página no se toca: las letras se tapan con la API de resaltado (CSS Custom Highlight) y lo demás se pinta encima.
-// Se sale con un toque o con Escape. Eventos: entra, sale. Con «reducir movimiento», el código Konami no hace nada.
+// Se sale con un toque, desde que se ve el botón (los de más al empezarla no la cierran), o con Escape. Eventos: entra, sale.
+// Con «reducir movimiento», el código Konami no hace nada.
 (() => {
 const SIGNOS = [...'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789:=*+<>'], N = SIGNOS.length;
 const TONOS = ['#0b5a2b', '#12a04a', '#35e573', '#d9ffe6'], CELDA = 64, CUERPO = 44;      // de fondo a cabeza; un signo de 44 en una celda de 64
-const CAMBIA = 2.6, CAE = 3, NEGRO = [3.2, 6.6], LLUVIA = 4.6, FONDO = 12000;             // segundos de cada fase; y tope de letras
+const CAMBIA = 2.6, CAE = 3, NEGRO = [3.2, 6.6], LLUVIA = 4.6, SALIDA = 1.5, FONDO = 12000;   // segundos de cada fase; y tope de letras
 const KONAMI = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a', MARCA = 'pm-matrix';
 const azar = (a, b) => a + Math.random() * (b - a), uno = n => Math.random() * n | 0, entre = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const quieto = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -984,24 +985,23 @@ button{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));t
 class PmMatrix extends HTMLElement {
   constructor() { super(); this.attachShadow({ mode: 'open' }).innerHTML = `<style>${css}</style><slot></slot><dialog aria-label="Lluvia de letras"><canvas aria-hidden="true"></canvas><button type="button">Volver a la página</button></dialog>`;
     this.d = this.shadowRoot.querySelector('dialog'); this.c = this.shadowRoot.querySelector('canvas'); this.b = this.shadowRoot.querySelector('button'); this.shadowRoot.querySelector('slot').addEventListener('click', () => this.entra());
-    this.d.addEventListener('click', e => { e.stopPropagation(); this.sal(); }); this.d.addEventListener('cancel', e => { e.preventDefault(); this.sal(); }); this.d.addEventListener('close', () => this.limpia());
+    this.d.addEventListener('click', e => { e.stopPropagation(); if (performance.now() - this.desde > SALIDA * 1000) this.sal(); }); this.d.addEventListener('cancel', e => { e.preventDefault(); this.sal(); }); this.d.addEventListener('close', () => this.limpia());
     for (const t of ['wheel', 'touchmove']) this.d.addEventListener(t, e => e.preventDefault(), { passive: false });
     this.d.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); this.sal(); } else if (/^(Arrow|Page|Home|End)/.test(e.key)) e.preventDefault(); }); }
   connectedCallback() { let teclas = []; this.fin = new AbortController();
-    addEventListener('keydown', e => { if (!this.hasAttribute('konami') || quieto() || e.composedPath()[0]?.closest?.('input:not([type=range]),textarea,[contenteditable]')) return; teclas = [...teclas, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-10); if (teclas.join(' ') === KONAMI) { teclas = []; this.entra(); } }, { signal: this.fin.signal });
-    addEventListener('resize', () => { if (this.dentro) this.t < LLUVIA + 3 ? this.sal() : this.mide(); }, { signal: this.fin.signal }); }
+    addEventListener('keydown', e => { if (!this.hasAttribute('konami') || quieto() || e.composedPath()[0]?.closest?.('input:not([type=range]),textarea,[contenteditable]')) return; teclas = [...teclas, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-10); if (teclas.join(' ') === KONAMI) { teclas = []; this.entra(); } }, { signal: this.fin.signal }); }
   disconnectedCallback() { this.fin.abort(); this.limpia(); }
-  mide() { const e = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2); this.W = innerWidth; this.H = innerHeight; this.c.width = this.W * e; this.c.height = this.H * e; this.x = this.c.getContext('2d'); this.x.setTransform(e, 0, 0, e, 0, 0); }
+  mide() { const e = this.fino ? Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2) : 1; this.W = this.d.clientWidth; this.H = this.d.clientHeight; this.c.width = this.W * e; this.c.height = this.H * e; this.x = this.c.getContext('2d'); this.x.setTransform(e, 0, 0, e, 0, 0); }
   entra() {
-    if (this.dentro || !this.isConnected) return; this.dentro = true; this.t = 0; this.antes = 0; this.raices = []; this.mide(); signos();
+    if (this.dentro || !this.isConnected) return; this.dentro = true; this.t = 0; this.antes = 0; this.raices = []; this.fino = true; this.lento = 0; signos();
     this.ls = letras(this.raices); this.tapa = typeof Highlight === 'function' && CSS.highlights ? new Highlight() : null;
     if (this.tapa) { this.tapa.priority = 1; this.estilo = new CSSStyleSheet(); this.estilo.replaceSync(REGLA); CSS.highlights.set(MARCA, this.tapa); this.raices.forEach(r => { const q = r instanceof ShadowRoot ? r : document; q.adoptedStyleSheets = [...q.adoptedStyleSheets, this.estilo]; }); }
     // Cada columna de letras se suelta a la vez, empezando por la de abajo. Los turnos salen de su sitio, con algo de azar.
     const cols = new Map(), cae = x => { const k = x / 16 | 0; if (!cols.has(k)) cols.set(k, azar(0, 2.2)); return cols.get(k); };
-    this.ls.forEach(l => { l.t = azar(0, CAMBIA); l.s = uno(N); l.cae = CAE + cae(l.x) + (1 - l.y / this.H) * .9 + azar(0, .25); l.g = azar(380, 620); l.v = azar(260, 520); });
+    this.ls.forEach(l => { l.t = azar(0, CAMBIA); l.s = uno(N); l.cae = CAE + cae(l.x) + (1 - l.y / innerHeight) * .9 + azar(0, .25); l.g = azar(380, 620); l.v = azar(260, 520); });
     this.ls.sort((a, b) => a.t - b.t); this.hechas = 0;
-    this.tiras = Array.from({ length: entre(this.W / 11 | 0, 34, 120) }, (_, i) => this.tira({}, azar(.25, 1), LLUVIA + i * .035)).sort((a, b) => b.z - a.z);
-    this.d.classList.remove('fuera'); this.b.classList.remove('ve'); this.d.showModal(); this.dispatchEvent(new CustomEvent('entra', { bubbles: true }));
+    this.tiras = Array.from({ length: entre(innerWidth / 11 | 0, 34, 120) }, (_, i) => this.tira({}, azar(.25, 1), LLUVIA + i * .035)).sort((a, b) => b.z - a.z);
+    this.d.classList.remove('fuera'); this.b.classList.remove('ve'); this.d.showModal(); this.mide(); this.desde = performance.now(); this.dispatchEvent(new CustomEvent('entra', { bubbles: true }));
     this.r = requestAnimationFrame(h => this.pinta(h));
   }
   sal() { if (!this.dentro || this.d.classList.contains('fuera')) return; this.destapa(); this.d.classList.add('fuera'); this.cierre = setTimeout(() => this.d.close(), 420); }
@@ -1011,8 +1011,12 @@ class PmMatrix extends HTMLElement {
   tira(o, z, nace) { const n = 18 + uno(16); return Object.assign(o, { z, x: azar(-1, 1) * (.2 + z), y: azar(-1.15, .1) * z - .1, n, nace, ritmo: azar(7, 15), aguanta: azar(1, 3.5), onda: azar(0, 9), g: Array.from({ length: n }, () => uno(N)) }); }
   signo(g, tono, x, y, alto, a) { if (a <= .02 || y < -alto || y > this.H + alto) return; const q = alto * CELDA / CUERPO; this.x.globalAlpha = a > 1 ? 1 : a; this.x.drawImage(hojaSignos, g * CELDA, tono * CELDA, CELDA, CELDA, x - q / 2, y - q / 2, q, q); }
   pinta(hora) {
-    if (!this.dentro) return; const dt = this.antes ? Math.min(.05, (hora - this.antes) / 1000) : 0; this.antes = hora; const t = this.t += dt, { x, W, H } = this;
-    if (t > 1.5) this.b.classList.add('ve');
+    if (!this.dentro) return; const dt = this.antes ? Math.min(.05, (hora - this.antes) / 1000) : 0; this.antes = hora; const t = this.t += dt, ancho = this.W;
+    // Si el aparato no da abasto (menos de 36 imágenes por segundo un rato), sigue con menos puntos y la mitad de tiras.
+    this.lento += (dt - this.lento) * .08; if (this.fino && this.lento > .028) { this.fino = false; this.tiras = this.tiras.filter((_, i) => i % 2); this.mide(); }
+    // En el móvil la barra del navegador sale y se esconde sola: cambia el alto, y el lienzo lo sigue. Girarlo cambia el ancho y mueve las letras de sitio: eso sí la cierra.
+    if (this.d.clientWidth !== ancho || this.d.clientHeight !== this.H) { this.mide(); if (this.W !== ancho && t < LLUVIA + 3) this.sal(); }
+    const { x, W, H } = this; if (t > SALIDA) this.b.classList.add('ve');
     x.globalAlpha = 1; x.clearRect(0, 0, W, H); const negro = entre((t - NEGRO[0]) / (NEGRO[1] - NEGRO[0])); if (negro) { x.fillStyle = `rgba(0,5,2,${negro * negro * (3 - 2 * negro)})`; x.fillRect(0, 0, W, H); }
     if (t > LLUVIA) this.llueve(t, dt);
     while (this.hechas < this.ls.length && this.ls[this.hechas].t <= t) { const l = this.ls[this.hechas++]; this.tapa?.add(l.r); }
@@ -1151,7 +1155,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
 }
 {d=P.pascual;pinta()}
 // Huevo de pascua: con la barra al final, tres toques seguidos en el dibujo. Con «reducir movimiento», nada.
-{let n=0,u=0;$('pm-enredo').addEventListener('click',e=>{const r=$('pm-enredo').shadowRoot,m=r.querySelector('input');if(!m||m.value<985||!['.lienzo>svg','pm-logo'].some(q=>e.composedPath().includes(r.querySelector(q)))||matchMedia('(prefers-reduced-motion:reduce)').matches)return n=0;n=e.timeStamp-u>1500?1:n+1;u=e.timeStamp;if(n>2){n=0;$('body>pm-matrix').entra()}})}
+{let n=0,u=0;$('pm-enredo').addEventListener('click',e=>{const r=$('pm-enredo').shadowRoot,m=r.querySelector('input');if(!m||m.value<985||!['.lienzo>svg','pm-logo'].some(q=>e.composedPath().includes(r.querySelector(q)))||matchMedia('(prefers-reduced-motion:reduce)').matches)return n=0;n=e.timeStamp-u>1500?1:n+1;u=e.timeStamp;if(n>2){n=0;r.querySelector('pm-logo').removeAttribute('vivo');$('body>pm-matrix').entra()}})}
 </script>
 <script>
 {const p=JSON.parse(document.querySelector('#datos-pildoras').textContent);if(p.length)document.querySelector('pm-pildoras').pildoras=p}
