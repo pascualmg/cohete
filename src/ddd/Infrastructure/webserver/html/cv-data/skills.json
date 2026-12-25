@@ -1,11 +1,10 @@
 {
   "softSkills": [
-    "Trabajo muy bien en equipo",
-    "Alta disposición para aprender nuevos lenguajes y tecnologías",
-    "Buen comunicador con compañeros y clientes no técnicos",
-    "Resolución creativa de problemas técnicos y adaptación a nuevos desafíos",
-    "Autodidacta y entusiasta de la programación",
-    "Creador de mi propio framework para APIs RESTful asíncronas con ReactPHP"
+    "Dirijo equipo: Team Lead del equipo de Identity",
+    "Traduzco entre negocio y desarrollo: las tareas se acuerdan como ejemplos que se pueden probar",
+    "Enseño: formador de desarrollo web y referente de IA del equipo",
+    "Dirijo equipos de agentes de IA con revisión y criterio propios",
+    "Me hago mis herramientas: un framework, una librería con receta de Symfony y un método de trabajo"
   ],
   "technologies": [
     "PHP",

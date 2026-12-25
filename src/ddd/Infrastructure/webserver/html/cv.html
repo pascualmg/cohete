@@ -163,6 +163,9 @@
       margin: 0 0 8mm;
     }
 
+    .summary p { margin: 0 0 .7em; }
+    .summary p:last-child { margin: 0; }
+
     .section-title {
       font-size: 14px;
       font-weight: 700;
@@ -295,7 +298,7 @@
     <main class="main">
       <h1 class="name" id="name"></h1>
       <div class="role" id="title"></div>
-      <p class="summary" id="summary"></p>
+      <div class="summary" id="summary"></div>
 
       <section>
         <h2 class="section-title">Experiencia</h2>
@@ -340,14 +343,14 @@
 
     async function load() {
       const [contact, skills, timeline] = await Promise.all([
-        fetch("/html/cv-data/contact.json?v=2026112931").then(r => r.json()),
-        fetch("/html/cv-data/skills.json?v=2026112931").then(r => r.json()),
-        fetch("/html/cv-data/timeline.json?v=2026122401").then(r => r.json()),
+        fetch("/html/cv-data/contact.json?v=2026122501").then(r => r.json()),
+        fetch("/html/cv-data/skills.json?v=2026122501").then(r => r.json()),
+        fetch("/html/cv-data/timeline.json?v=2026122501").then(r => r.json()),
       ]);
 
       document.getElementById("name").textContent = contact.name;
       document.getElementById("title").textContent = contact.title;
-      document.getElementById("summary").textContent = contact.summary;
+      document.getElementById("summary").replaceChildren(...contact.summary.split(/\n{2,}/).map(t => el("p", null, t)));
       document.title = `${contact.name} — CV`;
 
       // Contacto

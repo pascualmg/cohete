@@ -450,7 +450,7 @@ $ nix run .#dev -- full</pre></article></section>
         "titulo": "symfony-command-ui: quitar trabajo repetido",
         "problema": "Muchos proyectos Symfony tienen su lógica útil encerrada en comandos de consola. Solo la usa quien se los sabe.",
         "hice": "Una librería que les pone una pantalla web y una API, para personas y para agentes de IA.",
-        "cambio": "Lanzar esas tareas ya no exige saberse la consola. La receta está aceptada en el repositorio de recetas de la comunidad de Symfony desde el 5 de mayo de 2026, y la librería lleva 742 instalaciones en Packagist (24-dic).",
+        "cambio": "Lanzar esas tareas ya no exige saberse la consola. La receta está aceptada en el repositorio de recetas de la comunidad de Symfony desde el 5 de mayo de 2026, y la librería lleva 742 instalaciones en Packagist (25-dic).",
         "ver": [
           {
             "texto": "El código",
@@ -511,10 +511,10 @@ $ nix run .#dev -- full</pre></article></section>
       },
       {
         "cuando": "2013-2023",
-        "titulo": "PcComponentes: donde me curtí",
-        "problema": "Una tienda grande no puede parar, y yo tenía un oficio que aprender.",
-        "hice": "Mi primera tarea fue la conexión de la cantina. Después vinieron el buscador, con Doofinder, el configurador de ordenadores, los microservicios y las campañas de Black Friday. Y la postventa, que automaticé para que avanzara sola de un paso al siguiente.",
-        "cambio": "Lo que en postventa se hacía a mano pasó a hacerse solo. Y yo aprendí el oficio: ahí me formé en DDD con Carlos Buenosvinos.",
+        "titulo": "PcComponentes: diez años de backend",
+        "problema": "Una de las mayores tiendas de tecnología de España. Vende a todas horas y no puede parar; en Black Friday, menos.",
+        "hice": "Fui desarrollador backend. Hice APIs y microservicios para la tienda con PHP y Symfony, con el negocio separado de la técnica y los servicios avisándose entre sí por eventos. Conecté la tienda con servicios de fuera: el buscador (Doofinder) y las herramientas de recomendación y de marketing. Trabajé en el configurador de ordenadores, con sus reglas de compatibilidad, y en las campañas de Black Friday. Y automaticé la postventa y la atención al cliente con colas de mensajes: cada caso avanza solo de un paso al siguiente.",
+        "cambio": "Lo que en postventa se hacía a mano pasó a hacerse solo. Y salí con el oficio hecho: diez años de tráfico alto, pruebas antes que código y DDD, que aprendí allí con Carlos Buenosvinos.",
         "frase": "Fue mi empresa madre."
       }
     ]
@@ -526,7 +526,9 @@ $ nix run .#dev -- full</pre></article></section>
 <script>
 // <pm-logo>: el logotipo de autonix. Un hexágono rojo en plano con borde negro y, en negro, el copo de NixOS (CC BY 4.0).
 // Es el único sitio donde se dibuja. Por defecto es uno solo, sin nada dentro.
-// <pm-logo fractal>: dentro se van dibujando más λ y se mete en ellas sin fin. <pm-logo sin-sexta>: deja una λ sin poner
+// <pm-logo fractal>: se puede pulsar. Quieto hasta el clic (o Enter, o espacio): entonces dentro se van dibujando más λ y se
+// mete en ellas sin fin; otro clic lo para. Nunca arranca solo. Mientras anda lleva el atributo «vivo».
+// <pm-logo sin-sexta>: deja una λ sin poner
 // (la arrastra <pm-enredo>). Colores: --pm-logo, --pm-logo-borde y --pm-logo-copo.
 (() => {
 const NS = 'http://www.w3.org/2000/svg';
@@ -543,14 +545,16 @@ const d = ps => 'M' + ps.map(p => p.map(v => +v.toFixed(2)).join(' ')).join('L')
 const hex = r => d([0, 1, 2, 3, 4, 5].map(v => giro([r, 0], v * Math.PI / 3)));
 // Lo que necesita <pm-enredo> para colocar el logo y poner la sexta en su sitio.
 window.PM_LOGOTIPO = { ancho: ANCHO, alto: ALTO, sexta: copo[SEXTA], escala: 1.65 };
-const css = `:host{display:block}svg{display:block;width:100%;height:auto}
+const css = `:host{display:block}button{all:unset;display:block;position:relative;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid var(--pm-accent,#8fd0c6);outline-offset:6px;border-radius:8px}
+.pista{position:absolute;top:100%;left:50%;translate:-50% 3px;font:500 13px/1.2 var(--pm-font,system-ui,sans-serif);letter-spacing:0;white-space:nowrap;color:var(--pm-muted,#93b0b1);opacity:0;transition:opacity .2s}button:is(:hover,:focus-visible) .pista{opacity:1}@media(hover:none){.pista{opacity:1}:host([vivo]) button .pista{opacity:0}}
+svg{display:block;width:100%;height:auto}
 .marco{fill:var(--pm-logo,#d62828);stroke:var(--pm-logo-borde,#111114);stroke-width:${BORDE.toFixed(2)}}.copo{fill:var(--pm-logo-copo,#111114)}
 .dentro path{stroke:var(--pm-logo-copo,#111114);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
-:host([fractal]) .dentro path{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0;
+:host([vivo]) .dentro path{stroke-dashoffset:0;fill-opacity:1;stroke-opacity:0;
 transition:stroke-dashoffset .5s var(--d),fill-opacity .3s calc(var(--d) + .35s),stroke-opacity .2s calc(var(--d) + .65s)}
-:host([sin-sexta]) .sexta{display:none}@media(prefers-reduced-motion:reduce){.dentro{display:none}}`;
+:host([sin-sexta]) .sexta{display:none}@media(prefers-reduced-motion:reduce){:host([vivo]) .dentro path,.pista{transition:none}}`;
 class PmLogo extends HTMLElement {
-  static observedAttributes = ['fractal'];
+  static observedAttributes = ['fractal', 'vivo'];
   constructor() {
     super();
     const s = (t, a = {}) => { const n = document.createElementNS(NS, t); for (const k in a) n.setAttribute(k, a[k]); return n; };
@@ -566,15 +570,26 @@ class PmLogo extends HTMLElement {
     }
     dentro.append(this.pila); svg.append(corte, s('path', { class: 'marco', d: hex(R) }), dentro);
     const st = document.createElement('style'); st.textContent = css;
-    this.attachShadow({ mode: 'open' }).append(st, svg);
+    this.attachShadow({ mode: 'open' }).append(st, svg); this.svg = svg;
+    this.boton = document.createElement('button'); this.boton.type = 'button'; this.boton.onclick = () => this.toggleAttribute('vivo');
+    this.pista = document.createElement('span'); this.pista.className = 'pista'; this.pista.setAttribute('aria-hidden', 'true');
   }
   // Solo se mueve si se le pide, se está viendo y no se ha pedido reducir el movimiento.
   connectedCallback() { this.ojo = new IntersectionObserver(es => { this.visto = es.at(-1).isIntersecting; this.anda(); }); this.ojo.observe(this); }
   disconnectedCallback() { this.ojo.disconnect(); this.visto = false; this.para(); }
-  attributeChangedCallback() { if (!this.hasAttribute('fractal')) { this.pon(0); this.espera = DIBUJO; } this.anda(); }
+  attributeChangedCallback() {
+    const pulsable = this.hasAttribute('fractal'), vivo = this.hasAttribute('vivo');
+    if (!pulsable && vivo) return this.removeAttribute('vivo');
+    if (pulsable !== !!this.boton.parentNode) {
+      if (pulsable) { this.shadowRoot.append(this.boton); this.boton.append(this.svg, this.pista); } else this.boton.replaceWith(this.svg);
+    }
+    this.boton.setAttribute('aria-label', 'autonix: animar el logo'); this.boton.setAttribute('aria-pressed', vivo);
+    this.pista.textContent = vivo ? 'Clic para parar' : matchMedia('(hover:none)').matches ? 'Tócalo' : 'Haz clic';
+    if (!vivo) { this.pon(0); this.espera = DIBUJO; } this.anda();
+  }
   para() { cancelAnimationFrame(this.paso); this.paso = 0; }
   anda() {
-    if (!this.hasAttribute('fractal') || !this.visto || matchMedia('(prefers-reduced-motion:reduce)').matches) return this.para();
+    if (!this.hasAttribute('vivo') || !this.visto || matchMedia('(prefers-reduced-motion:reduce)').matches) return this.para();
     if (this.paso) return;
     let antes;
     const tic = t => {
@@ -604,12 +619,12 @@ const azar = i => { const x = Math.sin(i * 127.1 + 31.7) * 43758.5453; return x 
 const entre = (v, a, b) => Math.max(a, Math.min(b, v)), suave = v => v * v * (3 - 2 * v), m = (x, y, q) => x + (y - x) * q;
 const vertice = (i, r) => { const a = Math.PI / 180 * (60 * i); return [r * Math.cos(a), r * Math.sin(a)]; };
 const css = `:host{display:block;font-family:var(--pm-font,system-ui,sans-serif);color:var(--pm-muted,#9a96a8);--barra:var(--pm-bar,#f2b84b)}
-.lienzo{position:relative}pm-logo{position:absolute;pointer-events:none}svg{position:relative;display:block;width:100%;height:auto;overflow:visible}.hilo{fill:none;stroke:var(--pm-hilo,var(--pm-bad,#e8776f));stroke-width:2}
+.lienzo{position:relative}pm-logo{position:absolute;pointer-events:none}pm-logo[fractal]{pointer-events:auto;z-index:3}svg{position:relative;z-index:1;display:block;width:100%;height:auto;overflow:visible}.hilo{fill:none;stroke:var(--pm-hilo,var(--pm-bad,#e8776f));stroke-width:2}
 .pieza polygon{stroke-width:var(--pm-pieza-trazo,5)}text{font-size:17px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--pm-pieza-texto,var(--pm-bg,#1b1922))}
 .carril{stroke:var(--pm-border,#403c4d);stroke-width:6;stroke-linecap:round}.fin{fill:none;stroke:var(--barra);stroke-width:3;stroke-dasharray:5 5}
 .barra{fill:var(--barra)}.espera .barra{animation:late 1.8s ease-in-out infinite}@keyframes late{0%,45%{opacity:1}70%,80%{opacity:.12}100%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.espera .barra{animation:none}}
-input{-webkit-appearance:none;appearance:none;position:absolute;margin:0;left:calc(${X0 / W * 100}% - 22px);width:calc(${(X1 - X0) / W * 100}% + 44px);top:${H / ALTO * 100}%;height:${(ALTO - H) / ALTO * 100}%;background:none;cursor:grab;touch-action:pan-y;outline:none}
+input{-webkit-appearance:none;appearance:none;position:absolute;z-index:2;margin:0;left:calc(${X0 / W * 100}% - 22px);width:calc(${(X1 - X0) / W * 100}% + 44px);top:${H / ALTO * 100}%;height:${(ALTO - H) / ALTO * 100}%;background:none;cursor:grab;touch-action:pan-y;outline:none}
 input:active{cursor:grabbing}input::-webkit-slider-runnable-track{height:100%;background:none}input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100%;background:none}
 input::-moz-range-track{background:none}input::-moz-range-thumb{width:44px;height:100%;border:0;background:none}
 .lienzo:has(input:focus-visible){outline:2px solid var(--barra);outline-offset:8px;border-radius:8px}
@@ -641,7 +656,7 @@ class PmEnredo extends HTMLElement {
     const caja = el('div'), mando = el('input'), pies = el('div'), nota = el('p'); caja.className = 'lienzo espera'; pies.className = 'pies';
     Object.assign(mando, { type: 'range', min: 0, max: 1000, step: 'any', value: 0 }); mando.setAttribute('aria-label', 'Ordenar el sistema');
     mando.onkeydown = e => { const d = { ArrowRight: 50, ArrowUp: 50, ArrowLeft: -50, ArrowDown: -50 }[e.key]; if (d) { e.preventDefault(); mando.value = +mando.value + d; this.mueve(); } };
-    pies.append(el('span', 'Así lo encuentro'), el('span', 'Así lo dejo')); caja.append(marca, svg, mando);
+    pies.append(el('span', 'Así lo encuentro'), el('span', 'Así lo dejo')); caja.append(svg, mando, marca);
     this.mueve = () => { const v = mando.value / 1000, hay = !!this._remate, o1 = hay ? entre(v / .72, 0, 1) : v, q = suave(o1), f = hay ? suave(entre((v - .8) / .2, 0, 1)) : 0;
       n.forEach((o, i) => { o.x = m(o.x0, o.x1, q); o.y = m(o.y0, o.y1, q); o.n.setAttribute('transform', `translate(${m(o.x, CX, f)} ${m(o.y, CY, f)}) rotate(${m(o.g, 0, q)}) scale(${1 - f})`);
         const k = entre(o1 * 1.8 - i / n.length * .8, 0, 1) * 100;
@@ -652,10 +667,8 @@ class PmEnredo extends HTMLElement {
       const bx = X0 + v * (X1 - X0) - 8, k = entre((f - .7) / .3, 0, 1) * 100;
       barra.setAttribute('d', 'M' + L.sexta.map(([x, y], i) => `${m(bx + BARRA[i][0] * 16, CX + x * LE, f)} ${m(CARRIL - 30 + BARRA[i][1] * 60, CY + y * LE, f)}`).join('L') + 'Z');
       barra.style.fill = k ? `color-mix(in oklab, var(--pm-logo-copo,#111114) ${k}%, var(--barra))` : '';
-      // Puesta la sexta, el logo se ve entero un momento y luego se mete dentro de sí mismo.
-      const acaba = f > .98; barra.style.display = acaba ? 'none' : ''; marca.toggleAttribute('sin-sexta', !acaba);
-      if (!acaba) { clearTimeout(this.dentro); this.dentro = 0; marca.removeAttribute('fractal'); }
-      else if (!this.dentro) this.dentro = setTimeout(() => marca.setAttribute('fractal', ''), 900);
+      // Puesta la sexta, el logo queda entero y quieto; se anima si alguien lo pulsa.
+      const acaba = f > .98; barra.style.display = acaba ? 'none' : ''; marca.toggleAttribute('sin-sexta', !acaba); marca.toggleAttribute('fractal', acaba);
       nota.className = acaba ? 'fin-frase' : ''; nota.textContent = acaba ? this._remate : 'Arrastra la barra. Es un dibujo, con piezas inventadas.';
       mando.setAttribute('aria-valuetext', acaba ? this._remate : o1 < .1 ? 'enredado' : o1 > .95 ? 'ordenado' : 'a medias'); };
     const tocada = () => caja.classList.remove('espera');
@@ -1130,7 +1143,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
 }
 {d=P.pascual;pinta()}
 // Huevo de pascua: con la barra al final, tres toques seguidos en el dibujo. Con «reducir movimiento», nada.
-{let n=0,u=0;$('pm-enredo').addEventListener('click',e=>{const r=$('pm-enredo').shadowRoot,m=r.querySelector('input');if(!m||m.value<985||!e.composedPath().includes(r.querySelector('svg'))||matchMedia('(prefers-reduced-motion:reduce)').matches)return n=0;n=e.timeStamp-u>1500?1:n+1;u=e.timeStamp;if(n>2){n=0;$('body>pm-matrix').entra()}})}
+{let n=0,u=0;$('pm-enredo').addEventListener('click',e=>{const r=$('pm-enredo').shadowRoot,m=r.querySelector('input');if(!m||m.value<985||!['.lienzo>svg','pm-logo'].some(q=>e.composedPath().includes(r.querySelector(q)))||matchMedia('(prefers-reduced-motion:reduce)').matches)return n=0;n=e.timeStamp-u>1500?1:n+1;u=e.timeStamp;if(n>2){n=0;$('body>pm-matrix').entra()}})}
 </script>
 <script>
 {const p=JSON.parse(document.querySelector('#datos-pildoras').textContent);if(p.length)document.querySelector('pm-pildoras').pildoras=p}

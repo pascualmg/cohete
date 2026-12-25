@@ -183,7 +183,7 @@
         ],
         "achievements": [
           "Recipe oficial mergeado en symfony/recipes-contrib (PR #1972, mayo 2026)",
-          "Publicado en Packagist (pascualmg/symfony-command-ui), con más de 600 instalaciones",
+          "Publicado en Packagist (pascualmg/symfony-command-ui), con 742 instalaciones (25-dic-2026)",
           "Pensado como endpoint compatible con MCP para que un agente opere el proyecto"
         ],
         "links": [
@@ -316,7 +316,7 @@
   },
   {
     "company": "PcComponentes",
-    "position": "Software Engineer · 10 años en uno de los mayores ecommerce de tecnología de España",
+    "position": "Backend Developer · PHP/Symfony · 10 años en uno de los mayores ecommerce de tecnología de España",
     "startDate": "2013-01-05",
     "endDate": "2023-05-23",
     "projects": [
@@ -324,14 +324,16 @@
         "name": "Microservicios y APIs Backend",
         "role": "Backend Developer / Líder Técnico",
         "highlights": [
-          "Desarrollo de microservicios API RESTful con Symfony y DDD",
-          "Gestión de contenido de usuarios con eventos asíncronos y proyecciones",
-          "Integración de APIs de terceros (Swogo, Connectif, Salesmanago)",
-          "Automatización de procesos de Postventa y Atención al Cliente con RabbitMQ"
+          "APIs REST y microservicios de la tienda con Symfony, DDD y arquitectura hexagonal, en producción con tráfico alto y picos de Black Friday",
+          "Contenido de usuarios con eventos asíncronos y proyecciones de lectura",
+          "Integración de APIs de terceros de recomendación y de marketing (Swogo, Connectif, Salesmanago)",
+          "Automatización de los procesos de Postventa y Atención al Cliente sobre RabbitMQ: cada caso avanza solo de un paso al siguiente"
         ],
         "technologies": [
           "Symfony",
           "DDD",
+          "Arquitectura hexagonal",
+          "Event-Driven",
           "RabbitMQ",
           "API REST"
         ]
@@ -340,9 +342,9 @@
         "name": "Modernización de Legacy y ERP",
         "role": "Desarrollador Senior",
         "highlights": [
-          "Refactorización de código legacy aplicando DDD y TDD",
-          "Implementación de tests con PHPUnit y Behat",
-          "Optimización del buscador con Doofinder"
+          "Refactorización del código legacy hacia DDD, con los tests como red antes de tocar (TDD)",
+          "Suites de tests con PHPUnit y Behat",
+          "Buscador de la tienda con Doofinder"
         ],
         "technologies": [
           "PHPUnit",
@@ -353,7 +355,7 @@
         ]
       },
       {
-        "name": "Frontend y Configurador de Equipos",
+        "name": "Configurador de equipos y campañas",
         "role": "Desarrollador Frontend",
         "highlights": [
           "Desarrollo frontend con JavaScript, TypeScript y React",
