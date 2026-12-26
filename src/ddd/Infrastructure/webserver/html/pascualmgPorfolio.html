@@ -1,21 +1,36 @@
 <!DOCTYPE html>
-<html lang="es" data-tema="marca"><head><meta charset="utf-8"><script>if (location.pathname.endsWith('/pascualmgPorfolio.html')) history.replaceState(null, '', '/' + location.search + location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
-<meta name="description" content="Llevo más de quince años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
+<html lang="es" data-tema="marca"><head><meta charset="utf-8"><script>if (location.pathname.endsWith('/pascualmgPorfolio.html')) history.replaceState(null, '', '/' + location.search + location.hash);
+// Antes de pintar nada, el tema que eligió la última vez.
+try { const t = new URLSearchParams(location.search).get('tema') || localStorage.getItem('pm-tema'); if (/^(marca|noche|rojo|terminal|msdos|papel|dia)$/.test(t)) document.documentElement.dataset.tema = t } catch {}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
+<meta name="description" content="Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://pascualmg.dev/"><meta property="og:title" content="Pascual Muñoz Galián"><meta property="og:description" content="Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.">
 <meta name="theme-color" content="#08262b"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDYuMyAtMTA2LjMgMjEyLjYgMjEyLjYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iYXV0b25peCI+PHRpdGxlPmF1dG9uaXg8L3RpdGxlPjxnPjxwYXRoIGZpbGw9IiNkNjI4MjgiIHN0cm9rZT0iIzExMTExNCIgc3Ryb2tlLXdpZHRoPSIxMC43NiIgZD0iTTEwMCAwTDUwIDg2LjZMLTUwIDg2LjZMLTEwMCAwTC01MCAtODYuNkw1MCAtODYuNloiLz48cGF0aCBmaWxsPSIjMTExMTE0IiBkPSJNLTMwLjkgMS43MUw3Ljc3IDY4LjdMLTEwIDY4Ljg2TC0yMC4zMyA1MC44N0wtMzAuNzIgNjguNzdMLTM5LjU1IDY4Ljc3TC00NC4wOCA2MC45NUwtMjkuMjYgMzUuNDhMLTM5Ljc4IDE3LjE4Wk0tMTYuOTMgLTI1LjkxTC01NS42MSA0MS4wOEwtNjQuNjQgMjUuNzdMLTU0LjIyIDcuODNMLTc0LjkyIDcuNzhMLTc5LjMzIDAuMTNMLTc0LjgyIC03LjY5TC00NS4zNiAtNy42TC0zNC43NyAtMjUuODZaTTEzLjk3IC0yNy42MkwtNjMuMzggLTI3LjYyTC01NC42NCAtNDMuMDlMLTMzLjg5IC00My4wNEwtNDQuMTkgLTYwLjk5TC0zOS43OCAtNjguNjRMLTMwLjc1IC02OC42NUwtMTYuMSAtNDMuMDhMNS4wMSAtNDMuMDRaTTMwLjkgLTEuNzFMLTcuNzcgLTY4LjdMMTAgLTY4Ljg2TDIwLjMzIC01MC44N0wzMC43MiAtNjguNzdMMzkuNTUgLTY4Ljc3TDQ0LjA4IC02MC45NUwyOS4yNiAtMzUuNDhMMzkuNzggLTE3LjE4Wk0xNi45MyAyNS45MUw1NS42MSAtNDEuMDhMNjQuNjQgLTI1Ljc3TDU0LjIyIC03LjgzTDc0LjkyIC03Ljc4TDc5LjMzIC0wLjEzTDc0LjgyIDcuNjlMNDUuMzYgNy42TDM0Ljc3IDI1Ljg2Wk0tMTMuOTcgMjcuNjJMNjMuMzggMjcuNjJMNTQuNjQgNDMuMDlMMzMuODkgNDMuMDRMNDQuMTkgNjAuOTlMMzkuNzggNjguNjRMMzAuNzUgNjguNjVMMTYuMSA0My4wOEwtNS4wMSA0My4wNFoiLz48L2c+PC9zdmc+Cg==">
 <style>
-:root{--pm-bg:#1b1922;--pm-surface:#282531;--pm-text:#c9c7d1;--pm-strong:#f5f3fa;--pm-muted:#9a96a8;--pm-border:#403c4d;--pm-accent:#7cb0ea;--pm-bad:#e8776f;--pm-good:#7fc98b;--pm-bar:#f2b84b;--pm-font:"Segoe UI",system-ui,sans-serif}
-[data-tema=papel]{--pm-bg:#fbf8ef;--pm-surface:#ece6da;--pm-text:#4b4750;--pm-strong:#1d1a22;--pm-muted:#716b78;--pm-border:#cfc8bb;--pm-accent:#2f6fab;--pm-bad:#b93f36;--pm-good:#2d7d45;--pm-bar:#d0214f;--pm-anillo:#0b3f45}
-[data-tema=marca]{--pm-bg:#08262b;--pm-surface:#0f363c;--pm-text:#c3d6d6;--pm-strong:#fff3ef;--pm-muted:#93b0b1;--pm-border:#23525a;--pm-accent:#8fd0c6;--pm-bad:#ee8fa5;--pm-good:#8fd0c6;--pm-bar:#ff7f72;--pm-anillo:#fff3ef;--pm-lio:#8a2846;--pm-hilo:#c9637c;--pm-hilo-borde:#c9637c;--pm-orden:#2b7a82;--pm-orden-borde:#8fd0c6;--pm-pieza-texto:#fff;--pm-pieza-trazo:2}
-[data-tema=terminal]{--pm-bg:#0b110c;--pm-surface:#17231a;--pm-text:#a9c4ae;--pm-strong:#e2f7e5;--pm-muted:#7c9a82;--pm-border:#2b3f2f;--pm-accent:#e3b95b;--pm-bad:#e77f62;--pm-good:#6fd584;--pm-bar:#e8e2c8;--pm-font:ui-monospace,"Hack Nerd Font",monospace}
+/* Los temas: una línea de variables cada uno, y con ella se pinta su muestra del selector. --pm-tinta es el texto encima de --pm-bar, --pm-good y --pm-accent; --pm-hondo, el fondo más metido. */
+:root,[data-tema=noche]{color-scheme:dark;--pm-bg:#1b1922;--pm-surface:#282531;--pm-text:#c9c7d1;--pm-strong:#f5f3fa;--pm-muted:#9a96a8;--pm-border:#403c4d;--pm-accent:#7cb0ea;--pm-bad:#e8776f;--pm-good:#7fc98b;--pm-bar:#f2b84b;--pm-tinta:#1b0f0d;--pm-hondo:#121018;--pm-lio:#7a3048;--pm-hilo:#c9637c;--pm-hilo-borde:#c9637c;--pm-orden:#2f5f96;--pm-orden-borde:#7cb0ea;--pm-pieza-texto:#fff;--pm-pieza-trazo:2;--pm-font:"Segoe UI",system-ui,sans-serif}
+[data-tema=marca]{--pm-bg:#08262b;--pm-surface:#0f363c;--pm-text:#c3d6d6;--pm-strong:#fff3ef;--pm-muted:#93b0b1;--pm-border:#23525a;--pm-accent:#8fd0c6;--pm-bad:#ee8fa5;--pm-good:#8fd0c6;--pm-bar:#ff7f72;--pm-hondo:#04161a;--pm-lio:#8a2846;--pm-hilo:#c9637c;--pm-hilo-borde:#c9637c;--pm-orden:#2b7a82;--pm-orden-borde:#8fd0c6}
+[data-tema=rojo]{--pm-bg:#130e0e;--pm-surface:#211919;--pm-text:#d0c5c3;--pm-strong:#fff5f2;--pm-muted:#a7948f;--pm-border:#4a3533;--pm-accent:#ff8a7f;--pm-bad:#ff9a90;--pm-good:#eac7a2;--pm-bar:#f04a43;--pm-tinta:#130b0b;--pm-hondo:#090606;--pm-lio:#45302e;--pm-hilo:#8a5a55;--pm-hilo-borde:#8a5a55;--pm-orden:#c92a2a;--pm-orden-borde:#ffb4a8}
+[data-tema=terminal]{--pm-bg:#0b110c;--pm-surface:#17231a;--pm-text:#a9c4ae;--pm-strong:#e2f7e5;--pm-muted:#7c9a82;--pm-border:#2b3f2f;--pm-accent:#e3b95b;--pm-bad:#e77f62;--pm-good:#6fd584;--pm-bar:#e8e2c8;--pm-tinta:#0b110c;--pm-hondo:#060a07;--pm-lio:#6e3324;--pm-hilo:#b5654c;--pm-hilo-borde:#e77f62;--pm-orden:#1f6b35;--pm-orden-borde:#6fd584;--pm-font:ui-monospace,"Hack Nerd Font",monospace}
+[data-tema=msdos]{--pm-bg:#0000a0;--pm-surface:#000078;--pm-text:#d6daff;--pm-strong:#fff;--pm-muted:#b0baff;--pm-border:#5a66f0;--pm-accent:#5ff;--pm-bad:#ff9090;--pm-good:#5f5;--pm-bar:#ff5;--pm-tinta:#00005a;--pm-hondo:#000056;--pm-lio:#8a1038;--pm-hilo:#ff8080;--pm-hilo-borde:#ff8080;--pm-orden:#006f6f;--pm-orden-borde:#5ff;--pm-font:ui-monospace,"Hack Nerd Font",monospace}
+[data-tema=papel]{color-scheme:light;--pm-bg:#fbf8ef;--pm-surface:#ece6da;--pm-text:#4b4750;--pm-strong:#1d1a22;--pm-muted:#635d69;--pm-border:#cfc8bb;--pm-accent:#2a639a;--pm-bad:#a8362e;--pm-good:#276f3c;--pm-bar:#c41f49;--pm-tinta:#fff;--pm-hondo:#e0d8c8;--pm-lio:#a8362e;--pm-hilo:#cf8a80;--pm-hilo-borde:#a8362e;--pm-orden:#276f3c;--pm-orden-borde:#1f5a31}
+[data-tema=dia]{color-scheme:light;--pm-bg:#fff;--pm-surface:#f0f3f8;--pm-text:#3b4553;--pm-strong:#10151d;--pm-muted:#566170;--pm-border:#cdd6e1;--pm-accent:#1f5fbf;--pm-bad:#b3261e;--pm-good:#1a7046;--pm-bar:#c43d2f;--pm-tinta:#fff;--pm-hondo:#e3e9f1;--pm-lio:#a63a50;--pm-hilo:#d08a98;--pm-hilo-borde:#a63a50;--pm-orden:#1f5fbf;--pm-orden-borde:#174a96}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--pm-bg);color:var(--pm-text);font:17px/1.55 var(--pm-font)}
+/* El panal del fondo: líneas y alguna celda suelta, con los colores del tema, que se desvanecen. Es adorno: no recibe toques. */
+:root{--panal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 97 168' width='97' height='168'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.3' d='M0 28 48.5 0 97 28V84L48.5 112 0 84ZM48.5 112V168'/%3E%3C/svg%3E");--celdas:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 485 336' width='485' height='336'%3E%3Cpath d='M291 28l48.5-28 48.5 28v56l-48.5 28-48.5-28z'/%3E%3Cpath fill-opacity='.5' d='M48.5 112l48.5-28 48.5 28v56l-48.5 28-48.5-28z'/%3E%3Cpath fill-opacity='.7' d='M388 196l48.5-28 48.5 28v56l-48.5 28-48.5-28z'/%3E%3C/svg%3E")}
+body{position:relative}body::before,body::after,#consultor::before,.ax-marca::before,.ax-sigo::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:var(--pm-border);mask-composite:intersect}
+body::before,body::after{bottom:auto;height:min(100%,1050px);opacity:.5;mask-image:var(--panal),radial-gradient(95% 100% at 85% 0,#000,transparent 78%)}body::after{background:var(--pm-accent);opacity:.09;mask-image:var(--celdas),radial-gradient(95% 100% at 85% 0,#000,transparent 78%)}
+#consultor,.ax-marca,.ax-sigo{position:relative;isolation:isolate}#consultor::before,.ax-marca::before,.ax-sigo::before{border-radius:inherit;opacity:.6;mask:var(--panal) 100% 0/48.5px 84px,radial-gradient(70% 130% at 100% 0,#000,transparent 75%);mask-composite:intersect}
+/* El selector de tema: cada muestra es un cubo con tres colores de su tema. */
+#temas{display:flex;align-self:center;margin:0 -6px;padding:0;border:0;min-width:0}#temas legend{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}#temas label{display:grid;place-items:center;width:32px;height:38px;border-radius:6px;cursor:pointer}
+#temas label::before,#temas input{grid-area:1/1;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}#temas label::before{content:"";width:22px;height:25px;background:var(--pm-muted);transition:transform .15s}#temas label:hover::before{transform:scale(1.14)}#temas label:has(:checked)::before{background:var(--pm-strong);transform:scale(1.3)}
+#temas input{appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;border-radius:0;width:20px;height:23px;cursor:inherit;background:conic-gradient(from 60deg,var(--pm-accent) 120deg,var(--pm-bg) 0 240deg,var(--pm-bar) 0)}#temas input:focus-visible{outline:0}#temas label:has(:focus-visible){outline:2px solid var(--pm-accent)}
 #hoja{container-type:inline-size;padding:clamp(28px,3.4vw,44px) clamp(20px,5vw,72px) 72px;max-width:1280px;width:100%;margin:0 auto}
 h1,h2,h3{color:var(--pm-strong);text-wrap:balance;margin:0}h1{font-size:clamp(34px,5.4vw,68px);line-height:1.04;letter-spacing:-.025em}h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.015em}h3{font-size:21px;line-height:1.25}p{margin:0}
 a{color:var(--pm-accent);text-underline-offset:4px}:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px;border-radius:3px}button{font:inherit;color:inherit;cursor:pointer}
 nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 32px}nav a{color:var(--pm-text);text-decoration:none;padding:6px 0;font-size:16px}nav a:hover{color:var(--pm-accent);text-decoration:underline}#nombre{margin-right:auto;color:var(--pm-accent);font-weight:600}
 #hoja>header h1{max-width:16em;margin-bottom:20px}#arriba{display:grid;grid-template:"t d" auto "v d" 1fr/minmax(0,.62fr) minmax(0,1fr);gap:22px 48px}#entradilla{grid-area:t;font-size:19px;max-width:38em}pm-video{grid-area:v}pm-enredo{grid-area:d}
 .casa>section{margin-top:88px;scroll-margin-top:24px}.casa>section>h2{margin-bottom:28px}
-.principal{display:inline-block;border:0;font-size:17px;padding:12px 22px;border-radius:8px;background:var(--pm-bar);color:#1b0f0d;font-weight:600;text-decoration:none}
+.principal{display:inline-block;border:0;font-size:17px;padding:12px 22px;border-radius:8px;background:var(--pm-bar);color:var(--pm-tinta);font-weight:600;text-decoration:none}
 /* consultor */
 #consultor{padding:clamp(26px,4.4cqi,56px);border-radius:22px;background:var(--pm-surface)}#consultor h2{font-size:clamp(32px,4.8vw,58px);margin-bottom:36px}#consultor ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 44px;counter-reset:p}
 #consultor li{counter-increment:p;border-top:3px solid var(--pm-accent);padding-top:18px}#consultor li h3{font-size:24px;margin-bottom:8px}#consultor li h3::before{content:counter(p) ". "}
@@ -28,7 +43,7 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 #linea{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:16px!important}.ficha h2{font-size:28px}.ficha p{margin-top:10px}.ficha pm-mapa{margin-top:22px}
 .cara{position:relative;display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--pm-bg);color:var(--pm-accent);font-size:28px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.caras{display:flex;margin-top:22px}.caras .cara{width:68px;height:68px;margin-right:-12px;border:3px solid var(--pm-surface)}
 /* píldoras */
-.filtros,.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.filtros button,.ejemplos button,.todas,.copia,.volver{padding:10px 16px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong);font-size:16px;font-weight:600;line-height:1.2}.filtros button:hover,.ejemplos button:hover,.todas:hover,.copia:hover,.volver:hover{border-color:var(--pm-accent)}[aria-pressed=true]{background:var(--pm-good)!important;border-color:var(--pm-good)!important;color:#08262b!important}
+.filtros,.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.filtros button,.ejemplos button,.todas,.copia,.volver{padding:10px 16px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong);font-size:16px;font-weight:600;line-height:1.2}.filtros button:hover,.ejemplos button:hover,.todas:hover,.copia:hover,.volver:hover{border-color:var(--pm-accent)}[aria-pressed=true]{background:var(--pm-good)!important;border-color:var(--pm-good)!important;color:var(--pm-tinta)!important}
 .fichas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}.fichas li{display:grid}.fichas article{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:var(--pm-surface)}.fichas h3 a{color:inherit;text-decoration:none}.fichas h3 a::before{content:"";position:absolute;inset:0;border-radius:14px}.fichas h3 a[target]::after,.fichas h3 a[href^="/"]::after{content:" ↗";color:var(--pm-accent)}.fichas h3 a:focus-visible{outline:0}.fichas h3 a:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:2px}.fichas p{font-size:16px;line-height:1.4}.fichas small{margin-top:auto;padding-top:4px;font-size:14px;color:var(--pm-muted)}.fichas small::first-letter{text-transform:uppercase}.todas{margin-top:18px}
 /* sobre mí */
 #yo{grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:0;overflow:hidden;min-height:210px}#yo img{flex:none;width:260px;height:auto;align-self:stretch;object-fit:cover}#yo>div{padding:26px 28px 26px 0}#yo p{font-size:19px;max-width:30em}
@@ -39,9 +54,9 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 .ax-cab h1{font-size:clamp(38px,5.4cqi,68px);margin-bottom:22px}.ax-cab div p{font-size:20px;max-width:34em;margin-bottom:28px}[data-pagina=autonix]>section{margin-top:88px}[data-pagina=autonix]>section>h2{margin-bottom:28px}
 .ax-hero{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center}.ax-salto{padding:11px 18px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong);font-weight:600}.ax-salto:hover{border-color:var(--pm-accent)}.ax-salto::after{content:"\00a0↓";color:var(--pm-accent)}
 .ax-huecos{list-style:none;margin:0;padding:0;display:grid;gap:14px;font-size:clamp(21px,2.5cqi,30px);line-height:1.3}.ax-huecos strong{color:var(--pm-strong);font-weight:600}.ax-huecos span{color:var(--pm-bad)}
-.ax-lee{font-size:20px;max-width:36em}.ax-empezar{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;counter-reset:e}.ax-empezar li{position:relative;counter-increment:e}.ax-empezar h4{margin:0 0 6px;font-size:21px;line-height:1.25;color:var(--pm-strong)}[data-pagina=autonix]>section{scroll-margin-top:20px}[data-pagina=autonix] h2:focus{outline:0}.ax-dev>.sub{margin-bottom:0}.ax-dev>.ax-bajo:first-of-type{margin-top:40px}.ax-empezar li::before{content:counter(e);display:grid;place-items:center;width:52px;height:60px;margin-bottom:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-bar);color:#1b0f0d;font-weight:700;font-size:21px}.ax-empezar li:not(:last-child)::after{content:"";position:absolute;top:29px;left:64px;right:-16px;border-top:2px dashed var(--pm-border)}.ax-bajo{font-size:clamp(24px,2.7cqi,32px);line-height:1.2;letter-spacing:-.01em;margin-top:64px}
-.ax-dev{margin-inline:calc(-1*clamp(0px,2.6cqi,32px));padding:clamp(26px,4.6cqi,60px) clamp(22px,4.6cqi,60px);border-radius:24px;background:#04161a;border:1px solid var(--pm-border)}.ax-dev .ax-bajo+p{margin-top:10px;max-width:38em}.ax-verbos{margin:24px 0 0;display:block;border-radius:14px;background:var(--pm-surface);overflow:hidden}.ax-verbos div{display:grid;grid-template-columns:15em minmax(0,1fr);gap:4px 28px;align-items:baseline;padding:14px 22px}.ax-verbos div+div{border-top:1px solid var(--pm-border)}.ax-verbos dt{font:600 17px/1.4 ui-monospace,"Hack Nerd Font",monospace;color:var(--pm-muted)}.ax-verbos dt b{color:var(--pm-good)}.ax-verbos dd{margin:0;color:var(--pm-strong)}
-.ax-dev pre{margin:24px 0 0;font-size:18px;white-space:pre-wrap}.ax-dev pre b{color:var(--pm-good)}.ax-vueltas{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:v}.ax-vueltas li{counter-increment:v;padding:20px 22px;border-radius:14px;background:var(--pm-surface)}.ax-vueltas h4{margin:0 0 6px;font-size:20px;line-height:1.25;color:var(--pm-strong)}.ax-vueltas h4::before{content:counter(v) ". ";color:var(--pm-accent)}.ax-vueltas li:nth-child(2) h4{color:var(--pm-bad)}.ax-vueltas li:nth-child(3) h4{color:var(--pm-good)}.ax-vueltas li:last-child{background:var(--pm-bar);color:#1b0f0d}.ax-vueltas li:last-child h4,.ax-vueltas li:last-child h4::before{color:#1b0f0d}
+.ax-lee{font-size:20px;max-width:36em}.ax-empezar{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 28px;counter-reset:e}.ax-empezar li{position:relative;counter-increment:e}.ax-empezar h4{margin:0 0 6px;font-size:21px;line-height:1.25;color:var(--pm-strong)}[data-pagina=autonix]>section{scroll-margin-top:20px}[data-pagina=autonix] h2:focus{outline:0}.ax-dev>.sub{margin-bottom:0}.ax-dev>.ax-bajo:first-of-type{margin-top:40px}.ax-empezar li::before{content:counter(e);display:grid;place-items:center;width:52px;height:60px;margin-bottom:14px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-bar);color:var(--pm-tinta);font-weight:700;font-size:21px}.ax-empezar li:not(:last-child)::after{content:"";position:absolute;top:29px;left:64px;right:-16px;border-top:2px dashed var(--pm-border)}.ax-bajo{font-size:clamp(24px,2.7cqi,32px);line-height:1.2;letter-spacing:-.01em;margin-top:64px}
+.ax-dev{margin-inline:calc(-1*clamp(0px,2.6cqi,32px));padding:clamp(26px,4.6cqi,60px) clamp(22px,4.6cqi,60px);border-radius:24px;background:var(--pm-hondo);border:1px solid var(--pm-border)}.ax-dev .ax-bajo+p{margin-top:10px;max-width:38em}.ax-verbos{margin:24px 0 0;display:block;border-radius:14px;background:var(--pm-surface);overflow:hidden}.ax-verbos div{display:grid;grid-template-columns:15em minmax(0,1fr);gap:4px 28px;align-items:baseline;padding:14px 22px}.ax-verbos div+div{border-top:1px solid var(--pm-border)}.ax-verbos dt{font:600 17px/1.4 ui-monospace,"Hack Nerd Font",monospace;color:var(--pm-muted)}.ax-verbos dt b{color:var(--pm-good)}.ax-verbos dd{margin:0;color:var(--pm-strong)}
+.ax-dev pre{margin:24px 0 0;font-size:18px;white-space:pre-wrap}.ax-dev pre b{color:var(--pm-good)}.ax-vueltas{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:v}.ax-vueltas li{counter-increment:v;padding:20px 22px;border-radius:14px;background:var(--pm-surface)}.ax-vueltas h4{margin:0 0 6px;font-size:20px;line-height:1.25;color:var(--pm-strong)}.ax-vueltas h4::before{content:counter(v) ". ";color:var(--pm-accent)}.ax-vueltas li:nth-child(2) h4{color:var(--pm-bad)}.ax-vueltas li:nth-child(3) h4{color:var(--pm-good)}.ax-vueltas li:last-child{background:var(--pm-bar);color:var(--pm-tinta)}.ax-vueltas li:last-child h4,.ax-vueltas li:last-child h4::before{color:var(--pm-tinta)}
 .ax-lemas{margin:0 0 28px;scroll-margin-top:12px;padding:22px 24px 24px;border-radius:18px;border:2px dashed var(--pm-bar)}.ax-lemas ol{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}.ax-lemas h2{font-size:26px}.ax-cab .ax-lemas p{font-size:16px;margin:4px 0 0}.ax-lemas button{display:flex;gap:14px;width:100%;padding:12px 16px;border-radius:10px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong);font-size:18px;line-height:1.35;text-align:left}
 .ax-gana,.ax-usos{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}.ax-gana li{padding:26px 28px 28px;border-radius:18px;background:var(--pm-surface)}pm-pildoras>.sub{margin-bottom:22px}.ax-gana h3{font-size:24px;margin-bottom:8px}.ax-usos{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.ax-usos li{position:relative;padding:22px 24px;border-radius:16px;background:var(--pm-surface)}.ax-usos li:hover{background:color-mix(in srgb,var(--pm-surface),var(--pm-border) 60%)}.ax-usos a{color:inherit;text-decoration:none}.ax-usos a::before{content:"";position:absolute;inset:0;border-radius:16px}.ax-usos a::after{content:"\00a0↗";color:var(--pm-accent)}.ax-usos a:focus-visible{outline:0}.ax-usos a:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:2px}.ax-usos p{margin:6px 0 10px}.ax-usos small{color:var(--pm-muted);font-size:14px}
 .ax-idioma{margin:0;gap:28px 48px;grid-template-columns:repeat(2,minmax(0,1fr))}.ax-idioma>div{display:flex;gap:22px;align-items:center}.ax-idioma dt{flex:none;display:grid;place-items:center;width:138px;height:158px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-good);color:var(--pm-bg);font-size:17px;text-align:center}.ax-idioma>div:nth-child(even) dt{background:var(--pm-bar)}
@@ -53,16 +68,17 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 .historia{list-style:none;margin:36px 0 48px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px}.historia li{border-top:3px solid var(--pm-accent);padding-top:14px}.historia li:first-child{border-color:var(--pm-bad)}.historia h2{font-size:20px;letter-spacing:0;margin-bottom:8px}.historia+div{max-width:860px}.frase{font-size:26px;line-height:1.35;color:var(--pm-strong);max-width:24em;text-wrap:balance;margin-bottom:28px}
 .personas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px 64px}.personas li{display:flex;gap:22px}.personas .cara{background:var(--pm-surface)}.personas li>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.personas p{font-size:22px;line-height:1.35;color:var(--pm-strong);margin-bottom:8px;text-wrap:pretty}.personas h2{order:1;font-size:18px;letter-spacing:0}.personas small{order:2;color:var(--pm-muted);font-size:14px}
 .personas.muchos{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 32px}.muchos .cara{width:52px;height:52px;font-size:20px}.muchos li{gap:14px}.muchos p{font-size:17px}
-#contacto{margin-top:88px;scroll-margin-top:24px}#contacto h2{margin-bottom:12px}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pulsa a{padding:12px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa .principal{background:var(--pm-bar);border-color:var(--pm-bar);color:#1b0f0d}
+#contacto{margin-top:88px;scroll-margin-top:24px}#contacto h2{margin-bottom:12px}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pulsa a{padding:12px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa .principal{background:var(--pm-bar);border-color:var(--pm-bar);color:var(--pm-tinta)}
 ::view-transition-group(ficha){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
-@container(max-width:860px){#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}#consultor ol,.ficha-ancha,#linea,.con-demo{grid-template-columns:minmax(0,1fr)}.ficha-ancha pre{display:none}.casa>section{margin-top:56px}#contacto{margin-top:56px}}
+@container(max-width:860px){#temas{flex-basis:100%;margin-top:4px}#temas label{width:38px;height:40px}#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}#consultor ol,.ficha-ancha,#linea,.con-demo{grid-template-columns:minmax(0,1fr)}.ficha-ancha pre{display:none}.casa>section{margin-top:56px}#contacto{margin-top:56px}}
 @container(max-width:860px){.ax-cab,.ax-gana,.ax-idioma,.yo-cab,.yo-pasos{grid-template-columns:minmax(0,1fr)}.ax-usos,.ax-empezar,.ax-vueltas{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-empezar li::after{display:none}[data-pagina=autonix]>section{margin-top:56px}}
-@container(max-width:560px){#yo{align-items:stretch;gap:16px;min-height:0}#yo img{width:112px}#yo>div{padding:18px 18px 18px 0}#yo p{font-size:16px;margin-top:4px}.yo-cab img{max-width:270px;margin:0 auto}.yo-cab p{font-size:18px}.yo-pasos{margin-top:40px;gap:10px}.yo-pasos li{padding:16px 18px 20px}.yo-pasos code{min-height:60px;margin-bottom:12px}.ax-cab{gap:28px;margin-bottom:0}.ax-marca{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:26px 16px}.ax-marca pm-logo{width:74px}.ax-cab div p{font-size:18px}.ax-lee{font-size:18px}.ax-gana{gap:10px}.ax-gana li{padding:18px 20px 20px}.ax-gana h3{font-size:21px}.ax-empezar,.ax-vueltas{grid-template-columns:minmax(0,1fr)}.ax-empezar li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.ax-empezar li::before{grid-row:1/3;width:44px;height:50px;margin:0}.ax-vueltas{gap:8px}.ax-vueltas li{padding:14px 18px 16px}.ax-verbos div{grid-template-columns:minmax(0,1fr);padding:12px 16px}.ax-dev pre{font-size:16px}.ax-bajo{margin-top:44px}.ax-lemas{padding:16px}.ax-lemas button{font-size:17px;padding:11px 12px}.ax-usos li{padding:16px}.ax-usos h3{font-size:19px}#pildoras>h2{margin-bottom:8px!important}pm-pildoras>.sub{margin-bottom:16px}.ax-idioma>div{gap:16px}.ax-idioma dt{width:112px;height:128px;font-size:14px}nav{gap:0 11px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{display:grid;justify-items:start;margin-top:26px}.metodo .ficha{padding:16px 18px;gap:16px}.metodo pm-logo{width:56px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas small{display:none}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
+@container(max-width:560px){#yo{align-items:stretch;gap:16px;min-height:0}#yo img{width:112px}#yo>div{padding:18px 18px 18px 0}#yo p{font-size:16px;margin-top:4px}.yo-cab img{max-width:270px;margin:0 auto}.yo-cab p{font-size:18px}.yo-pasos{margin-top:40px;gap:10px}.yo-pasos li{padding:16px 18px 20px}.yo-pasos code{min-height:60px;margin-bottom:12px}.ax-cab{gap:28px;margin-bottom:0}.ax-marca{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:26px 16px}.ax-marca pm-logo{width:74px}.ax-cab div p{font-size:18px}.ax-lee{font-size:18px}.ax-gana{gap:10px}.ax-gana li{padding:18px 20px 20px}.ax-gana h3{font-size:21px}.ax-empezar,.ax-vueltas{grid-template-columns:minmax(0,1fr)}.ax-empezar li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.ax-empezar li::before{grid-row:1/3;width:44px;height:50px;margin:0}.ax-vueltas{gap:8px}.ax-vueltas li{padding:14px 18px 16px}.ax-verbos div{grid-template-columns:minmax(0,1fr);padding:12px 16px}.ax-dev pre{font-size:16px}.ax-bajo{margin-top:44px}.ax-lemas{padding:16px}.ax-lemas button{font-size:17px;padding:11px 12px}.ax-usos li{padding:16px}.ax-usos h3{font-size:19px}#pildoras>h2{margin-bottom:8px!important}pm-pildoras>.sub{margin-bottom:16px}.ax-idioma>div{gap:16px}.ax-idioma dt{width:112px;height:128px;font-size:14px}nav{gap:0 11px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}[data-tema=terminal] nav,[data-tema=msdos] nav{column-gap:9px}[data-tema=terminal] nav a,[data-tema=msdos] nav a{font-size:14px;letter-spacing:-.03em}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{display:grid;justify-items:start;margin-top:26px}.metodo .ficha{padding:16px 18px;gap:16px}.metodo pm-logo{width:56px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas small{display:none}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
 .credito{font-size:13px;color:var(--pm-muted);margin-top:22px}.credito a{color:inherit;text-decoration:underline}</style></head><body>
 <div id="todo">
 <div id="hoja">
-<header><nav aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="#consultor">Qué hago</a><a href="#donde">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#pildoras">Píldoras</a><a href="/blog">Blog</a><a href="/cv">CV</a></nav>
-<h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de quince años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div></header>
+<header><nav aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="#consultor">Qué hago</a><a href="#donde">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#pildoras">Píldoras</a><a href="/blog">Blog</a><a href="/cv">CV</a>
+<fieldset id="temas"><legend>Tema de color</legend><label title="Coral"><input type="radio" name="tema" value="marca" data-tema="marca" aria-label="Coral"></label><label title="Noche"><input type="radio" name="tema" value="noche" data-tema="noche" aria-label="Noche"></label><label title="Rojo y negro"><input type="radio" name="tema" value="rojo" data-tema="rojo" aria-label="Rojo y negro"></label><label title="Terminal"><input type="radio" name="tema" value="terminal" data-tema="terminal" aria-label="Terminal"></label><label title="MS-DOS"><input type="radio" name="tema" value="msdos" data-tema="msdos" aria-label="MS-DOS"></label><label title="Papel"><input type="radio" name="tema" value="papel" data-tema="papel" aria-label="Papel"></label><label title="Día"><input type="radio" name="tema" value="dia" data-tema="dia" aria-label="Día"></label></fieldset></nav>
+<h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div></header>
 <main><pm-tablero>
 <div class="casa">
 <section id="consultor" aria-labelledby="t-consultor"><h2 id="t-consultor"></h2><ol></ol><div class="metodo"><article class="ficha" data-ficha="autonix"><pm-logo></pm-logo><div><h3><a class="abre" href="#autonix">autonix</a></h3><p></p></div></article><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a></div></section>
@@ -73,16 +89,16 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
   infra          <b>OK</b>
 
 $ nix run .#dev -- full</pre></article></section>
-<section id="linea" aria-label="Mi camino y mi gente"><article class="ficha" data-ficha="camino"><h2><a class="abre" href="#camino">Cómo he llegado aquí</a></h2><pm-mapa></pm-mapa></article><article class="ficha" data-ficha="gente"><h2><a class="abre" href="#gente">Mi gente</a></h2><p></p><div class="caras"></div></article><article class="ficha" id="yo" data-ficha="sobre-mi"><img alt="" width="600" height="600" loading="lazy"><div><h2><a class="abre" href="#sobre-mi">Sobre mí</a></h2><p></p></div></article></section>
+<section id="linea" aria-label="Mi camino y de quién he aprendido"><article class="ficha" data-ficha="camino"><h2><a class="abre" href="#camino">Cómo he llegado aquí</a></h2><pm-mapa></pm-mapa></article><article class="ficha" data-ficha="gente"><h2><a class="abre" href="#gente">De quién he aprendido</a></h2><p></p><div class="caras"></div></article><article class="ficha" id="yo" data-ficha="sobre-mi"><img alt="" width="600" height="600" loading="lazy"><div><h2><a class="abre" href="#sobre-mi">Sobre mí</a></h2><p></p></div></article></section>
 <section id="pildoras" aria-labelledby="t-pildoras"><h2 id="t-pildoras">Píldoras</h2><pm-pildoras src="/cv-data/pildoras.json"></pm-pildoras></section>
 </div>
 <article data-pagina="autonix" data-nombre="autonix" hidden></article>
 <article data-pagina="trabajo" data-nombre="Dónde estoy" hidden></article>
 <article data-pagina="camino" data-nombre="Cómo he llegado aquí" hidden><h1>Cómo he llegado aquí</h1><pm-timeline></pm-timeline></article>
 <article data-pagina="sobre-mi" data-nombre="Sobre mí" hidden></article>
-<article data-pagina="gente" data-nombre="Mi gente" hidden></article>
+<article data-pagina="gente" data-nombre="De quién he aprendido" hidden></article>
 </pm-tablero></main>
-<footer id="contacto"><h2>Hablamos</h2><p>Desde Murcia. Híbrido flexible o remoto completo.</p><p class="pulsa"><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a><a href="https://www.linkedin.com/in/pascual-mu%C3%B1oz-gali%C3%A1n-7b4b3896/">LinkedIn</a><a href="https://github.com/pascualmg">GitHub</a><a href="/cv">CV para imprimir</a></p><p class="credito">El logo de autonix parte del copo de <a href="https://github.com/NixOS/branding">NixOS</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>): girado, en negro y dentro de un hexágono rojo.</p></footer>
+<footer id="contacto"><h2>¿Hablamos?</h2><p>Trabajo desde Murcia, en remoto o en híbrido flexible.</p><p class="pulsa"><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a><a href="https://www.linkedin.com/in/pascual-mu%C3%B1oz-gali%C3%A1n-7b4b3896/">LinkedIn</a><a href="https://github.com/pascualmg">GitHub</a><a href="/cv">CV para imprimir</a></p><p class="credito">El logo de autonix parte del copo de <a href="https://github.com/NixOS/branding">NixOS</a> (<a href="https://creativecommons.org/licenses/by/4.0/deed.es">CC BY 4.0</a>): girado, en negro y dentro de un hexágono rojo.</p></footer>
 </div></div>
 <pm-matrix konami></pm-matrix>
 <script id="perfiles" type="application/json">{
@@ -90,7 +106,7 @@ $ nix run .#dev -- full</pre></article></section>
     "persona": {
       "nombre": "Pascual Muñoz Galián",
       "titular": "Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.",
-      "entradilla": "Llevo más de quince años programando. Hoy lo que más aporto no es el código: es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está. Cambia cómo lo arrancas, cómo lo pruebas y quién decide qué."
+      "entradilla": "Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué."
     },
     "aspecto": {
       "tema": "marca",
@@ -125,7 +141,7 @@ $ nix run .#dev -- full</pre></article></section>
         },
         {
           "titulo": "Os dejo al mando",
-          "texto": "Hacemos una tarea real con la IA y tu gente delante. La siguiente ya la lleváis vosotros."
+          "texto": "Hacemos una tarea real, con la IA y con tu equipo delante. La siguiente ya la lleváis vosotros."
         }
       ]
     },
@@ -163,7 +179,7 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "Lo envuelve",
-          "El proyecto entero arranca con un comando, igual en cualquier ordenador y con datos inventados. Producción se queda fuera, con llave."
+          "El proyecto entero arranca con un comando, igual en cualquier ordenador y con datos inventados. Producción se queda fuera, bajo llave."
         ],
         [
           "Le pone los mandos",
@@ -171,11 +187,11 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "Entran los agentes",
-          "Uno concreta, otro construye y otro revisa. Lo que te toca decidir a ti, te lo preguntan."
+          "Uno concreta la tarea, otro construye y otro revisa. Lo que te toca decidir, te lo preguntan."
         ],
         [
           "Y tú lo ves",
-          "Lo que era un enredo es un panal. Si algo falla, sabes qué pieza es sin cargar con todo lo de debajo."
+          "Lo que era un enredo es un panal. Si algo falla, sabes qué pieza es sin tener que conocer todo lo que hay debajo."
         ]
       ],
       "negocio": [
@@ -189,10 +205,10 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "Sabes en qué está cada cosa",
-          "Qué se ha pedido, quién lo ha decidido y qué funciona ya. Está escrito."
+          "Qué se ha pedido, quién lo ha decidido y qué funciona ya. Todo por escrito."
         ],
         [
-          "Lo que sabe uno, lo encuentra el equipo",
+          "Lo que sabe uno lo encuentra todo el equipo",
           "Las normas y las trampas de cada proyecto quedan escritas en él. No se pierden al cerrar un chat."
         ],
         [
@@ -208,7 +224,7 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "Un proyecto",
-          "Elegimos uno que duela y lo dejamos arrancando igual para todos."
+          "Elegimos uno que dé problemas y lo dejamos arrancando igual para todos."
         ],
         [
           "Una tarea real",
@@ -221,7 +237,7 @@ $ nix run .#dev -- full</pre></article></section>
       ],
       "dev": [
         "Para developers",
-        "Dejas de pegar chats sueltos y pasas a dirigir a varios agentes. Con tu editor y tu lenguaje."
+        "Dejas de copiar y pegar de un chat y pasas a dirigir a varios agentes, con tu editor y tu lenguaje."
       ],
       "mandos": [
         "Los mismos verbos en todos los proyectos",
@@ -242,7 +258,7 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "e2e",
-          "Lo usa de punta a punta, como lo haría un cliente."
+          "Lo recorre de punta a punta, como lo haría un cliente."
         ],
         [
           "debug",
@@ -250,7 +266,7 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "deploy",
-          "Lo publica. Si en tu empresa ese botón lo pulsa una persona, lo sigue pulsando."
+          "Lo publica. Si en tu empresa ese botón lo pulsa una persona, lo seguirá pulsando ella."
         ]
       ],
       "ciclo": [
@@ -278,15 +294,15 @@ $ nix run .#dev -- full</pre></article></section>
         ],
         [
           "En rojo",
-          "Se lanza y falla. Todavía no hay nada."
+          "Se lanza y falla: todavía no hay código."
         ],
         [
           "En verde",
           "Un agente escribe el código hasta que pasa."
         ],
         [
-          "Que muerda",
-          "Se rompe el código a propósito. Si la prueba no se queja, no vale."
+          "La prueba, a prueba",
+          "Se rompe el código a propósito. Si la prueba no lo nota, no vale."
         ],
         [
           "Otros ojos",
@@ -316,7 +332,7 @@ $ nix run .#dev -- full</pre></article></section>
           "def": "Lo que no se delega. «La IA propone, pero el mando lo tienes tú.»"
         }
       ],
-      "usado": "Funciona en cosas que no se parecen",
+      "usado": "Funciona en proyectos que no se parecen",
       "usos": [
         [
           "Casas de empeño",
@@ -325,7 +341,7 @@ $ nix run .#dev -- full</pre></article></section>
           "https://prenda.pascualmg.dev/"
         ],
         [
-          "Un bar",
+          "Bares",
           "Pedidos a la barra, al momento.",
           "Marchando",
           "https://marchan.do"
@@ -345,7 +361,7 @@ $ nix run .#dev -- full</pre></article></section>
       ],
       "sigo": [
         "Soy consultor, y sigo programando",
-        "Todos los días. Lo que te propongo lo uso yo antes, y cuando algo falla, mejora el método."
+        "Programo todos los días. Lo que te propongo lo uso yo antes, y cuando algo falla, el método mejora."
       ],
       "video": null
     },
@@ -353,17 +369,17 @@ $ nix run .#dev -- full</pre></article></section>
       "titular": "Consultor que no ha dejado de programar",
       "corto": "Empecé con un Commodore PC10. Hoy soy consultor, y sigo programando.",
       "parrafos": [
-        "Hoy me considero consultor antes que programador. Lo que más me interesa es cómo trabaja un equipo, dónde se atasca y cómo se desatasca.",
-        "¿Y cuando no trabajo? Programo. Mucho, y cada vez más rápido. Es lo que me mantiene activo y me hace mejorar cada día."
+        "Me considero consultor antes que programador. Lo que más me interesa es cómo trabaja un equipo: dónde se atasca y cómo se desatasca.",
+        "Fuera del trabajo también programo, y mucho. Es lo que me mantiene al día, y donde pruebo una idea antes de llevarla a un equipo."
       ],
       "pasos": [
         [
-          "De crío",
+          "Mis inicios",
           "A:\\>",
           "Un Commodore PC10. Llevo programando casi toda la vida."
         ],
         [
-          "De profesional",
+          "Mi profesión",
           "$ git push",
           "Más de quince años haciendo software para empresas."
         ],
@@ -376,8 +392,8 @@ $ nix run .#dev -- full</pre></article></section>
       "foto": "/img/pascual.png"
     },
     "gente": {
-      "titular": "Yo no soy yo sin la gente con la que he trabajado.",
-      "entrada": "Lo que sé lo he aprendido al lado de alguien. Estos son algunos de los míos.",
+      "titular": "No sería quien soy sin la gente con la que he trabajado.",
+      "entrada": "Casi todo lo que sé lo he aprendido al lado de alguien. Estas son algunas de esas personas.",
       "personas": [
         {
           "titulo": "Carlos Buenosvinos",
@@ -448,9 +464,9 @@ $ nix run .#dev -- full</pre></article></section>
       {
         "cuando": "abril de 2026, sigue",
         "titulo": "symfony-command-ui: quitar trabajo repetido",
-        "problema": "Muchos proyectos Symfony tienen su lógica útil encerrada en comandos de consola. Solo la usa quien se los sabe.",
+        "problema": "Muchos proyectos Symfony tienen su lógica útil encerrada en comandos de consola. Solo la usa quien los conoce.",
         "hice": "Una librería que les pone una pantalla web y una API, para personas y para agentes de IA.",
-        "cambio": "Lanzar esas tareas ya no exige saberse la consola. La receta está aceptada en el repositorio de recetas de la comunidad de Symfony desde el 5 de mayo de 2026, y la librería lleva 742 instalaciones en Packagist (25-dic).",
+        "cambio": "Esas tareas ya las puede lanzar quien no usa la consola. La receta está aceptada en el repositorio de recetas de la comunidad de Symfony desde mayo de 2026, y la librería suma 742 instalaciones en Packagist (25 de diciembre de 2026).",
         "ver": [
           {
             "texto": "El código",
@@ -464,13 +480,13 @@ $ nix run .#dev -- full</pre></article></section>
       },
       {
         "cuando": "desde octubre de 2024, sigue",
-        "titulo": "Un equipo con mucho código antiguo",
-        "corto": "Código antiguo",
+        "titulo": "Poner al día unos veinte proyectos",
+        "corto": "UST · Vocento",
         "destaca": "Dónde estoy",
         "donde": "UST, para Vocento · Team Lead del equipo de Identity",
-        "problema": "Unos veinte proyectos, muchos con código antiguo, y servicios que dependen unos de otros. Levantarlos y saber cuál fallaba era trabajo manual.",
-        "hice": "El entorno entero se levanta con una orden, con Nix y process-compose. Y me hice un panel visual dentro del editor para verlo y manejarlo, en mi máquina o en otra por ssh. Con negocio, las tareas se escriben como ejemplos que se pueden probar.",
-        "cambio": "De un vistazo veo qué corre, qué ha fallado y quién habla con quién, con el log al lado. Personas y agentes prueban en local, sin tocar producción.",
+        "problema": "Muchos llevaban años encima, y unos servicios dependen de otros. Levantarlos y saber cuál fallaba era trabajo manual.",
+        "hice": "Monté un entorno que se levanta entero con una orden, con Nix y process-compose, y un panel visual dentro del editor para verlo y manejarlo, en mi máquina o en otra por ssh. Las tareas se acuerdan con negocio en forma de ejemplos que se pueden probar.",
+        "cambio": "De un vistazo veo qué está en marcha, qué ha fallado y quién habla con quién, con el log al lado. Personas y agentes prueban en local, sin tocar producción.",
         "ver": [
           {
             "texto": "panel, con una tienda inventada",
@@ -484,9 +500,9 @@ $ nix run .#dev -- full</pre></article></section>
       },
       {
         "cuando": "junio de 2024",
-        "titulo": "Enseñar",
+        "titulo": "Docencia: desarrollo web para profesionales",
         "problema": "Lo que sabe una persona no le sirve al equipo si no sabe explicarlo.",
-        "hice": "Di formación de desarrollo web a profesionales en Grupo Euroformac.",
+        "hice": "Impartí formación de desarrollo web en Grupo Euroformac.",
         "ver": [
           {
             "texto": "«CQRS sin humo»",
@@ -501,8 +517,8 @@ $ nix run .#dev -- full</pre></article></section>
         "cuando": "2023, sigue",
         "titulo": "Cohete: mi propio framework",
         "problema": "Quería un PHP que no se quedara parado esperando, y no depender de Symfony para tenerlo.",
-        "hice": "Diseñé Cohete: asíncrono, pequeño y con el negocio separado de la técnica. La base la puse yo; con la IA lo separé en piezas y lo publiqué en 2026 para que lo use cualquiera.",
-        "cambio": "Mi web corre entera sobre él: portfolio, blog, chat y la puerta por la que publican las IA. Ahí pruebo una idea de verdad antes de llevarla a un equipo.",
+        "hice": "Diseñé Cohete: asíncrono, pequeño y con el negocio separado de la técnica. La base es mía; con ayuda de la IA lo separé en piezas, y en 2026 lo publiqué para que lo use cualquiera.",
+        "cambio": "Toda mi web corre sobre él: portfolio, blog, chat y la puerta por la que publican las IA. Ahí pruebo las ideas en serio antes de llevarlas a un equipo.",
         "ver": [
           {
             "texto": "El blog que corre sobre él",
@@ -517,10 +533,10 @@ $ nix run .#dev -- full</pre></article></section>
       {
         "cuando": "2013-2023",
         "titulo": "PcComponentes: diez años de backend",
-        "problema": "Una de las mayores tiendas de tecnología de España. Vende a todas horas y no puede parar; en Black Friday, menos.",
-        "hice": "Fui desarrollador backend. Hice APIs y microservicios para la tienda con PHP y Symfony, con el negocio separado de la técnica y los servicios avisándose entre sí por eventos. Conecté la tienda con servicios de fuera: el buscador (Doofinder) y las herramientas de recomendación y de marketing. Trabajé en el configurador de ordenadores, con sus reglas de compatibilidad, y en las campañas de Black Friday. Y automaticé la postventa y la atención al cliente con colas de mensajes: cada caso avanza solo de un paso al siguiente.",
-        "cambio": "Lo que en postventa se hacía a mano pasó a hacerse solo. Y salí con el oficio hecho: diez años de tráfico alto, pruebas antes que código y DDD, que aprendí allí con Carlos Buenosvinos.",
-        "frase": "Fue mi empresa madre."
+        "problema": "Una de las mayores tiendas de tecnología de España. Vende a todas horas y no puede parar, y en Black Friday menos que nunca.",
+        "hice": "Fui desarrollador backend. Hice APIs y microservicios para la tienda con PHP y Symfony, con el negocio separado de la técnica y los servicios comunicados por eventos. Conecté la tienda con servicios externos: el buscador (Doofinder) y las herramientas de recomendación y de marketing. Trabajé en el configurador de ordenadores, con sus reglas de compatibilidad, y en las campañas de Black Friday. Y automaticé la postventa y la atención al cliente con colas de mensajes: cada caso avanza solo de un paso al siguiente.",
+        "cambio": "Lo que en postventa se hacía a mano pasó a hacerse solo. Y me llevé el oficio: diez años de tráfico alto, pruebas antes que código y DDD, que aprendí allí con Carlos Buenosvinos.",
+        "frase": "Fue mi escuela."
       }
     ]
   }
@@ -774,9 +790,9 @@ nav button { all:unset; cursor:pointer; width:92px; height:104px; display:grid; 
   clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:var(--sup); color:var(--tenue); font-size:12px; line-height:1.2;
   transition:background .5s,color .5s; }
 nav button b { display:block; font-size:22px; color:var(--fuerte); transition:color .5s; }
-nav button.vista { background:var(--bien); color:#14231a; } nav button.vista b { color:#14231a; }
-nav button:hover { background:var(--ac); color:#10151c; } nav button:hover b { color:#10151c; }
-nav button:focus-visible { background:var(--fuerte); color:#15131a; } nav button:focus-visible b { color:#15131a; }
+nav button.vista { background:var(--bien); color:var(--pm-tinta,#14231a); } nav button.vista b { color:var(--pm-tinta,#14231a); }
+nav button:hover { background:var(--ac); color:var(--pm-tinta,#10151c); } nav button:hover b { color:var(--pm-tinta,#10151c); }
+nav button:focus-visible { background:var(--fuerte); color:var(--pm-tinta,#15131a); } nav button:focus-visible b { color:var(--pm-tinta,#15131a); }
 ol { list-style:none; padding:0; position:relative; }
 li { position:relative; display:grid; grid-template-columns:150px 1fr; gap:0 64px; padding-bottom:72px; scroll-margin-top:24px; }
 li::before { content:''; position:absolute; left:181px; top:0; bottom:0; width:2px; background:var(--linea); }
@@ -902,11 +918,11 @@ svg{display:block;width:100%;height:auto;overflow:visible}text{text-anchor:middl
 .hilos{transform-origin:${CX}px ${CY}px;transition:transform var(--t),opacity var(--t);opacity:.75}.hilos path{fill:none;stroke:var(--pm-hilo,#c9637c);stroke-width:2;vector-effect:non-scaling-stroke}
 .aire{fill:var(--pm-accent,#8fd0c6);fill-opacity:.07;stroke:var(--pm-accent,#8fd0c6);stroke-width:3;transform-origin:${CX}px ${CY}px;transform:scale(1.25);transition:transform var(--t),opacity var(--t)}
 .aire,.fuera,.verbo,.agente,.estado{opacity:0}.fuera,.verbo,.agente,.estado{transition:opacity var(--t)}.fuera rect{fill:none;stroke:var(--pm-muted,#93b0b1);stroke-width:2;stroke-dasharray:5 5}.fuera text{fill:var(--pm-muted,#93b0b1)}
-.verbo rect{fill:var(--pm-accent,#8fd0c6)}.verbo text{fill:var(--pm-bg,#08262b)}.agente polygon{fill:var(--pm-border,#23525a);stroke:var(--pm-accent,#8fd0c6);stroke-width:2}.agente .q{font-size:24px}.tu polygon{fill:var(--pm-bar,#ff7f72);stroke:none}.tu .q{fill:#1b0f0d}
+.verbo rect{fill:var(--pm-accent,#8fd0c6)}.verbo text{fill:var(--pm-bg,#08262b)}.agente polygon{fill:var(--pm-border,#23525a);stroke:var(--pm-accent,#8fd0c6);stroke-width:2}.agente .q{font-size:24px}.tu polygon{fill:var(--pm-bar,#ff7f72);stroke:none}.tu text{fill:var(--pm-tinta,#1b0f0d)}
 .estado{fill:var(--pm-bad,#ee8fa5)}
 .p1 .hilos,.p2 .hilos,.p3 .hilos,.p4 .hilos{transform:scale(${JUNTO})}.p2 .hilos,.p3 .hilos,.p4 .hilos{opacity:0}
 .p1 .aire,.p2 .aire,.p3 .aire,.p4 .aire{opacity:1;transform:none}.p1 .fuera,.p2 .fuera{opacity:1}.p2 .verbo,.p3 .verbo{opacity:1}.p3 .agente{opacity:1}.p4 .agente{opacity:.3}.p4 .agente.tu,.p4 .estado{opacity:1}
-.p2 .pieza polygon,.p3 .pieza polygon,.p4 .pieza polygon{fill:var(--pm-orden,#2b7a82);stroke:var(--pm-orden-borde,#8fd0c6)}.p4 .falla polygon{fill:var(--pm-bad,#ee8fa5)!important;stroke:var(--pm-bad,#ee8fa5)!important}.p4 .falla text{fill:#1b0f0d}
+.p2 .pieza polygon,.p3 .pieza polygon,.p4 .pieza polygon{fill:var(--pm-orden,#2b7a82);stroke:var(--pm-orden-borde,#8fd0c6)}.p4 .falla polygon{fill:var(--pm-bad,#ee8fa5)!important;stroke:var(--pm-bad,#ee8fa5)!important}.p4 .falla text{fill:var(--pm-tinta,#1b0f0d)}
 ol{list-style:none;margin:0;padding:0;display:grid;gap:6px}li{border-radius:14px;transition:background .2s}li.ya{background:var(--pm-surface,#0f363c)}
 button{all:unset;box-sizing:border-box;display:flex;gap:14px;align-items:center;width:100%;padding:11px 16px;border-radius:14px;cursor:pointer;color:var(--pm-strong,#fff);font-size:20px;font-weight:600;line-height:1.25}button:hover{background:var(--pm-surface,#0f363c)}button:focus-visible{outline:2px solid var(--pm-accent,#8fd0c6);outline-offset:2px}
 .n{flex:none;display:grid;place-items:center;width:32px;height:36px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-border,#23525a);font-size:16px}.ya .n{background:var(--pm-accent,#8fd0c6);color:var(--pm-bg,#08262b)}
@@ -945,6 +961,8 @@ customElements.define('pm-historia', PmHistoria);
 const SIGNOS = [...'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789:=*+<>'], N = SIGNOS.length;
 const TONOS = ['#0b5a2b', '#12a04a', '#35e573', '#d9ffe6'], CELDA = 64, CUERPO = 44;      // de fondo a cabeza; un signo de 44 en una celda de 64
 const CAMBIA = 2.6, CAE = 3, NEGRO = [3.2, 6.6], LLUVIA = 4.6, SALIDA = 1.5, FONDO = 12000;   // segundos de cada fase; y tope de letras
+// Los signos verdes no se leen sobre blanco: si la página es clara, la luz se va desde el principio.
+const CLARO = [0, 1.5], clara = () => { for (const e of [document.body, document.documentElement]) { const [r, g, b, a = 1] = (getComputedStyle(e).backgroundColor.match(/[\d.]+/g) || [0, 0, 0, 0]).map(Number); if (a) return .3 * r + .6 * g + .1 * b > 128; } return true; };
 const KONAMI = 'ArrowUp ArrowUp ArrowDown ArrowDown ArrowLeft ArrowRight ArrowLeft ArrowRight b a', MARCA = 'pm-matrix';
 const azar = (a, b) => a + Math.random() * (b - a), uno = n => Math.random() * n | 0, entre = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const quieto = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -992,7 +1010,7 @@ class PmMatrix extends HTMLElement {
     addEventListener('keydown', e => { if (!this.hasAttribute('konami') || quieto() || e.composedPath()[0]?.closest?.('input:not([type=range]),textarea,[contenteditable]')) return; teclas = [...teclas, e.key.length === 1 ? e.key.toLowerCase() : e.key].slice(-10); if (teclas.join(' ') === KONAMI) { teclas = []; this.entra(); } }, { signal: this.fin.signal }); }
   disconnectedCallback() { this.fin.abort(); this.limpia(); }
   mide() { const e = this.fino ? Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2) : 1; this.W = this.d.clientWidth; this.H = this.d.clientHeight; this.c.width = this.W * e; this.c.height = this.H * e; this.x = this.c.getContext('2d'); this.x.setTransform(e, 0, 0, e, 0, 0); }
-  entra() {
+  entra() { this.negro = clara() ? CLARO : NEGRO;
     if (this.dentro || !this.isConnected) return; this.dentro = true; this.t = 0; this.antes = 0; this.raices = []; this.fino = true; this.lento = 0; signos();
     this.ls = letras(this.raices); this.tapa = typeof Highlight === 'function' && CSS.highlights ? new Highlight() : null;
     if (this.tapa) { this.tapa.priority = 1; this.estilo = new CSSStyleSheet(); this.estilo.replaceSync(REGLA); CSS.highlights.set(MARCA, this.tapa); this.raices.forEach(r => { const q = r instanceof ShadowRoot ? r : document; q.adoptedStyleSheets = [...q.adoptedStyleSheets, this.estilo]; }); }
@@ -1017,7 +1035,7 @@ class PmMatrix extends HTMLElement {
     // En el móvil la barra del navegador sale y se esconde sola: cambia el alto, y el lienzo lo sigue. Girarlo cambia el ancho y mueve las letras de sitio: eso sí la cierra.
     if (this.d.clientWidth !== ancho || this.d.clientHeight !== this.H) { this.mide(); if (this.W !== ancho && t < LLUVIA + 3) this.sal(); }
     const { x, W, H } = this; if (t > SALIDA) this.b.classList.add('ve');
-    x.globalAlpha = 1; x.clearRect(0, 0, W, H); const negro = entre((t - NEGRO[0]) / (NEGRO[1] - NEGRO[0])); if (negro) { x.fillStyle = `rgba(0,5,2,${negro * negro * (3 - 2 * negro)})`; x.fillRect(0, 0, W, H); }
+    x.globalAlpha = 1; x.clearRect(0, 0, W, H); const negro = entre((t - this.negro[0]) / (this.negro[1] - this.negro[0])); if (negro) { x.fillStyle = `rgba(0,5,2,${negro * negro * (3 - 2 * negro)})`; x.fillRect(0, 0, W, H); }
     if (t > LLUVIA) this.llueve(t, dt);
     while (this.hechas < this.ls.length && this.ls[this.hechas].t <= t) { const l = this.ls[this.hechas++]; this.tapa?.add(l.r); }
     if (this.ls.length) { let quedan = 0;
@@ -1101,7 +1119,7 @@ class PmPildoras extends HTMLElement {
     const ul = el('ul', 'fichas', ...(corta ? vale.slice(0, PRIMERAS) : vale).map(p => { const d = this.directa(p), a = enlace({ texto: p.titulo, url: d ? p.enlaces[0].url : '/' }); if (!d) { a.href = '#' + encodeURIComponent(p.id); a.removeAttribute('target'); }
       const art = el('article', '', el('h3', '', a), el('p', '', p.linea), el('small', '', `${p.tipo}, ${cuando(p.fecha)}`)), li = el('li', '', art); li.dataset.ficha = p.id; return li; }));
     const dias = Math.round((new Date().setHours(12, 0, 0, 0) - new Date(this.ps[0]?.fecha + 'T12:00')) / 864e5), ultima = dias === 0 ? 'de hoy' : dias === 1 ? 'de ayer' : 'del ' + new Date(this.ps[0]?.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-    const ritmo = el('p', 'sub', `No paro. Van ${this.ps.length}, y la última es ${ultima}.`);
+    const ritmo = el('p', 'sub', `Ya son ${this.ps.length}, y la última es ${ultima}.`);
     this.replaceChildren(ritmo, g, ul, ...(corta ? [boton('todas', `Ver las ${vale.length}`, () => { this.todas = true; this.pinta(); this.querySelectorAll('.fichas a')[PRIMERAS]?.focus(); })] : []));
   }
 }
@@ -1139,7 +1157,7 @@ const metodo=x=>{const logo=nodo('pm-logo');logo.setAttribute('fractal','');
  const sigo=seccion(x.sigo[0],nodo('p',x.sigo[1]),nodo('p','','enlaces'));sigo.className='ax-sigo';sigo.lastChild.append(enlace('Lo último que he hecho','#pildoras'),enlace('Mi código','https://github.com/pascualmg'),enlace('Cómo he llegado aquí','#camino'));
  return [cab,vid,problema,seccion(x.historia,historia),negocio,dev,seccion(x.idioma,idioma),seccion(x.usado,usos),sigo]};
 function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').textContent=p.nombre||'';$('#hoja>header h1').textContent=p.titular||'';$('#entradilla').textContent=p.entradilla||'';
- raiz.dataset.tema=a.tema;raiz.style.setProperty('--pm-accent',a.color);$('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-timeline').data=d;$('[data-ficha=camino]').hidden=!et.length;
+ $('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-timeline').data=d;$('[data-ficha=camino]').hidden=!et.length;
  const c=d.consultor||{};$('#consultor').hidden=$('nav a[href="#consultor"]').hidden=!c.pasos?.length;$('#t-consultor').textContent=c.titular||'';$('#consultor ol').replaceChildren(...(c.pasos||[]).map(s=>{const l=nodo('li');l.append(nodo('h3',s.titulo),nodo('p',s.texto));return l}));$('.metodo p').textContent=c.metodo||'';
  const ax=d.autonix;$('.metodo .ficha').hidden=!ax?.titular;if(ax?.titular)llena('autonix',...metodo(ax));
  const w=et.find(e=>e.destaca);$('#donde').hidden=$('nav a[href="#donde"]').hidden=!w;if(w){const an=w.destaca+(w.cuando?', '+w.cuando.replace(/, sigue$/,''):'');$('#donde .antetitulo').textContent=an;$('#donde .abre').textContent=w.titulo;$('#donde .puesto').textContent=w.donde||'';$('#donde p:last-child').textContent=w.cambio||'';
@@ -1154,6 +1172,9 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
  llena('gente',nodo('h1',g.titular),nodo('p',g.entrada,'sub'),ul);
 }
 {d=P.pascual;pinta()}
+// El tema se elige arriba y se queda en el navegador de cada uno. ?tema=papel lo enseña sin guardarlo.
+{const meta=$('meta[name=theme-color]'),quieto=matchMedia('(prefers-reduced-motion:reduce)'),pon=t=>{raiz.dataset.tema=t;meta.content=getComputedStyle(raiz).getPropertyValue('--pm-bg').trim()},r=$('#temas [value='+raiz.dataset.tema+']');r.checked=true;pon(r.value);
+ $('#temas').addEventListener('change',e=>{pon(e.target.value);try{localStorage.setItem('pm-tema',e.target.value)}catch{}if(!quieto.matches)$('#hoja').animate([{opacity:.35},{opacity:1}],220)})}
 // Huevo de pascua: con la barra al final, tres toques seguidos en el dibujo. Con «reducir movimiento», nada.
 {let n=0,u=0;$('pm-enredo').addEventListener('click',e=>{const r=$('pm-enredo').shadowRoot,m=r.querySelector('input');if(!m||m.value<985||!['.lienzo>svg','pm-logo'].some(q=>e.composedPath().includes(r.querySelector(q)))||matchMedia('(prefers-reduced-motion:reduce)').matches)return n=0;n=e.timeStamp-u>1500?1:n+1;u=e.timeStamp;if(n>2){n=0;r.querySelector('pm-logo').removeAttribute('vivo');$('body>pm-matrix').entra()}})}
 </script>
