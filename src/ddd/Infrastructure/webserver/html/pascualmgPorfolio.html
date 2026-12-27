@@ -390,7 +390,7 @@ $ nix run .#dev -- full</pre></article></section>
           "Puedo auditar cómo trabaja tu empresa y ayudarte a mejorarlo, con la IA como herramienta."
         ]
       ],
-      "foto": "/img/pascual.png"
+      "foto": "/img/pascual-retrato.jpg"
     },
     "web": {
       "titular": "Si piensas que esta web la ha hecho una IA, tienes media razón.",
@@ -1172,7 +1172,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
   if(local){const t=nodo('terminal-cast'),ruta=new URL(cast.url,location.href).pathname,movil=innerWidth<620;t.setAttribute('src',(movil?ruta.replace(/\.cast$/,'-movil.cast'):ruta)+'?v=2');t.setAttribute('titulo',(movil?'El principio de una grabación real':'Grabación real')+', con los nombres cambiados.');de.append(t);import('/js/atomic/atom/TerminalCast.js').catch(()=>de.replaceChildren(lista([cast])))}else de.append(lista((w.ver||[]).filter(v=>!/\.png$/.test(v.url)))||'');
   const fo=nodo('div','','fotos');(w.ver||[]).filter(v=>/^(https:\/)?\/.*\.png$/.test(v.url)).forEach(v=>{const g=nodo('figure','','foto'),a=nodo('a'),i=nodo('img');i.src=a.href=v.url;i.alt='Panel de servicios en hexágonos unidos por flechas; uno ha fallado y se ve su log al lado';i.width=1280;i.height=800;i.loading='lazy';a.target='_blank';a.rel='noopener';a.append(i);g.append(a,nodo('figcaption',v.texto[0].toUpperCase()+v.texto.slice(1)+'.'));fo.append(g)});
   llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),nodo('p',w.donde||'','puesto'),historia(w),fo,de)}
- const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Pascual, con auriculares y gafas de sol pixeladas';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
+ const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Retrato de Pascual';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
   llena('sobre-mi',c,hazLista('yo-pasos',yo.pasos.map(([q,k,x])=>{const l=nodo('li'),o=nodo('code',k);o.setAttribute('aria-hidden','true');l.append(o,nodo('h2',q),nodo('p',x));return l})))}
  const tw=d.web||{};$('#taller').hidden=!tw.titular;$('#t-taller').textContent=tw.titular||'';$('#taller .texto-t').textContent=tw.texto||'';$('#taller .remate').replaceChildren(...(tw.remate||'').split(/(?<=\.) /).flatMap(t=>[nodo('span',t),' ']));
  const g=d.gente||{},per=g.personas||[];$('[data-ficha=gente]').hidden=!per.length;$('[data-ficha=gente] p').textContent=g.titular||'';$('.caras').replaceChildren(...per.slice(0,8).map(cara));
