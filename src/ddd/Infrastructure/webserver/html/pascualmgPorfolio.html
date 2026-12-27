@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" data-tema="marca"><head><meta charset="utf-8"><script>if (location.pathname.endsWith('/pascualmgPorfolio.html')) history.replaceState(null, '', '/' + location.search + location.hash);
 // Antes de pintar nada, el tema que eligió la última vez.
-try { const t = new URLSearchParams(location.search).get('tema') || localStorage.getItem('pm-tema'); if (/^(marca|noche|rojo|terminal|msdos|papel|dia)$/.test(t)) document.documentElement.dataset.tema = t } catch {}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</title>
+try { const t = new URLSearchParams(location.search).get('tema') || localStorage.getItem('pm-tema'); if (/^(marca|noche|rojo|terminal|msdos|papel|dia)$/.test(t)) document.documentElement.dataset.tema = t } catch {}</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pascual Muñoz Galián · IA developer</title>
 <meta name="description" content="Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué."><link rel="canonical" href="https://pascualmg.dev/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://pascualmg.dev/"><meta property="og:title" content="Pascual Muñoz Galián"><meta property="og:description" content="Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://pascualmg.dev/"><meta property="og:title" content="Pascual Muñoz Galián · IA developer"><meta property="og:description" content="Veo dónde se atasca un equipo y construyo lo que le falta.">
 <meta name="theme-color" content="#08262b"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0xMDYuMyAtMTA2LjMgMjEyLjYgMjEyLjYiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0iYXV0b25peCI+PHRpdGxlPmF1dG9uaXg8L3RpdGxlPjxnPjxwYXRoIGZpbGw9IiNkNjI4MjgiIHN0cm9rZT0iIzExMTExNCIgc3Ryb2tlLXdpZHRoPSIxMC43NiIgZD0iTTEwMCAwTDUwIDg2LjZMLTUwIDg2LjZMLTEwMCAwTC01MCAtODYuNkw1MCAtODYuNloiLz48cGF0aCBmaWxsPSIjMTExMTE0IiBkPSJNLTMwLjkgMS43MUw3Ljc3IDY4LjdMLTEwIDY4Ljg2TC0yMC4zMyA1MC44N0wtMzAuNzIgNjguNzdMLTM5LjU1IDY4Ljc3TC00NC4wOCA2MC45NUwtMjkuMjYgMzUuNDhMLTM5Ljc4IDE3LjE4Wk0tMTYuOTMgLTI1LjkxTC01NS42MSA0MS4wOEwtNjQuNjQgMjUuNzdMLTU0LjIyIDcuODNMLTc0LjkyIDcuNzhMLTc5LjMzIDAuMTNMLTc0LjgyIC03LjY5TC00NS4zNiAtNy42TC0zNC43NyAtMjUuODZaTTEzLjk3IC0yNy42MkwtNjMuMzggLTI3LjYyTC01NC42NCAtNDMuMDlMLTMzLjg5IC00My4wNEwtNDQuMTkgLTYwLjk5TC0zOS43OCAtNjguNjRMLTMwLjc1IC02OC42NUwtMTYuMSAtNDMuMDhMNS4wMSAtNDMuMDRaTTMwLjkgLTEuNzFMLTcuNzcgLTY4LjdMMTAgLTY4Ljg2TDIwLjMzIC01MC44N0wzMC43MiAtNjguNzdMMzkuNTUgLTY4Ljc3TDQ0LjA4IC02MC45NUwyOS4yNiAtMzUuNDhMMzkuNzggLTE3LjE4Wk0xNi45MyAyNS45MUw1NS42MSAtNDEuMDhMNjQuNjQgLTI1Ljc3TDU0LjIyIC03LjgzTDc0LjkyIC03Ljc4TDc5LjMzIC0wLjEzTDc0LjgyIDcuNjlMNDUuMzYgNy42TDM0Ljc3IDI1Ljg2Wk0tMTMuOTcgMjcuNjJMNjMuMzggMjcuNjJMNTQuNjQgNDMuMDlMMzMuODkgNDMuMDRMNDQuMTkgNjAuOTlMMzkuNzggNjguNjRMMzAuNzUgNjguNjVMMTYuMSA0My4wOEwtNS4wMSA0My4wNFoiLz48L2c+PC9zdmc+Cg==">
 <style>
 /* Los temas: una línea de variables cada uno, y con ella se pinta su muestra del selector. --pm-tinta es el texto encima de --pm-bar, --pm-good y --pm-accent; --pm-hondo, el fondo más metido. */
@@ -28,7 +28,7 @@ body::before,body::after{bottom:auto;height:min(100%,1050px);opacity:.5;mask-ima
 h1,h2,h3{color:var(--pm-strong);text-wrap:balance;margin:0}h1{font-size:clamp(34px,5.4vw,68px);line-height:1.04;letter-spacing:-.025em}h2{font-size:clamp(28px,3.6vw,44px);line-height:1.1;letter-spacing:-.015em}h3{font-size:21px;line-height:1.25}p{margin:0}
 a{color:var(--pm-accent);text-underline-offset:4px}:focus-visible{outline:2px solid var(--pm-accent);outline-offset:4px;border-radius:3px}button{font:inherit;color:inherit;cursor:pointer}
 nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 32px}nav a{color:var(--pm-text);text-decoration:none;padding:6px 0;font-size:16px}nav a:hover{color:var(--pm-accent);text-decoration:underline}#nombre{margin-right:auto;color:var(--pm-accent);font-weight:600}
-#hoja>header h1{max-width:16em;margin-bottom:20px}#arriba{display:grid;grid-template:"t d" auto "v d" 1fr/minmax(0,.62fr) minmax(0,1fr);gap:22px 48px}#entradilla{grid-area:t;font-size:19px;max-width:38em}pm-video{grid-area:v}pm-enredo{grid-area:d}
+#hoja>header h1{font-size:clamp(48px,6.6cqi,82px);line-height:1;letter-spacing:-.03em;margin-bottom:.3em}#lema{font-size:clamp(23px,3cqi,36px);line-height:1.25;letter-spacing:-.01em;font-weight:600;color:var(--pm-strong);text-wrap:balance;max-width:24em;margin-bottom:26px}#arriba{display:grid;grid-template:"t d" auto "v d" 1fr/minmax(0,.62fr) minmax(0,1fr);gap:22px 48px}#entradilla{grid-area:t;font-size:19px;max-width:38em}pm-video{grid-area:v}pm-enredo{grid-area:d}
 .casa>section{margin-top:88px;scroll-margin-top:24px}.casa>section>h2{margin-bottom:28px}
 .principal{display:inline-block;border:0;font-size:17px;padding:12px 22px;border-radius:8px;background:var(--pm-bar);color:var(--pm-tinta);font-weight:600;text-decoration:none}
 /* consultor */
@@ -42,9 +42,15 @@ nav{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:baseline;margin:0 0 32p
 pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(--pm-surface);color:var(--pm-strong);font:14px/1.6 ui-monospace,"Hack Nerd Font",monospace}.ficha-ancha pre{background:var(--pm-bg)}.ficha-ancha pre b{color:var(--pm-good);font-weight:600}
 #linea{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;margin-top:16px!important}.ficha h2{font-size:28px}.ficha p{margin-top:10px}.ficha pm-mapa{margin-top:22px}
 .cara{position:relative;display:grid;place-items:center;flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--pm-bg);color:var(--pm-accent);font-size:28px;font-weight:600}.cara img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.caras{display:flex;margin-top:22px}.caras .cara{width:68px;height:68px;margin-right:-12px;border:3px solid var(--pm-surface)}
-/* píldoras */
+/* mis inventos (pm-pildoras): numerados como en un cuaderno de laboratorio, con un matraz que burbujea despacio */
+#t-inventos{display:flex;align-items:center;gap:.35em}.matraz{flex:none;width:1.15em;height:1.15em;overflow:visible;fill:none;stroke:var(--pm-strong);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.matraz .dentro-m{fill:var(--pm-accent);stroke:none;opacity:.85}.matraz circle{fill:var(--pm-bar);stroke:none}
+@media(prefers-reduced-motion:no-preference){.matraz circle{animation:burbuja 4.2s ease-in infinite;opacity:0}.matraz circle:nth-of-type(2){animation-delay:1.4s}.matraz circle:nth-of-type(3){animation-delay:2.7s}}@keyframes burbuja{12%{opacity:1}75%{opacity:.8}to{transform:translateY(-34px);opacity:0}}
+.fichas small b{margin-right:.5em;color:var(--pm-bar);font:600 13px/1 ui-monospace,"Hack Nerd Font",monospace}
 .filtros,.ejemplos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.filtros button,.ejemplos button,.todas,.copia,.volver{padding:10px 16px;border-radius:8px;border:1px solid var(--pm-border);background:none;color:var(--pm-strong);font-size:16px;font-weight:600;line-height:1.2}.filtros button:hover,.ejemplos button:hover,.todas:hover,.copia:hover,.volver:hover{border-color:var(--pm-accent)}[aria-pressed=true]{background:var(--pm-good)!important;border-color:var(--pm-good)!important;color:var(--pm-tinta)!important}
 .fichas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}.fichas li{display:grid}.fichas article{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:14px;background:var(--pm-surface)}.fichas h3 a{color:inherit;text-decoration:none}.fichas h3 a::before{content:"";position:absolute;inset:0;border-radius:14px}.fichas h3 a[target]::after,.fichas h3 a[href^="/"]::after{content:" ↗";color:var(--pm-accent)}.fichas h3 a:focus-visible{outline:0}.fichas h3 a:focus-visible::before{outline:2px solid var(--pm-accent);outline-offset:2px}.fichas p{font-size:16px;line-height:1.4}.fichas small{margin-top:auto;padding-top:4px;font-size:14px;color:var(--pm-muted)}.fichas small::first-letter{text-transform:uppercase}.todas{margin-top:18px}
+/* sobre esta web */
+#taller{position:relative;isolation:isolate;padding:clamp(28px,5cqi,64px);border-radius:22px;background:var(--pm-hondo);border:1px solid var(--pm-border)}#taller::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:var(--pm-border);opacity:.6;mask:var(--panal) 100% 0/48.5px 84px,radial-gradient(70% 130% at 100% 0,#000,transparent 75%);mask-composite:intersect}
+#taller h2{max-width:17em;margin-bottom:20px}#taller p{font-size:clamp(18px,1.7cqi,20px);max-width:36em}#taller .remate{margin-top:26px;font-size:clamp(23px,3cqi,34px);line-height:1.25;letter-spacing:-.01em;font-weight:600;color:var(--pm-bar);text-wrap:balance}#taller .enlaces{margin-top:22px;font-size:17px}
 /* sobre mí */
 #yo{grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:0;overflow:hidden;min-height:210px}#yo img{flex:none;width:260px;height:auto;align-self:stretch;object-fit:cover}#yo>div{padding:26px 28px 26px 0}#yo p{font-size:19px;max-width:30em}
 .yo-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center}.yo-cab img{display:block;width:100%;max-width:440px;height:auto;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}.yo-cab h1{font-size:clamp(36px,5cqi,62px);margin-bottom:24px}.yo-cab p{font-size:20px;max-width:32em}.yo-cab p+p{margin-top:14px}
@@ -62,8 +68,8 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 .ax-idioma{margin:0;gap:28px 48px;grid-template-columns:repeat(2,minmax(0,1fr))}.ax-idioma>div{display:flex;gap:22px;align-items:center}.ax-idioma dt{flex:none;display:grid;place-items:center;width:138px;height:158px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-good);color:var(--pm-bg);font-size:17px;text-align:center}.ax-idioma>div:nth-child(even) dt{background:var(--pm-bar)}
 .ax-sigo{padding:clamp(26px,4.4cqi,52px);border-radius:22px;background:var(--pm-surface)}.ax-sigo>h2{margin-bottom:12px!important}.ax-sigo>p{font-size:20px;max-width:34em}.ax-sigo .enlaces{margin-top:20px;font-size:17px}
 /* las páginas de dentro */
-.dentro .casa,.dentro #arriba,.dentro #hoja>header h1{display:none}[data-pagina]>pm-timeline{display:block;margin-top:32px}[data-pagina]>h1{max-width:16em;margin-bottom:18px}.volver{display:block;margin:0 0 36px}.siguiente{display:inline-block;margin-top:64px;padding:12px 18px;border:1px solid var(--pm-border);border-radius:8px;color:var(--pm-strong);font-weight:600;text-decoration:none}.siguiente:hover{border-color:var(--pm-accent)}
-.sub{font-size:20px;max-width:36em;margin-bottom:36px}.cuerpo{display:grid;gap:40px 64px}.con-demo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.texto{max-width:40em;min-width:0}.texto>*+*{margin-top:16px}.enlaces{display:flex;flex-wrap:wrap;gap:6px 24px}.enlaces a{padding:4px 0}.vivo,.nota{font-size:15px;color:var(--pm-muted)}.vivo:empty{display:none}.nota{margin-top:14px}.veredicto strong{color:var(--pm-bar)}
+.dentro .casa,.dentro #arriba,.dentro #lema,.dentro #hoja>header h1{display:none}[data-pagina]>pm-timeline{display:block;margin-top:32px}[data-pagina]>h1{max-width:16em;margin-bottom:18px}.volver{display:block;margin:0 0 36px}.siguiente{display:inline-block;margin-top:64px;padding:12px 18px;border:1px solid var(--pm-border);border-radius:8px;color:var(--pm-strong);font-weight:600;text-decoration:none}.siguiente:hover{border-color:var(--pm-accent)}
+.sub{font-size:20px;max-width:36em;margin-bottom:36px;text-wrap:pretty}.cuerpo{display:grid;gap:40px 64px}.con-demo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.texto{max-width:40em;min-width:0}.texto>*+*{margin-top:16px}.enlaces{display:flex;flex-wrap:wrap;gap:6px 24px}.enlaces a{padding:4px 0}.vivo,.nota{font-size:15px;color:var(--pm-muted)}.vivo:empty{display:none}.nota{margin-top:14px}.veredicto strong{color:var(--pm-bar)}
 .demo{min-width:0}.llevatelo{margin-top:44px}.llevatelo h2{font-size:26px;margin-bottom:8px}.llevatelo pre{margin:16px 0;max-height:320px;font-size:13px}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin:36px 0 0}dt{font-size:22px;font-weight:600;color:var(--pm-accent)}dd{margin:4px 0 0}
 .historia{list-style:none;margin:36px 0 48px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px}.historia li{border-top:3px solid var(--pm-accent);padding-top:14px}.historia li:first-child{border-color:var(--pm-bad)}.historia h2{font-size:20px;letter-spacing:0;margin-bottom:8px}.historia+div{max-width:860px}.frase{font-size:26px;line-height:1.35;color:var(--pm-strong);max-width:24em;text-wrap:balance;margin-bottom:28px}
 .personas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:48px 64px}.personas li{display:flex;gap:22px}.personas .cara{background:var(--pm-surface)}.personas li>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.personas p{font-size:22px;line-height:1.35;color:var(--pm-strong);margin-bottom:8px;text-wrap:pretty}.personas h2{order:1;font-size:18px;letter-spacing:0}.personas small{order:2;color:var(--pm-muted);font-size:14px}
@@ -72,13 +78,13 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 ::view-transition-group(ficha){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
 @container(max-width:860px){#temas{flex-basis:100%;margin-top:4px}#temas label{width:38px;height:40px}#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}#consultor ol,.ficha-ancha,#linea,.con-demo{grid-template-columns:minmax(0,1fr)}.ficha-ancha pre{display:none}.casa>section{margin-top:56px}#contacto{margin-top:56px}}
 @container(max-width:860px){.ax-cab,.ax-gana,.ax-idioma,.yo-cab,.yo-pasos{grid-template-columns:minmax(0,1fr)}.ax-usos,.ax-empezar,.ax-vueltas{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-empezar li::after{display:none}[data-pagina=autonix]>section{margin-top:56px}}
-@container(max-width:560px){#yo{align-items:stretch;gap:16px;min-height:0}#yo img{width:112px}#yo>div{padding:18px 18px 18px 0}#yo p{font-size:16px;margin-top:4px}.yo-cab img{max-width:270px;margin:0 auto}.yo-cab p{font-size:18px}.yo-pasos{margin-top:40px;gap:10px}.yo-pasos li{padding:16px 18px 20px}.yo-pasos code{min-height:60px;margin-bottom:12px}.ax-cab{gap:28px;margin-bottom:0}.ax-marca{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:26px 16px}.ax-marca pm-logo{width:74px}.ax-cab div p{font-size:18px}.ax-lee{font-size:18px}.ax-gana{gap:10px}.ax-gana li{padding:18px 20px 20px}.ax-gana h3{font-size:21px}.ax-empezar,.ax-vueltas{grid-template-columns:minmax(0,1fr)}.ax-empezar li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.ax-empezar li::before{grid-row:1/3;width:44px;height:50px;margin:0}.ax-vueltas{gap:8px}.ax-vueltas li{padding:14px 18px 16px}.ax-verbos div{grid-template-columns:minmax(0,1fr);padding:12px 16px}.ax-dev pre{font-size:16px}.ax-bajo{margin-top:44px}.ax-lemas{padding:16px}.ax-lemas button{font-size:17px;padding:11px 12px}.ax-usos li{padding:16px}.ax-usos h3{font-size:19px}#pildoras>h2{margin-bottom:8px!important}pm-pildoras>.sub{margin-bottom:16px}.ax-idioma>div{gap:16px}.ax-idioma dt{width:112px;height:128px;font-size:14px}nav{gap:0 11px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}[data-tema=terminal] nav,[data-tema=msdos] nav{column-gap:9px}[data-tema=terminal] nav a,[data-tema=msdos] nav a{font-size:14px;letter-spacing:-.03em}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{display:grid;justify-items:start;margin-top:26px}.metodo .ficha{padding:16px 18px;gap:16px}.metodo pm-logo{width:56px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas small{display:none}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
+@container(max-width:560px){#taller .remate span{display:block}#yo{align-items:stretch;gap:16px;min-height:0}#yo img{width:112px}#yo>div{padding:18px 18px 18px 0}#yo p{font-size:16px;margin-top:4px}.yo-cab img{max-width:270px;margin:0 auto}.yo-cab p{font-size:18px}.yo-pasos{margin-top:40px;gap:10px}.yo-pasos li{padding:16px 18px 20px}.yo-pasos code{min-height:60px;margin-bottom:12px}.ax-cab{gap:28px;margin-bottom:0}.ax-marca{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:26px 16px}.ax-marca pm-logo{width:74px}.ax-cab div p{font-size:18px}.ax-lee{font-size:18px}.ax-gana{gap:10px}.ax-gana li{padding:18px 20px 20px}.ax-gana h3{font-size:21px}.ax-empezar,.ax-vueltas{grid-template-columns:minmax(0,1fr)}.ax-empezar li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.ax-empezar li::before{grid-row:1/3;width:44px;height:50px;margin:0}.ax-vueltas{gap:8px}.ax-vueltas li{padding:14px 18px 16px}.ax-verbos div{grid-template-columns:minmax(0,1fr);padding:12px 16px}.ax-dev pre{font-size:16px}.ax-bajo{margin-top:44px}.ax-lemas{padding:16px}.ax-lemas button{font-size:17px;padding:11px 12px}.ax-usos li{padding:16px}.ax-usos h3{font-size:19px}#inventos>h2{margin-bottom:8px!important}pm-pildoras>.sub{margin-bottom:16px}.ax-idioma>div{gap:16px}.ax-idioma dt{width:112px;height:128px;font-size:14px}nav{gap:0 11px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}[data-tema=terminal] nav,[data-tema=msdos] nav{column-gap:9px}[data-tema=terminal] nav a,[data-tema=msdos] nav a{font-size:14px;letter-spacing:-.03em}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{display:grid;justify-items:start;margin-top:26px}.metodo .ficha{padding:16px 18px;gap:16px}.metodo pm-logo{width:56px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas h3{padding-right:54px}.fichas small{position:absolute;top:17px;right:16px;padding:0;font-size:0}.fichas small b{margin:0;font-size:12px}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
 .credito{font-size:13px;color:var(--pm-muted);margin-top:22px}.credito a{color:inherit;text-decoration:underline}</style></head><body>
 <div id="todo">
 <div id="hoja">
-<header><nav aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="#consultor">Qué hago</a><a href="#donde">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#pildoras">Píldoras</a><a href="/blog">Blog</a><a href="/cv">CV</a>
+<header><nav aria-label="Principal"><a id="nombre" href="/">Pascual Muñoz Galián</a><a href="#consultor">Qué hago</a><a href="#donde">Trabajo</a><a href="#sobre-mi">Sobre mí</a><a href="#inventos">Inventos</a><a href="/blog">Blog</a><a href="/cv">CV</a>
 <fieldset id="temas"><legend>Tema de color</legend><label title="Coral"><input type="radio" name="tema" value="marca" data-tema="marca" aria-label="Coral"></label><label title="Noche"><input type="radio" name="tema" value="noche" data-tema="noche" aria-label="Noche"></label><label title="Rojo y negro"><input type="radio" name="tema" value="rojo" data-tema="rojo" aria-label="Rojo y negro"></label><label title="Terminal"><input type="radio" name="tema" value="terminal" data-tema="terminal" aria-label="Terminal"></label><label title="MS-DOS"><input type="radio" name="tema" value="msdos" data-tema="msdos" aria-label="MS-DOS"></label><label title="Papel"><input type="radio" name="tema" value="papel" data-tema="papel" aria-label="Papel"></label><label title="Día"><input type="radio" name="tema" value="dia" data-tema="dia" aria-label="Día"></label></fieldset></nav>
-<h1>Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.</h1><div id="arriba"><p id="entradilla">Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div></header>
+<h1>IA developer</h1><p id="lema">Veo dónde se atasca un equipo y construyo lo que le falta.</p><div id="arriba"><p id="entradilla">Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué.</p><pm-video></pm-video><pm-enredo></pm-enredo></div></header>
 <main><pm-tablero>
 <div class="casa">
 <section id="consultor" aria-labelledby="t-consultor"><h2 id="t-consultor"></h2><ol></ol><div class="metodo"><article class="ficha" data-ficha="autonix"><pm-logo></pm-logo><div><h3><a class="abre" href="#autonix">autonix</a></h3><p></p></div></article><a class="principal" href="mailto:info@pascualmg.dev?subject=Hablemos">Escríbeme</a></div></section>
@@ -90,7 +96,8 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 
 $ nix run .#dev -- full</pre></article></section>
 <section id="linea" aria-label="Mi camino y de quién he aprendido"><article class="ficha" data-ficha="camino"><h2><a class="abre" href="#camino">Cómo he llegado aquí</a></h2><pm-mapa></pm-mapa></article><article class="ficha" data-ficha="gente"><h2><a class="abre" href="#gente">De quién he aprendido</a></h2><p></p><div class="caras"></div></article><article class="ficha" id="yo" data-ficha="sobre-mi"><img alt="" width="600" height="600" loading="lazy"><div><h2><a class="abre" href="#sobre-mi">Sobre mí</a></h2><p></p></div></article></section>
-<section id="pildoras" aria-labelledby="t-pildoras"><h2 id="t-pildoras">Píldoras</h2><pm-pildoras src="/cv-data/pildoras.json"></pm-pildoras></section>
+<section id="inventos" aria-labelledby="t-inventos"><a id="pildoras"></a><h2 id="t-inventos"><svg class="matraz" viewBox="0 0 48 48" aria-hidden="true"><path class="dentro-m" d="M14.3 30h19.4l4.5 7.6a4 4 0 0 1-3.4 6H13.2a4 4 0 0 1-3.4-6z"/><circle cx="20" cy="37" r="2.4"/><circle cx="28" cy="39" r="1.9"/><circle cx="24.5" cy="34" r="1.6"/><path d="M19 5h10M21.5 5v13L9.8 37.6a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L26.5 18V5"/></svg>Mis inventos</h2><pm-pildoras src="/cv-data/pildoras.json"></pm-pildoras></section>
+<section id="taller" aria-labelledby="t-taller"><h2 id="t-taller"></h2><p class="texto-t"></p><p class="remate"></p><p class="enlaces"><a href="#esta-web">Cómo está hecha</a><a href="#cohete">El framework</a></p></section>
 </div>
 <article data-pagina="autonix" data-nombre="autonix" hidden></article>
 <article data-pagina="trabajo" data-nombre="Dónde estoy" hidden></article>
@@ -105,7 +112,8 @@ $ nix run .#dev -- full</pre></article></section>
   "pascual": {
     "persona": {
       "nombre": "Pascual Muñoz Galián",
-      "titular": "Entro en un equipo, veo dónde se atasca y ordeno cómo trabaja.",
+      "titular": "IA developer",
+      "lema": "Veo dónde se atasca un equipo y construyo lo que le falta.",
       "entradilla": "Llevo más de quince años programando. Lo que más aporto hoy es conseguir que un equipo trabaje mejor, con la IA como herramienta. Tu código se queda donde está; cambia cómo se arranca, cómo se prueba y quién decide qué."
     },
     "aspecto": {
@@ -146,16 +154,9 @@ $ nix run .#dev -- full</pre></article></section>
       ]
     },
     "autonix": {
-      "titular": "La IA trabaja. Tú llevas el mando.",
-      "entrada": "autonix es mi método para que las personas dirijan a varios agentes de IA en un proyecto de software. No te pide cambiar de tecnología. Cambia cómo se pide, cómo se prueba y quién decide.",
-      "lemas": [
-        "La IA hace magia, pero solo si te sabes el conjuro.",
-        "La IA trabaja. Tú llevas el mando.",
-        "La magia la pone la IA. El conjuro lo pones tú.",
-        "Menos magia y más método.",
-        "Que la IA corra, pero por donde tú digas.",
-        "No le reces a la IA. Dirígela."
-      ],
+      "titular": "Hacer las cosas bien costaba meses. Hoy se puede automatizar.",
+      "entrada": "Lo que falta es el método, y autonix es el mío: las personas dirigen a varios agentes de IA en un proyecto de software. No te pide cambiar de tecnología. Cambia cómo se pide, cómo se prueba y quién decide.",
+      "lemas": [],
       "problema": "La IA ya sabe programar. Falta decidir qué haces tú",
       "huecos": [
         [
@@ -237,7 +238,7 @@ $ nix run .#dev -- full</pre></article></section>
       ],
       "dev": [
         "Para developers",
-        "Dejas de copiar y pegar de un chat y pasas a dirigir a varios agentes, con tu editor y tu lenguaje."
+        "DDD, ATDD, la prueba antes que el código: aprenderlo pedía formación y meses, y con prisas era lo primero que se caía. Ahora lo hacen los agentes en cada tarea, y tú los diriges con tu editor y tu lenguaje."
       ],
       "mandos": [
         "Los mismos verbos en todos los proyectos",
@@ -360,17 +361,17 @@ $ nix run .#dev -- full</pre></article></section>
         ]
       ],
       "sigo": [
-        "Soy consultor, y sigo programando",
+        "Soy IA developer",
         "Programo todos los días. Lo que te propongo lo uso yo antes, y cuando algo falla, el método mejora."
       ],
       "video": null
     },
     "sobremi": {
-      "titular": "Consultor que no ha dejado de programar",
-      "corto": "Empecé con un Commodore PC10. Hoy soy consultor, y sigo programando.",
+      "titular": "IA developer",
+      "corto": "Empecé con un Commodore PC10. Hoy soy IA developer.",
       "parrafos": [
-        "Me considero consultor antes que programador. Lo que más me interesa es cómo trabaja un equipo: dónde se atasca y cómo se desatasca.",
-        "Fuera del trabajo también programo, y mucho. Es lo que me mantiene al día, y donde pruebo una idea antes de llevarla a un equipo."
+        "Programo con la IA, y ayudo a que lo haga un equipo entero. Lo que más me interesa es cómo trabaja: dónde se atasca y cómo se desatasca.",
+        "Cuando me falta una herramienta, la hago. Así salieron un framework, una librería para Symfony y un panel para ver todos los servicios de un vistazo. Fuera del trabajo también programo, y ahí pruebo una idea antes de llevarla a un equipo."
       ],
       "pasos": [
         [
@@ -390,6 +391,11 @@ $ nix run .#dev -- full</pre></article></section>
         ]
       ],
       "foto": "/img/pascual.png"
+    },
+    "web": {
+      "titular": "Si piensas que esta web la ha hecho una IA, tienes media razón.",
+      "texto": "La otra media es lo que hay debajo: un framework que escribí en 2023 y que dejé listo para trabajar con la IA. Los componentes son míos, y el método también.",
+      "remate": "La IA puso las manos. El taller ya estaba montado."
     },
     "gente": {
       "titular": "No sería quien soy sin la gente con la que he trabajado.",
@@ -1060,6 +1066,7 @@ class PmMatrix extends HTMLElement {
 customElements.define('pm-matrix', PmMatrix);
 })();
 // <pm-pildoras src="/cv-data/pildoras.json">: fichas pequeñas, las nuevas primero, con filtro por tipo. Añadir una es añadir una entrada al JSON.
+// En la página se llaman «Mis inventos». Cada una lleva su número, como en un cuaderno de laboratorio: el 1 es la más antigua.
 // Entrada: { id, titulo, fecha: 'AAAA-MM-DD' o 'AAAA', tipo, linea, enlaces: [{ texto, url }],
 //            parrafos?, codigo?, fotos?: [{ url, alt, pie }], palabras?: [{ palabra, def }], repo?: 'usuario/repo', me_lo_quedo?, demo? }
 //   demo = { etiqueta, modulo?, atributos?, datos? | ejemplos?: { nombre: datos }, memoria?: clave, incrusta?: true, boton?: 'texto', nota?: 'texto' }
@@ -1103,24 +1110,24 @@ function pagina(p) {
   if (p.repo) { texto.append(v); vivo(v, p.repo); }
   const ls = (p.enlaces || []).filter(e => buena(e.url)); if (ls.length) texto.append(el('p', 'enlaces', ...ls.map(enlace)));
   const cuerpo = el('div', 'cuerpo' + (p.demo ? ' con-demo' : ''), texto); if (p.demo) cuerpo.append(demo(p.demo));
-  f.append(el('p', 'antetitulo', `${p.tipo}, ${cuando(p.fecha)}`), el('h1', '', p.titulo), el('p', 'sub', p.linea), cuerpo, ...(fotos.childNodes.length ? [fotos] : []));
+  f.append(el('p', 'antetitulo', `N.º ${p.n}, ${p.tipo}, ${cuando(p.fecha)}`), el('h1', '', p.titulo), el('p', 'sub', p.linea), cuerpo, ...(fotos.childNodes.length ? [fotos] : []));
   if (p.palabras) { const dl = el('dl'); p.palabras.forEach(w => dl.append(el('div', '', el('dt', '', w.palabra), el('dd', '', w.def)))); f.append(dl); }
   return f;
 }
 class PmPildoras extends HTMLElement {
-  async connectedCallback() { if (this.ya || !this.getAttribute('src')) return; try { const r = await fetch(this.getAttribute('src'), { cache: 'no-cache' }); if (!r.ok) throw Error(r.status); if (!this.ya) this.pildoras = await r.json(); } catch (e) { console.error('pm-pildoras', e); this.replaceChildren(el('p', '', 'Las píldoras no han cargado. Recarga la página.')); } }
-  set pildoras(ps) { this.ya = true; this.ps = (ps || []).filter(p => p.id && p.titulo).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))); this.tipo = ''; this.todas = false;
+  async connectedCallback() { if (this.ya || !this.getAttribute('src')) return; try { const r = await fetch(this.getAttribute('src'), { cache: 'no-cache' }); if (!r.ok) throw Error(r.status); if (!this.ya) this.pildoras = await r.json(); } catch (e) { console.error('pm-pildoras', e); this.replaceChildren(el('p', '', 'Los inventos no han cargado. Recarga la página.')); } }
+  set pildoras(ps) { this.ya = true; this.ps = (ps || []).filter(p => p.id && p.titulo).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha))).map((p, i, t) => ({ ...p, n: t.length - i })); this.tipo = ''; this.todas = false;
     const t = this.closest('pm-tablero'); this.ps.forEach(p => { if (!this.directa(p)) t?.pon(p.id, p.titulo, () => pagina(p)); }); this.pinta(); }
   directa(p) { return !p.parrafos && !p.codigo && !p.demo && !p.palabras && buena(p.enlaces?.[0]?.url); }
   pinta() {
-    const tipos = [...new Set(this.ps.map(p => p.tipo))], g = el('div', 'filtros', ...['', ...tipos].map(t => { const b = boton('', t ? PLURAL[t] || t : 'Todas', () => { this.tipo = t; this.todas = false; this.pinta(); this.querySelector('.filtros [aria-pressed=true]').focus({ preventScroll: true }); }); b.setAttribute('aria-pressed', t === this.tipo); return b; }));
+    const tipos = [...new Set(this.ps.map(p => p.tipo))], g = el('div', 'filtros', ...['', ...tipos].map(t => { const b = boton('', t ? PLURAL[t] || t : 'Todo', () => { this.tipo = t; this.todas = false; this.pinta(); this.querySelector('.filtros [aria-pressed=true]').focus({ preventScroll: true }); }); b.setAttribute('aria-pressed', t === this.tipo); return b; }));
     g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Filtrar por tipo');
     const vale = this.ps.filter(p => !this.tipo || p.tipo === this.tipo), corta = !this.todas && !this.tipo && vale.length > PRIMERAS + 2;
     const ul = el('ul', 'fichas', ...(corta ? vale.slice(0, PRIMERAS) : vale).map(p => { const d = this.directa(p), a = enlace({ texto: p.titulo, url: d ? p.enlaces[0].url : '/' }); if (!d) { a.href = '#' + encodeURIComponent(p.id); a.removeAttribute('target'); }
-      const art = el('article', '', el('h3', '', a), el('p', '', p.linea), el('small', '', `${p.tipo}, ${cuando(p.fecha)}`)), li = el('li', '', art); li.dataset.ficha = p.id; return li; }));
+      const art = el('article', '', el('h3', '', a), el('p', '', p.linea), el('small', '', el('b', '', 'N.º ' + p.n), ` ${p.tipo}, ${cuando(p.fecha)}`)), li = el('li', '', art); li.dataset.ficha = p.id; return li; }));
     const dias = Math.round((new Date().setHours(12, 0, 0, 0) - new Date(this.ps[0]?.fecha + 'T12:00')) / 864e5), ultima = dias === 0 ? 'de hoy' : dias === 1 ? 'de ayer' : 'del ' + new Date(this.ps[0]?.fecha + 'T12:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
-    const ritmo = el('p', 'sub', `Ya son ${this.ps.length}, y la última es ${ultima}.`);
-    this.replaceChildren(ritmo, g, ul, ...(corta ? [boton('todas', `Ver las ${vale.length}`, () => { this.todas = true; this.pinta(); this.querySelectorAll('.fichas a')[PRIMERAS]?.focus(); })] : []));
+    const ritmo = el('p', 'sub', `Casi todo empezó porque me hacía falta. Van ${this.ps.length}, y lo último es ${ultima}.`);
+    this.replaceChildren(ritmo, g, ul, ...(corta ? [boton('todas', `Ver los ${vale.length}`, () => { this.todas = true; this.pinta(); this.querySelectorAll('.fichas a')[PRIMERAS]?.focus(); })] : []));
   }
 }
 customElements.define('pm-pildoras', PmPildoras);
@@ -1154,9 +1161,9 @@ const metodo=x=>{const logo=nodo('pm-logo');logo.setAttribute('fractal','');
  const hero=nodo('div','','ax-hero');esc.replaceWith(hero);hero.append(esc,salto('Para negocio',()=>negocio),salto('Para developers',()=>dev));
  const idioma=nodo('dl','','ax-idioma');(x.palabras||[]).forEach(w=>{const g=nodo('div'),t=nodo('dt');t.append(nodo('span',w.palabra));g.append(t,nodo('dd',w.def));idioma.append(g)});
  const usos=hazLista('ax-usos',x.usos.map(([q,y,t,u])=>{const l=nodo('li'),a=enlace(q,u),h=nodo('h3');a.target='_blank';a.rel='noopener';h.append(a);l.append(h,nodo('p',y),nodo('small',t));return l}));
- const sigo=seccion(x.sigo[0],nodo('p',x.sigo[1]),nodo('p','','enlaces'));sigo.className='ax-sigo';sigo.lastChild.append(enlace('Lo último que he hecho','#pildoras'),enlace('Mi código','https://github.com/pascualmg'),enlace('Cómo he llegado aquí','#camino'));
+ const sigo=seccion(x.sigo[0],nodo('p',x.sigo[1]),nodo('p','','enlaces'));sigo.className='ax-sigo';sigo.lastChild.append(enlace('Lo último que he hecho','#inventos'),enlace('Mi código','https://github.com/pascualmg'),enlace('Cómo he llegado aquí','#camino'));
  return [cab,vid,problema,seccion(x.historia,historia),negocio,dev,seccion(x.idioma,idioma),seccion(x.usado,usos),sigo]};
-function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').textContent=p.nombre||'';$('#hoja>header h1').textContent=p.titular||'';$('#entradilla').textContent=p.entradilla||'';
+function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').textContent=p.nombre||'';$('#hoja>header h1').textContent=p.titular||'';$('#lema').textContent=p.lema||'';$('#entradilla').textContent=p.entradilla||'';
  $('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-timeline').data=d;$('[data-ficha=camino]').hidden=!et.length;
  const c=d.consultor||{};$('#consultor').hidden=$('nav a[href="#consultor"]').hidden=!c.pasos?.length;$('#t-consultor').textContent=c.titular||'';$('#consultor ol').replaceChildren(...(c.pasos||[]).map(s=>{const l=nodo('li');l.append(nodo('h3',s.titulo),nodo('p',s.texto));return l}));$('.metodo p').textContent=c.metodo||'';
  const ax=d.autonix;$('.metodo .ficha').hidden=!ax?.titular;if(ax?.titular)llena('autonix',...metodo(ax));
@@ -1167,6 +1174,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
   llena('trabajo',nodo('p',an,'antetitulo'),nodo('h1',w.titulo),nodo('p',w.donde||'','puesto'),historia(w),fo,de)}
  const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Pascual, con auriculares y gafas de sol pixeladas';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
   llena('sobre-mi',c,hazLista('yo-pasos',yo.pasos.map(([q,k,x])=>{const l=nodo('li'),o=nodo('code',k);o.setAttribute('aria-hidden','true');l.append(o,nodo('h2',q),nodo('p',x));return l})))}
+ const tw=d.web||{};$('#taller').hidden=!tw.titular;$('#t-taller').textContent=tw.titular||'';$('#taller .texto-t').textContent=tw.texto||'';$('#taller .remate').replaceChildren(...(tw.remate||'').split(/(?<=\.) /).flatMap(t=>[nodo('span',t),' ']));
  const g=d.gente||{},per=g.personas||[];$('[data-ficha=gente]').hidden=!per.length;$('[data-ficha=gente] p').textContent=g.titular||'';$('.caras').replaceChildren(...per.slice(0,8).map(cara));
  const ul=nodo('ul','','personas'+(per.length>8?' muchos':''));ul.append(...per.map(w=>{const l=nodo('li'),t=nodo('div'),h=nodo('h2'),gh=w.github&&'https://github.com/'+encodeURIComponent(w.github),u=/^https:\/\//.test(w.enlace||'')?w.enlace:gh;h.append(u?enlace(w.titulo,u):w.titulo);t.append(nodo('p',w.texto),h);if(w.de)t.append(nodo('small',w.de));l.append(cara(w),t);return l}));
  llena('gente',nodo('h1',g.titular),nodo('p',g.entrada,'sub'),ul);

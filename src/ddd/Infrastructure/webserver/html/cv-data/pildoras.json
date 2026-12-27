@@ -17,7 +17,7 @@
   "Vacío":[]}},
  "enlaces":[{"texto":"En el laboratorio","url":"https://pascualmg.github.io/web-components/lab/#pm-tree"}]},
 {"id":"esta-web","titulo":"Esta web","fecha":"2026-12-24","tipo":"producto","linea":"La página que estás leyendo, hecha desde cero con autonix.",
- "parrafos":["Yo decido y la IA construye. La primera portada pasó del borrador a estar publicada en poco más de una hora."],"repo":"pascualmg/cohete","enlaces":[{"texto":"El código","url":"https://github.com/pascualmg/cohete"}]},
+ "parrafos":["Yo decido y la IA construye. La primera portada pasó del borrador a estar publicada en poco más de una hora.","Corre sobre Cohete, mi framework de PHP, y está hecha con mis propios componentes, sin compilar nada."],"repo":"pascualmg/cohete","enlaces":[{"texto":"El código","url":"https://github.com/pascualmg/cohete"}]},
 {"id":"idioma","titulo":"Un idioma común","fecha":"2026-12-24","tipo":"idea","linea":"Cuatro palabras que usan igual quien programa, quien no, y la IA.",
  "parrafos":["Media reunión se va en averiguar si todos hablan de lo mismo. Estas cuatro palabras significan lo mismo para todos."],
  "palabras":[{"palabra":"Autonixificar","def":"Dejar un proyecto listo para que cualquiera, persona o IA, lo arranque, lo pruebe y lo entienda. «¿Ese ya está autonixificado?»"},{"palabra":"Burbuja","def":"El proyecto con todo lo que necesita, sin tocar producción. «Rómpelo tranquilo, que estás en la burbuja.»"},{"palabra":"Arnés","def":"Lo que deja trabajar a la IA sin que se caiga nadie. «Primero el arnés.»"},{"palabra":"El mando","def":"Lo que no se delega. «La IA propone, pero el mando lo tienes tú.»"}]},
