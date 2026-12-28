@@ -51,6 +51,8 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 /* sobre esta web */
 #taller{position:relative;isolation:isolate;padding:clamp(28px,5cqi,64px);border-radius:22px;background:var(--pm-hondo);border:1px solid var(--pm-border)}#taller::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:var(--pm-border);opacity:.6;mask:var(--panal) 100% 0/48.5px 84px,radial-gradient(70% 130% at 100% 0,#000,transparent 75%);mask-composite:intersect}
 #taller h2{max-width:17em;margin-bottom:20px}#taller p{font-size:clamp(18px,1.7cqi,20px);max-width:36em}#taller .remate{margin-top:26px;font-size:clamp(23px,3cqi,34px);line-height:1.25;letter-spacing:-.01em;font-weight:600;color:var(--pm-bar);text-wrap:balance}#taller .enlaces{margin-top:22px;font-size:17px}
+/* mis reflexiones: sin caja, para no competir con lo de arriba */
+#reflexiones{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:22px 48px;align-items:start}#reflexiones>h2{margin:0;font-size:22px;line-height:1.6;letter-spacing:0}
 /* sobre mí */
 #yo{grid-column:1/-1;display:flex;align-items:center;gap:30px;padding:0;overflow:hidden;min-height:210px}#yo img{flex:none;width:260px;height:auto;align-self:stretch;object-fit:cover}#yo>div{padding:26px 28px 26px 0}#yo p{font-size:19px;max-width:30em}
 .yo-cab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 64px;align-items:center}.yo-cab img{display:block;width:100%;max-width:440px;height:auto;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%)}.yo-cab h1{font-size:clamp(36px,5cqi,62px);margin-bottom:24px}.yo-cab p{font-size:20px;max-width:32em}.yo-cab p+p{margin-top:14px}
@@ -76,7 +78,7 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 .personas.muchos{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:28px 32px}.muchos .cara{width:52px;height:52px;font-size:20px}.muchos li{gap:14px}.muchos p{font-size:17px}
 #contacto{margin-top:88px;scroll-margin-top:24px}#contacto h2{margin-bottom:12px}.pulsa{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.pulsa a{padding:12px 20px;border-radius:8px;border:1px solid var(--pm-border);color:var(--pm-strong);text-decoration:none;font-weight:600}.pulsa a:hover{border-color:var(--pm-accent)}.pulsa .principal{background:var(--pm-bar);border-color:var(--pm-bar);color:var(--pm-tinta)}
 ::view-transition-group(ficha){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
-@container(max-width:860px){#temas{flex-basis:100%;margin-top:4px}#temas label{width:38px;height:40px}#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}#consultor ol,.ficha-ancha,#linea,.con-demo{grid-template-columns:minmax(0,1fr)}.ficha-ancha pre{display:none}.casa>section{margin-top:56px}#contacto{margin-top:56px}}
+@container(max-width:860px){#temas{flex-basis:100%;margin-top:4px}#temas label{width:38px;height:40px}#arriba{grid-template:"t" "d" "v"/minmax(0,1fr)}#consultor ol,.ficha-ancha,#linea,.con-demo,#reflexiones{grid-template-columns:minmax(0,1fr)}.ficha-ancha pre{display:none}.casa>section{margin-top:56px}#contacto{margin-top:56px}}
 @container(max-width:860px){.ax-cab,.ax-gana,.ax-idioma,.yo-cab,.yo-pasos{grid-template-columns:minmax(0,1fr)}.ax-usos,.ax-empezar,.ax-vueltas{grid-template-columns:repeat(2,minmax(0,1fr))}.ax-empezar li::after{display:none}[data-pagina=autonix]>section{margin-top:56px}}
 @container(max-width:560px){#taller .remate span{display:block}#yo{align-items:stretch;gap:16px;min-height:0}#yo img{width:112px}#yo>div{padding:18px 18px 18px 0}#yo p{font-size:16px;margin-top:4px}.yo-cab img{max-width:270px;margin:0 auto}.yo-cab p{font-size:18px}.yo-pasos{margin-top:40px;gap:10px}.yo-pasos li{padding:16px 18px 20px}.yo-pasos code{min-height:60px;margin-bottom:12px}.ax-cab{gap:28px;margin-bottom:0}.ax-marca{grid-template-columns:auto auto;justify-content:center;align-items:center;gap:18px;padding:26px 16px}.ax-marca pm-logo{width:74px}.ax-cab div p{font-size:18px}.ax-lee{font-size:18px}.ax-gana{gap:10px}.ax-gana li{padding:18px 20px 20px}.ax-gana h3{font-size:21px}.ax-empezar,.ax-vueltas{grid-template-columns:minmax(0,1fr)}.ax-empezar li{display:grid;grid-template-columns:44px 1fr;column-gap:16px}.ax-empezar li::before{grid-row:1/3;width:44px;height:50px;margin:0}.ax-vueltas{gap:8px}.ax-vueltas li{padding:14px 18px 16px}.ax-verbos div{grid-template-columns:minmax(0,1fr);padding:12px 16px}.ax-dev pre{font-size:16px}.ax-bajo{margin-top:44px}.ax-lemas{padding:16px}.ax-lemas button{font-size:17px;padding:11px 12px}.ax-usos li{padding:16px}.ax-usos h3{font-size:19px}#inventos>h2{margin-bottom:8px!important}pm-pildoras>.sub{margin-bottom:16px}.ax-idioma>div{gap:16px}.ax-idioma dt{width:112px;height:128px;font-size:14px}nav{gap:0 11px;margin-bottom:18px}nav a{padding:8px 0;font-size:15px}[data-tema=terminal] nav,[data-tema=msdos] nav{column-gap:9px}[data-tema=terminal] nav a,[data-tema=msdos] nav a{font-size:14px;letter-spacing:-.03em}#nombre{flex-basis:100%}#entradilla{font-size:18px}#consultor{padding:26px 22px}#consultor h2{margin-bottom:24px}#consultor ol{gap:20px}#consultor li{padding-top:12px}#consultor li h3{font-size:21px;margin-bottom:4px}.metodo{display:grid;justify-items:start;margin-top:26px}.metodo .ficha{padding:16px 18px;gap:16px}.metodo pm-logo{width:56px}.ficha-ancha,.ficha{padding:20px 22px}.ficha h2,.ficha-ancha h2{font-size:25px}.ficha-ancha h2{padding:0;margin-bottom:8px}.ficha-ancha p:last-child{font-size:17px}.ficha pm-mapa{margin-top:12px}[data-ficha=gente] p{display:none}.fichas{gap:8px}.fichas article{padding:13px 16px;gap:2px}.fichas p{font-size:15px}.fichas h3{padding-right:54px}.fichas small{position:absolute;top:17px;right:16px;padding:0;font-size:0}.fichas small b{margin:0;font-size:12px}pre{font-size:12px;padding:16px}.sub{font-size:18px;margin-bottom:26px}.filtros{flex-wrap:nowrap;overflow-x:auto;margin:0 -20px 14px;padding:4px 20px;scrollbar-width:none}.filtros button{flex:none;padding:9px 12px;font-size:15px}.casa>section{margin-top:40px}#linea{gap:12px}.casa>section>h2{margin-bottom:16px}#contacto{margin-top:44px}.pulsa a{padding:10px 14px;font-size:15px}.caras{margin-top:14px}.caras .cara{width:52px;height:52px}}
 .credito{font-size:13px;color:var(--pm-muted);margin-top:22px}.credito a{color:inherit;text-decoration:underline}</style></head><body>
@@ -98,6 +100,7 @@ $ nix run .#dev -- full</pre></article></section>
 <section id="linea" aria-label="Mi camino y de quién he aprendido"><article class="ficha" data-ficha="camino"><h2><a class="abre" href="#camino">Cómo he llegado aquí</a></h2><pm-mapa></pm-mapa></article><article class="ficha" data-ficha="gente"><h2><a class="abre" href="#gente">De quién he aprendido</a></h2><p></p><div class="caras"></div></article><article class="ficha" id="yo" data-ficha="sobre-mi"><img alt="" width="600" height="600" loading="lazy"><div><h2><a class="abre" href="#sobre-mi">Sobre mí</a></h2><p></p></div></article></section>
 <section id="inventos" aria-labelledby="t-inventos"><a id="pildoras"></a><h2 id="t-inventos"><svg class="matraz" viewBox="0 0 48 48" aria-hidden="true"><path class="dentro-m" d="M14.3 30h19.4l4.5 7.6a4 4 0 0 1-3.4 6H13.2a4 4 0 0 1-3.4-6z"/><circle cx="20" cy="37" r="2.4"/><circle cx="28" cy="39" r="1.9"/><circle cx="24.5" cy="34" r="1.6"/><path d="M19 5h10M21.5 5v13L9.8 37.6a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L26.5 18V5"/></svg>Mis inventos</h2><pm-pildoras src="/cv-data/pildoras.json"></pm-pildoras></section>
 <section id="taller" aria-labelledby="t-taller"><h2 id="t-taller"></h2><p class="texto-t"></p><p class="remate"></p><p class="enlaces"><a href="#esta-web">Cómo está hecha</a><a href="#cohete">El framework</a></p></section>
+<section id="reflexiones" aria-labelledby="t-reflexiones" hidden><h2 id="t-reflexiones">Mis reflexiones</h2><pm-reflexiones></pm-reflexiones></section>
 </div>
 <article data-pagina="autonix" data-nombre="autonix" hidden></article>
 <article data-pagina="trabajo" data-nombre="Dónde estoy" hidden></article>
@@ -397,6 +400,12 @@ $ nix run .#dev -- full</pre></article></section>
       "texto": "La otra media es lo que hay debajo: un framework que escribí en 2023 y que dejé listo para trabajar con la IA. Los componentes son míos, y el método también.",
       "remate": "La IA puso las manos. El taller ya estaba montado."
     },
+    "reflexiones": [
+      {
+        "texto": "Con IA las cosas se hacen rápido. Pero se hacen bien: con DDD y buenos patrones, para que cualquier persona, en cualquier momento y por cualquier punto, pueda entender todo el código. Y depurarlo.",
+        "fecha": "2026-12-28"
+      }
+    ],
     "gente": {
       "titular": "No sería quien soy sin la gente con la que he trabajado.",
       "entrada": "Casi todo lo que sé lo he aprendido al lado de alguien. Estas son algunas de esas personas.",
@@ -1132,6 +1141,35 @@ class PmPildoras extends HTMLElement {
 }
 customElements.define('pm-pildoras', PmPildoras);
 })();
+// <pm-reflexiones>: frases sueltas, sin caja ni carrusel. La primera, en grande; las demás, debajo y unidas por un hilo.
+// .frases = [{ texto, fecha?: 'AAAA-MM-DD' }], en el orden en que se quieren ver. Con muchas salen las primeras y un botón para el resto.
+// Sin frases no se ve nada. El texto entra como texto, nunca como HTML.
+(() => {
+const PRIMERAS = 4;
+const css = `:host{display:block;font:400 18px/1.5 var(--pm-font,system-ui,sans-serif);color:var(--pm-text,#c9c7d1)}:host([hidden]){display:none}*{box-sizing:border-box}
+ul{list-style:none;margin:0;padding:0}li{position:relative;padding:0 0 30px 36px}li:last-child{padding-bottom:0}
+li::before{content:"";position:absolute;left:0;top:.36em;width:14px;height:16px;background:var(--pm-border,#403c4d);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+li:not(:last-child)::after{content:"";position:absolute;left:6.5px;top:calc(.36em + 22px);bottom:calc(6px - .36em);width:1px;background:var(--pm-border,#403c4d)}
+p{margin:0;max-width:38em;overflow-wrap:anywhere;text-wrap:pretty}time{display:block;margin-top:8px;font-size:14px;color:var(--pm-muted,#9a96a8)}
+li:first-child::before{top:.55em;background:var(--pm-accent,#7cb0ea)}li:first-child::after{top:calc(.55em + 22px)}li:first-child p{max-width:30em;font-size:clamp(20px,2cqi,25px);line-height:1.42;color:var(--pm-strong,#f5f3fa)}
+button{margin:26px 0 0 36px;padding:10px 16px;border-radius:8px;border:1px solid var(--pm-border,#403c4d);background:none;color:var(--pm-strong,#f5f3fa);font:600 16px/1.2 var(--pm-font,system-ui,sans-serif);cursor:pointer}button:hover{border-color:var(--pm-accent,#7cb0ea)}
+:focus-visible{outline:2px solid var(--pm-accent,#7cb0ea);outline-offset:4px;border-radius:3px}`;
+const el = (t, x) => { const n = document.createElement(t); if (x) n.textContent = x; return n; };
+class PmReflexiones extends HTMLElement {
+  constructor() { super(); this.attachShadow({ mode: 'open' }); }
+  set frases(v) { this.lista = (Array.isArray(v) ? v : []).filter(f => f?.texto); this.pinta(this.lista.length <= PRIMERAS + 1); }
+  pinta(todas) {
+    this.hidden = !this.lista.length; if (this.hidden) return this.shadowRoot.replaceChildren();
+    const ul = el('ul'); ul.setAttribute('role', 'list'); // Sin viñetas, Safari deja de decir que es una lista.
+    ul.append(...(todas ? this.lista : this.lista.slice(0, PRIMERAS)).map(f => { const li = el('li'), dia = new Date(f.fecha + 'T12:00'); li.append(el('p', f.texto));
+      if (!isNaN(dia)) { const t = el('time', dia.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })); t.dateTime = f.fecha; li.append(t); } return li; }));
+    this.shadowRoot.replaceChildren(el('style', css), ul); if (todas) return;
+    const b = el('button', `Ver las ${this.lista.length}`); b.type = 'button'; this.shadowRoot.append(b);
+    b.onclick = () => { this.pinta(true); const p = this.shadowRoot.querySelectorAll('p')[PRIMERAS]; p.tabIndex = -1; p.focus({ preventScroll: true }); };
+  }
+}
+customElements.define('pm-reflexiones', PmReflexiones);
+})();
 </script>
 <script>
 const $=s=>document.querySelector(s), P=JSON.parse($('#perfiles').textContent), raiz=document.documentElement;
@@ -1175,6 +1213,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
  const yo=d.sobremi;$('#yo').hidden=$('nav a[href="#sobre-mi"]').hidden=!yo?.titular;if(yo?.titular){$('#yo img').src=yo.foto;$('#yo p').textContent=yo.corto;const c=nodo('div','','yo-cab'),i=nodo('img'),t=nodo('div');i.src=yo.foto;i.alt='Retrato de Pascual';i.width=i.height=600;t.append(nodo('h1',yo.titular),...yo.parrafos.map(x=>nodo('p',x)));c.append(i,t);
   llena('sobre-mi',c,hazLista('yo-pasos',yo.pasos.map(([q,k,x])=>{const l=nodo('li'),o=nodo('code',k);o.setAttribute('aria-hidden','true');l.append(o,nodo('h2',q),nodo('p',x));return l})))}
  const tw=d.web||{};$('#taller').hidden=!tw.titular;$('#t-taller').textContent=tw.titular||'';$('#taller .texto-t').textContent=tw.texto||'';$('#taller .remate').replaceChildren(...(tw.remate||'').split(/(?<=\.) /).flatMap(t=>[nodo('span',t),' ']));
+ const rf=d.reflexiones||[];$('#reflexiones').hidden=!rf.length;$('pm-reflexiones').frases=rf;
  const g=d.gente||{},per=g.personas||[];$('[data-ficha=gente]').hidden=!per.length;$('[data-ficha=gente] p').textContent=g.titular||'';$('.caras').replaceChildren(...per.slice(0,8).map(cara));
  const ul=nodo('ul','','personas'+(per.length>8?' muchos':''));ul.append(...per.map(w=>{const l=nodo('li'),t=nodo('div'),h=nodo('h2'),gh=w.github&&'https://github.com/'+encodeURIComponent(w.github),u=/^https:\/\//.test(w.enlace||'')?w.enlace:gh;h.append(u?enlace(w.titulo,u):w.titulo);t.append(nodo('p',w.texto),h);if(w.de)t.append(nodo('small',w.de));l.append(cara(w),t);return l}));
  llena('gente',nodo('h1',g.titular),nodo('p',g.entrada,'sub'),ul);
