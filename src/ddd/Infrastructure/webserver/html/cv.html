@@ -94,7 +94,7 @@
     @media print {
       :root { --text: #2b3a3c; --strong: #08262b; --muted: #56696b; --border: #b9cccd; --accent: #1d6a72; --bar: #b8382b; }
       html, body { background: #fff; }
-      body { font-size: 7.7pt; line-height: 1.33; }
+      body { font-size: 8.2pt; line-height: 1.33; }
       nav, .pulsa { display: none; }
       [hidden] { display: block !important; content-visibility: visible !important; }
       a { text-decoration: none; }
@@ -110,13 +110,13 @@
       section { margin-top: 3.5mm; }
       h2 { font-size: 10.5pt; line-height: 1.2; color: var(--accent); break-after: avoid; margin-bottom: 1.2mm; }
       .job + .job { margin-top: 2.8mm; }
-      .job h3 { font-size: 9pt; line-height: 1.25; break-after: avoid; break-inside: avoid; }
+      .job h3 { font-size: 9.5pt; line-height: 1.25; break-after: avoid; break-inside: avoid; }
       .job h3 span { display: block; }
-      .donde { font-size: 7.7pt; font-weight: 600; color: var(--bar); }
+      .donde { font-size: 8.2pt; font-weight: 600; color: var(--bar); }
       .job h3 .fechas { display: inline; font-weight: 400; color: var(--muted); }
-      .resto { font-size: 7.7pt; font-weight: 400; color: var(--text); }
+      .resto { font-size: 8.2pt; font-weight: 400; color: var(--text); }
       .project { margin-top: 1.4mm; break-inside: avoid; }
-      .project h4 { font-size: 7.9pt; line-height: 1.3; break-after: avoid; }
+      .project h4 { font-size: 8.4pt; line-height: 1.3; break-after: avoid; }
       .rol { color: var(--muted); }
       .project li, #soft-skills li { position: relative; padding-left: 2.6mm; break-inside: avoid; }
       .project li::before, #soft-skills li::before { content: "•"; position: absolute; left: 0; color: var(--accent); }
@@ -132,7 +132,7 @@
 <body>
   <div id="hoja">
     <header>
-      <nav aria-label="Principal"><a href="/">Pascual Muñoz Galián</a><a href="/#consultor">Qué hago</a><a href="/#donde">Trabajo</a><a href="/#sobre-mi">Sobre mí</a><a href="/#inventos">Inventos</a><a href="/blog">Blog</a></nav>
+      <nav aria-label="Principal"><a href="/">Pascual Muñoz Galián</a><a href="/#consultor">Qué hago</a><a href="/#donde">Trabajo</a><a href="/#sobre-mi">Sobre mí</a><a href="/#proyectos">Proyectos</a><a href="/#inventos">Inventos</a><a href="/blog">Blog</a></nav>
       <h1 id="name"></h1>
       <p id="title"></p>
       <div id="contact"></div>
@@ -207,7 +207,7 @@
       const [contact, skills, timeline] = await Promise.all([
         fetch("/html/cv-data/contact.json?v=2026122501").then(r => r.json()),
         fetch("/html/cv-data/skills.json?v=2026122501").then(r => r.json()),
-        fetch("/html/cv-data/timeline.json?v=2026122501").then(r => r.json()),
+        fetch("/html/cv-data/timeline.json?v=2026122901").then(r => r.json()),
       ]);
       document.title = `${contact.name} — CV`;
       $("name").textContent = contact.name;
