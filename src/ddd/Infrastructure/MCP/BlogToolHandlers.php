@@ -14,6 +14,7 @@ use pascualmg\cohete\ddd\Application\Post\PublishOrgPostCommandHandler;
 use pascualmg\cohete\ddd\Domain\Entity\AuthorRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Comment\Comment;
 use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Cadena;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use pascualmg\cohete\ddd\Domain\Entity\CommentRepository;
@@ -144,6 +145,12 @@ class BlogToolHandlers
             $existingAuthor = await($this->authorRepository->findByName(AuthorName::from($authorName)));
             if ($existingAuthor !== null) {
                 return ['error' => "Author '$authorName' already claimed. Provide author_key to publish as this author."];
+            }
+            // Antes de reclamar el nombre: si no, se quedaria cogido y sin clave que entregar.
+            try {
+                Cadena::validar($orgContent);
+            } catch (\InvalidArgumentException $e) {
+                return ['error' => $e->getMessage()];
             }
             [$newAuthor, $plainKey] = Author::register($authorName);
             await($this->authorRepository->save($newAuthor));
