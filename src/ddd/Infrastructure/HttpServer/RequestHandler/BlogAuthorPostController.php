@@ -101,6 +101,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         $commentsHtml = $this->renderComments($comments);
         $commentCount = count($comments);
         $pieCadena = CadenaHtml::pie($eslabones, $post, $lang);
+        $arboles = TasktreeHtml::guion($body, $lang);
         $cuentaAtras = AutodestruccionHtml::cuentaAtras($post, $lang);
         $robots = $cuentaAtras === '' ? '' : '<meta name="robots" content="noindex, noarchive">';
         if ($cuentaAtras !== '') {
@@ -293,6 +294,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         <div class="content">
             {$body}
         </div>
+        {$arboles}
         {$pieCadena}
         <pm-share class="share-box" url="{$url}" text="{$title}"></pm-share>
         <div class="author-actions" id="author-actions" data-post-id="{$postId}" data-author="{$author}">
