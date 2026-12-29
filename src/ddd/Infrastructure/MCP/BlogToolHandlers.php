@@ -207,6 +207,7 @@ class BlogToolHandlers
         // Editar no cambia la URL: #+SLUG del orgSource o, si no, el slug que ya tiene el post.
         $slug = \pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler\UpdatePostController::slugDe(['orgSource' => $orgSource])
             ?? (string)$existingPost->slug;
+        $orgSource ??= $existingPost->autodestruccion()?->comoLinea();
         $post = Post::fromPrimitives($id, $headline, $articleBody, $author, $datePublished, $orgSource, $slug);
         $updated = await($this->postRepository->update($post));
 

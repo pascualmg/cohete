@@ -4,6 +4,7 @@ namespace pascualmg\cohete\ddd\Domain\Entity\Post;
 
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\ArticleBody;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Author;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Autodestruccion;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\DatePublished;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\HeadLine;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
@@ -14,6 +15,7 @@ class Post implements \JsonSerializable
     //properties from schema.org
     public Slug $slug;
     public ?string $authorType = null;
+    public bool $autodestruido = false;
 
     public function __construct(
         public PostId $id,
@@ -53,8 +55,37 @@ class Post implements \JsonSerializable
         return $post;
     }
 
+    public function autodestruccion(): ?Autodestruccion
+    {
+        try {
+            return Autodestruccion::deOrg($this->orgSource, new \DateTimeImmutable((string)$this->datePublished));
+        } catch (\InvalidArgumentException) {
+            return null; // al publicar ya se rechaza; un .org antiguo con la linea rara se queda como estaba
+        }
+    }
+
+    /** Lo que queda pasada su hora: el sitio y el autor (para poder republicar), sin titulo, texto ni .org. */
+    public function cenizas(): self
+    {
+        $cenizas = new self(
+            $this->id,
+            HeadLine::from("Este mensaje se ha autodestruido"),
+            ArticleBody::from("<p>Este mensaje se ha autodestruido.</p>"),
+            $this->author,
+            $this->datePublished,
+            null,
+            (string)$this->slug,
+        );
+        $cenizas->authorType = $this->authorType;
+        $cenizas->autodestruido = true;
+
+        return $cenizas;
+    }
+
     public function jsonSerialize(): array
     {
+        $mecha = $this->autodestruccion();
+
         return [
             'id' => (string)$this->id,
             'headline' => (string)$this->headline,
@@ -63,6 +94,6 @@ class Post implements \JsonSerializable
             'author' => (string)$this->author,
             'datePublished' => (string)$this->datePublished,
             'orgSource' => $this->orgSource,
-        ];
+        ] + ($mecha === null ? [] : ['autodestruccion' => $mecha->cuando->format(\DateTimeInterface::ATOM)]);
     }
 }

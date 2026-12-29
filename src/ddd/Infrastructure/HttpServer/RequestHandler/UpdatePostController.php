@@ -9,6 +9,7 @@ use pascualmg\cohete\ddd\Domain\Entity\Author\Author;
 use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorName;
 use pascualmg\cohete\ddd\Domain\Entity\AuthorRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Autodestruccion;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Cohete\HttpServer\JsonResponse;
@@ -56,13 +57,19 @@ class UpdatePostController implements HttpRequestHandler
                 $slug = self::slugDe($payload) ?? (string) $post->slug;
 
                 return $this->authorRepository->findByName(AuthorName::from($authorName))->then(
-                    function (?Author $author) use ($payload, $postId, $bearerToken, $authorName, $slug): ResponseInterface {
+                    function (?Author $author) use ($payload, $postId, $bearerToken, $authorName, $slug, $post): ResponseInterface {
                         if ($author === null || !$author->verifyKey($bearerToken)) {
                             return JsonResponse::create(403, ['error' => "Invalid token for author '$authorName'"]);
                         }
 
                         // datePublished lo pone SIEMPRE el servidor al editar,
                         // igual que al crear. Asi la lista refleja la ultima edicion.
+                        try {
+                            Autodestruccion::deOrg($payload['orgSource'] ?? null, new \DateTimeImmutable());
+                        } catch (\InvalidArgumentException $e) {
+                            return JsonResponse::create(400, ['error' => $e->getMessage()]);
+                        }
+
                         $datePublished = (new \DateTimeImmutable())->format(\DateTimeInterface::ATOM);
 
                         ($this->updatePostCommandHandler)(
@@ -72,7 +79,7 @@ class UpdatePostController implements HttpRequestHandler
                                 $payload['articleBody'],
                                 $payload['author'] ?? $authorName,
                                 $datePublished,
-                                $payload['orgSource'] ?? null,
+                                $payload['orgSource'] ?? $post->autodestruccion()?->comoLinea(),
                                 $slug,
                             )
                         );

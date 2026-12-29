@@ -32,6 +32,8 @@ class RssFeedController implements HttpRequestHandler
 
         return ($this->findAllPosts)(new FindAllPostsQuery())->then(
             function (array $posts) use ($baseUrl): ResponseInterface {
+                // Los que se autodestruyen no van al RSS: los lectores guardan copia y ahi no llegamos.
+                $posts = array_values(array_filter($posts, static fn (Post $p): bool => $p->autodestruccion() === null));
                 $items = array_slice($posts, 0, self::MAX_ITEMS);
                 $xml = $this->buildRss($items, $baseUrl);
 

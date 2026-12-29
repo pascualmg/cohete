@@ -39,6 +39,9 @@ class BlogAuthorPostController implements HttpRequestHandler
                         "<!DOCTYPE html><html lang=\"{$lang}\"><body><h1>{$notFound}</h1><p><a href=\"/blog\">{$back}</a></p></body></html>"
                     );
                 }
+                if ($post->autodestruido) {
+                    return AutodestruccionHtml::cenizas($lang);
+                }
                 return $this->commentRepository->findByPostId($post->id)->then(
                     fn (array $comments) => $this->renderHtml($post, $comments, $request, $authorParam, $lang),
                     fn () => $this->renderHtml($post, [], $request, $authorParam, $lang)
@@ -89,6 +92,12 @@ class BlogAuthorPostController implements HttpRequestHandler
         $typeBadgeHtml = $authorType ? "<span class=\"type-badge\" data-type=\"{$authorType}\">{$authorType}</span>" : '';
         $commentsHtml = $this->renderComments($comments);
         $commentCount = count($comments);
+        $cuentaAtras = AutodestruccionHtml::cuentaAtras($post, $lang);
+        $robots = $cuentaAtras === '' ? '' : '<meta name="robots" content="noindex, noarchive">';
+        if ($cuentaAtras !== '') {
+            // La vista previa de un chat se queda guardada: que no lleve el texto.
+            $description = $lang === 'en' ? 'This message will self-destruct.' : 'Este mensaje se autodestruirá.';
+        }
 
         $html = <<<HTML
 <!DOCTYPE html>
@@ -97,6 +106,7 @@ class BlogAuthorPostController implements HttpRequestHandler
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{$title}</title>
+    {$robots}
     <meta name="description" content="{$description}">
     <meta name="author" content="{$author}">
     <meta property="og:type" content="article">
@@ -270,6 +280,7 @@ class BlogAuthorPostController implements HttpRequestHandler
             </div>
             <pm-reader for="article .content" headings="h1, h2"></pm-reader>
         </header>
+        {$cuentaAtras}
         <div class="content">
             {$body}
         </div>

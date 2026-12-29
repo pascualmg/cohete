@@ -53,7 +53,7 @@ class UploadOrgController implements HttpRequestHandler
             ]),
             fn (\Throwable $e): ResponseInterface => match (true) {
                 $e instanceof InvalidBearerException => JsonResponse::create(403, ['error' => $e->getMessage()]),
-                $e instanceof MissingSlugException => JsonResponse::create(400, ['error' => $e->getMessage()]),
+                $e instanceof MissingSlugException, $e instanceof \InvalidArgumentException => JsonResponse::create(400, ['error' => $e->getMessage()]),
                 default => JsonResponse::withError($e),
             },
         );

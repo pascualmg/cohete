@@ -30,6 +30,7 @@ use pascualmg\cohete\ddd\Infrastructure\Repository\Author\ObservableMysqlAuthorR
 use pascualmg\cohete\ddd\Infrastructure\Repository\Comment\ObservableMysqlCommentRepository;
 use pascualmg\cohete\ddd\Infrastructure\Repository\Chat\ObservableMysqlChatMessageRepository;
 use pascualmg\cohete\ddd\Infrastructure\Repository\Post\ObservableMysqlPostRepository;
+use pascualmg\cohete\ddd\Infrastructure\Repository\Post\PostRepositoryConAutodestruccion;
 use pascualmg\cohete\ddd\Infrastructure\Service\InMemoryRateLimiter;
 use Monolog\Handler\StreamHandler;
 use Monolog\Logger;
@@ -56,7 +57,7 @@ return [
         "{$_ENV['MYSQL_USER']}:{$_ENV['MYSQL_PASSWORD']}@{$_ENV['MYSQL_HOST']}:{$_ENV['MYSQL_PORT']}/{$_ENV['MYSQL_DATABASE']}",
     ),
 
-    PostRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlPostRepository::class),
+    PostRepository::class => static fn (ContainerInterface $c) => new PostRepositoryConAutodestruccion($c->get(ObservableMysqlPostRepository::class)),
     AuthorRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlAuthorRepository::class),
     CommentRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlCommentRepository::class),
     ChatMessageRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlChatMessageRepository::class),
