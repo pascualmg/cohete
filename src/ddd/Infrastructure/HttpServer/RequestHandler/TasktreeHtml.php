@@ -34,7 +34,7 @@ HTML;
 <script type="module">
 const en = __EN__;
 const bloques = [...document.querySelectorAll('.content pre.tasktree')];
-await import('https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.13.0/src/pm-hilo.js');
+await import('https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.14.0/src/pm-hilo.js');
 bloques.forEach((pre, i) => {
     const pon = (etiqueta, atributos = {}, texto = '') => {
         const n = document.createElement(etiqueta);
