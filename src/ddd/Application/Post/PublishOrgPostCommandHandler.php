@@ -9,6 +9,8 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Autodestruccion;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Cadena;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Vistas;
+use pascualmg\cohete\ddd\Domain\Entity\PostsConVistas;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use pascualmg\cohete\ddd\Domain\Service\AuthorAuthenticator;
 use pascualmg\cohete\ddd\Domain\Service\PostCreator;
@@ -38,6 +40,7 @@ readonly class PublishOrgPostCommandHandler
         private PostRepository $postRepository,
         private PostCreator $postCreator,
         private PostUpdater $postUpdater,
+        private PostsConVistas $vistas,
     ) {
     }
 
@@ -82,6 +85,7 @@ readonly class PublishOrgPostCommandHandler
         // Una linea de autodestruccion mal escrita no se publica: seria creer que se borra y que no se borre.
         Autodestruccion::deOrg($orgContent, new \DateTimeImmutable());
         Cadena::validar($orgContent);
+        Vistas::deOrg($orgContent);
 
         return [
             'authorName' => (string) $author->name,
@@ -106,6 +110,9 @@ readonly class PublishOrgPostCommandHandler
         if ($existing !== null) {
             $postId = (string) $existing->id;
             ($this->postUpdater)($postId, $draft['headline'], $draft['html'], $draft['authorName'], $datePublished, $draft['orgSource'], $draft['slugRaw']);
+            if ($existing->autodestruido) {
+                $this->vistas->reponerVistas($existing->id);
+            }
 
             return new PublishOrgPostResult(false, $postId, $draft['headline'], $draft['authorName'], $datePublished, (string) $existing->slug);
         }

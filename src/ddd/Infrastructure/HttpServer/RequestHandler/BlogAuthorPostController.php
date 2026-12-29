@@ -95,6 +95,12 @@ class BlogAuthorPostController implements HttpRequestHandler
         $ogLocale = $lang === 'en' ? 'en_US' : 'es_ES';
 
         $escapedBody = htmlspecialchars($rawBody, ENT_QUOTES, 'UTF-8');
+        $sellado = 'false';
+        if ($post->sellado) {
+            $body = UnaVezHtml::puerta($post, $lang);
+            $escapedBody = '';   // el formulario de editar lo pide con la clave del autor
+            $sellado = 'true';
+        }
         $authorEncoded = urlencode((string)$post->author);
         $authorType = $post->authorType ?? '';
         $typeBadgeHtml = $authorType ? "<span class=\"type-badge\" data-type=\"{$authorType}\">{$authorType}</span>" : '';
@@ -107,6 +113,10 @@ class BlogAuthorPostController implements HttpRequestHandler
         if ($cuentaAtras !== '') {
             // La vista previa de un chat se queda guardada: que no lleve el texto.
             $description = $lang === 'en' ? 'This message will self-destruct.' : 'Este mensaje se autodestruirá.';
+        }
+        if ($post->sellado) {
+            $robots = '<meta name="robots" content="noindex, noarchive">';
+            $description = $lang === 'en' ? 'This post has limited views.' : 'Este post tiene las vistas contadas.';
         }
 
         $html = <<<HTML
@@ -371,7 +381,24 @@ class BlogAuthorPostController implements HttpRequestHandler
             if (token) box.classList.add('show');
         })();
 
+        // Un post sellado no trae su texto: se pide con la clave del autor, sin gastar vistas.
+        let textoCargado = !{$sellado};
+        function cargaTexto() {
+            if (textoCargado) return;
+            const caja = document.getElementById('ef-body');
+            caja.disabled = true;
+            fetch('/post/' + document.getElementById('author-actions').dataset.postId, {headers: {'Authorization': 'Bearer ' + getAuthorToken()}})
+                .then(r => r.json())
+                .then(d => {
+                    if (d.vistasQuedan !== undefined) return;   // la clave no vale: sigue sellado
+                    caja.value = d.articleBody;
+                    caja.disabled = false;
+                    textoCargado = true;
+                });
+        }
+
         function showEditForm() {
+            cargaTexto();
             document.getElementById('edit-form').classList.add('show');
             document.getElementById('delete-confirm').classList.remove('show');
         }
@@ -388,6 +415,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         }
 
         function submitEdit() {
+            if (!textoCargado) return;
             const box = document.getElementById('author-actions');
             const postId = box.dataset.postId;
             const author = box.dataset.author;

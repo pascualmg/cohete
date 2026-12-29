@@ -11,6 +11,10 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
 use Cohete\HttpServer\JsonResponse;
+use pascualmg\cohete\ddd\Domain\Entity\Author\Author;
+use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorName;
+use pascualmg\cohete\ddd\Domain\Entity\AuthorRepository;
+use pascualmg\cohete\ddd\Domain\Entity\PostsConVistas;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use React\Promise\PromiseInterface;
@@ -29,6 +33,8 @@ class FindPostByIdController implements HttpRequestHandler
     public function __construct(
         private readonly FindPostByIdQueryHandler $findPostByIdQueryHandler,
         private readonly FindPostBySlugQueryHandler $findPostBySlugQueryHandler,
+        private readonly AuthorRepository $authorRepository,
+        private readonly PostsConVistas $vistas,
     ) {
     }
 
@@ -41,10 +47,27 @@ class FindPostByIdController implements HttpRequestHandler
             : ($this->findPostBySlugQueryHandler)(new FindPostBySlugQuery(Slug::from($key)));
 
         return $promise->then(
-            onFulfilled: static fn ($result) => is_null($result) ?
-                JsonResponse::notFound(Post::class) :
-                JsonResponse::withPayload($result),
+            onFulfilled: fn ($result) => match (true) {
+                is_null($result) => JsonResponse::notFound(Post::class),
+                $result->sellado => $this->paraSuAutor($result, $request->getHeaderLine('Authorization')),
+                default => JsonResponse::withPayload($result),
+            },
             onRejected: fn (\Throwable $e) => JsonResponse::withError($e)
+        );
+    }
+
+    private function paraSuAutor(Post $sellado, string $cabecera): ResponseInterface|PromiseInterface
+    {
+        if (!str_starts_with($cabecera, 'Bearer ')) {
+            return JsonResponse::withPayload($sellado);
+        }
+
+        return $this->authorRepository->findByName(AuthorName::from((string)$sellado->author))->then(
+            fn (?Author $author) => $author?->verifyKey(substr($cabecera, 7))
+                ? $this->vistas->abrir($sellado->id)->then(
+                    fn (Post $post) => JsonResponse::withPayload($post)->withHeader('Cache-Control', 'no-store')
+                )
+                : JsonResponse::withPayload($sellado)
         );
     }
 }

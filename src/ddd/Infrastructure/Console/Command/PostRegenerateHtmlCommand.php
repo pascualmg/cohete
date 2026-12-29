@@ -32,7 +32,7 @@ class PostRegenerateHtmlCommand
         $posts = await($this->postRepository->findAll());
 
         $candidates = array_filter($posts, function (Post $post) use ($targetId): bool {
-            if ($post->orgSource === null) {
+            if ($post->orgSource === null || $post->sellado) {
                 return false;
             }
             if ($targetId !== null && (string)$post->id !== $targetId) {

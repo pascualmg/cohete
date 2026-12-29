@@ -11,6 +11,7 @@ use pascualmg\cohete\ddd\Domain\Entity\AuthorRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Autodestruccion;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Vistas;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use Cohete\HttpServer\JsonResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -64,8 +65,12 @@ class UpdatePostController implements HttpRequestHandler
 
                         // datePublished lo pone SIEMPRE el servidor al editar,
                         // igual que al crear. Asi la lista refleja la ultima edicion.
+                        if (($payload['articleBody'] ?? null) === Post::AVISO_SELLADO) {
+                            return JsonResponse::create(400, ['error' => 'That is the sealed notice, not your text']);
+                        }
                         try {
                             Autodestruccion::deOrg($payload['orgSource'] ?? null, new \DateTimeImmutable());
+                            Vistas::deOrg($payload['orgSource'] ?? null);
                         } catch (\InvalidArgumentException $e) {
                             return JsonResponse::create(400, ['error' => $e->getMessage()]);
                         }

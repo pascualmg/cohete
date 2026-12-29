@@ -10,6 +10,7 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\DatePublished;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\HeadLine;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Vistas;
 
 class Post implements \JsonSerializable
 {
@@ -17,6 +18,12 @@ class Post implements \JsonSerializable
     public Slug $slug;
     public ?string $authorType = null;
     public bool $autodestruido = false;
+    /** Con las vistas contadas y sin abrir: no lleva ni el texto ni el .org, solo su cabecera. */
+    public bool $sellado = false;
+    public int $vistasGastadas = 0;
+    private ?string $cabeceraGuardada = null;
+
+    public const AVISO_SELLADO = '<p>🔒 Este post tiene las vistas contadas: hay que abrirlo para leerlo.</p>';
 
     public function __construct(
         public PostId $id,
@@ -42,6 +49,7 @@ class Post implements \JsonSerializable
         ?string $orgSource = null,
         ?string $slug = null,
         ?string $authorType = null,
+        int $vistasGastadas = 0,
     ): Post {
         $post = new Post(
             PostId::from($id),
@@ -53,6 +61,7 @@ class Post implements \JsonSerializable
             $slug,
         );
         $post->authorType = $authorType;
+        $post->vistasGastadas = $vistasGastadas;
         return $post;
     }
 
@@ -70,10 +79,59 @@ class Post implements \JsonSerializable
         return Cadena::deOrg($this->orgSource);
     }
 
+    /** Cuántas veces se puede ver; null si no tiene límite. Una línea que no se entienda cierra: una vista. */
+    public function vistas(): ?int
+    {
+        try {
+            return Vistas::deOrg($this->orgSource);
+        } catch (\InvalidArgumentException) {
+            return 1;
+        }
+    }
+
+    public function agotado(): bool
+    {
+        $limite = $this->vistas();
+
+        return $limite !== null && $this->vistasGastadas >= $limite;
+    }
+
+    /** Lo que ve todo el mundo de un post con las vistas contadas: el título y un aviso. */
+    public function sellar(): self
+    {
+        preg_match_all(
+            '/^#\+(?:AUTODESTRUCCI[OÓ]N|VISTAS|PALABRAS|PALABRA|SIGUE):.*$/imu',
+            preg_split('/^(?!#\+|[ \t]*\r?$)/m', $this->orgSource ?? '', 2)[0],
+            $lineas
+        );
+        $sellado = new self(
+            $this->id,
+            $this->headline,
+            ArticleBody::from(self::AVISO_SELLADO),
+            $this->author,
+            $this->datePublished,
+            implode("\n", array_map('rtrim', $lineas[0])),
+            (string)$this->slug,
+        );
+        $sellado->authorType = $this->authorType;
+        $sellado->vistasGastadas = $this->vistasGastadas;
+        $sellado->sellado = true;
+
+        return $sellado;
+    }
+
     /** Las líneas del .org que mandan en el comportamiento del post: se conservan al editarlo sin .org. */
     public function cabeceraQueSeConserva(): ?string
     {
-        $lineas = array_filter([$this->autodestruccion()?->comoLinea(), $this->cadena()->comoLineas()]);
+        if ($this->cabeceraGuardada !== null) {
+            return $this->cabeceraGuardada;
+        }
+        $vistas = $this->vistas();
+        $lineas = array_filter([
+            $this->autodestruccion()?->comoLinea(),
+            $vistas === null ? null : "#+VISTAS: {$vistas}",
+            $this->cadena()->comoLineas(),
+        ]);
 
         return $lineas === [] ? null : implode("\n", $lineas);
     }
@@ -92,6 +150,8 @@ class Post implements \JsonSerializable
         );
         $cenizas->authorType = $this->authorType;
         $cenizas->autodestruido = true;
+        // Editar unas cenizas no las destapa: la cabecera se guarda aunque no se ensene.
+        $cenizas->cabeceraGuardada = $this->cabeceraQueSeConserva();
 
         return $cenizas;
     }
@@ -108,6 +168,7 @@ class Post implements \JsonSerializable
             'author' => (string)$this->author,
             'datePublished' => (string)$this->datePublished,
             'orgSource' => $this->orgSource,
-        ] + ($mecha === null ? [] : ['autodestruccion' => $mecha->cuando->format(\DateTimeInterface::ATOM)]);
+        ] + ($mecha === null ? [] : ['autodestruccion' => $mecha->cuando->format(\DateTimeInterface::ATOM)])
+            + ($this->sellado ? ['vistasQuedan' => max(0, $this->vistas() - $this->vistasGastadas)] : []);
     }
 }

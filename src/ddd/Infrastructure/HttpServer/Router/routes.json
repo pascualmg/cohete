@@ -86,6 +86,11 @@
   },
   {
     "method": "POST",
+    "path": "/post/{id}/ver",
+    "handler": "\\pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\VerPostController"
+  },
+  {
+    "method": "POST",
     "path": "/post/{id}/comments",
     "handler": "\\pascualmg\\cohete\\ddd\\Infrastructure\\HttpServer\\RequestHandler\\CreateCommentController"
   },

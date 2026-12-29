@@ -7,13 +7,14 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
+use pascualmg\cohete\ddd\Domain\Entity\PostsConVistas;
 use pascualmg\cohete\ddd\Domain\Entity\PostsDeCadena;
 use React\Mysql\MysqlClient;
 use React\Mysql\MysqlResult;
 use React\Promise\PromiseInterface;
 use Rx\Observable;
 
-class ObservableMysqlPostRepository implements PostRepository, PostsDeCadena
+class ObservableMysqlPostRepository implements PostRepository, PostsDeCadena, PostsConVistas
 {
     private MysqlClient $mysqlClient;
 
@@ -83,12 +84,45 @@ class ObservableMysqlPostRepository implements PostRepository, PostsDeCadena
     public function findDeCadena(): PromiseInterface //of an array of Posts
     {
         $promiseOfQuery = $this->mysqlClient->query(
-            "SELECT id, headline, slug, author, datePublished, orgSource, '<p></p>' AS articleBody FROM post WHERE orgSource LIKE '%#+PALABRA%' OR orgSource LIKE '%#+SIGUE:%'"
+            "SELECT id, headline, slug, author, datePublished, orgSource, vistas_gastadas, '<p></p>' AS articleBody FROM post WHERE orgSource LIKE '%#+PALABRA%' OR orgSource LIKE '%#+SIGUE:%'"
         );
 
         return Observable::fromPromise($promiseOfQuery)
             ->map(fn (MysqlResult $mysqlResult) => array_map([self::class, 'hydrate'], $mysqlResult->resultRows))
             ->toPromise();
+    }
+
+    public function abrir(PostId $postId): PromiseInterface //of Post or Null
+    {
+        return $this->findById($postId);
+    }
+
+    public function gastarVista(PostId $postId): PromiseInterface //of Post or Null
+    {
+        return $this->findById($postId)->then(function (?Post $post) {
+            $limite = $post?->vistas();
+            if ($limite === null) {
+                return null;
+            }
+
+            // Comprobar y gastar en la misma sentencia: MySQL solo deja pasar a tantos como vistas queden.
+            return $this->mysqlClient->query(
+                'UPDATE post SET vistas_gastadas = LAST_INSERT_ID(vistas_gastadas + 1) WHERE id = ? AND vistas_gastadas < ?',
+                [(string)$post->id, $limite]
+            )->then(function (MysqlResult $resultado) use ($post): ?Post {
+                if ($resultado->affectedRows !== 1) {
+                    return null;
+                }
+                $post->vistasGastadas = (int) $resultado->insertId;
+
+                return $post;
+            });
+        });
+    }
+
+    public function reponerVistas(PostId $postId): PromiseInterface
+    {
+        return $this->mysqlClient->query('UPDATE post SET vistas_gastadas = 0 WHERE id = ?', [(string)$postId]);
     }
 
     private static function hydrateOrNull(?array $maybeResultRow): ?Post
@@ -110,6 +144,7 @@ class ObservableMysqlPostRepository implements PostRepository, PostsDeCadena
             $rawPost['orgSource'] ?? null,
             $rawPost['slug'] ?? null,
             $rawPost['author_type'] ?? null,
+            (int) ($rawPost['vistas_gastadas'] ?? 0),
         );
     }
 

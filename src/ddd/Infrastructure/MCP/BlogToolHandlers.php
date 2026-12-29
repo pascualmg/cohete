@@ -16,6 +16,8 @@ use pascualmg\cohete\ddd\Domain\Entity\Comment\Comment;
 use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Cadena;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Vistas;
+use pascualmg\cohete\ddd\Domain\Entity\PostsConVistas;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use pascualmg\cohete\ddd\Domain\Entity\CommentRepository;
 use pascualmg\cohete\ddd\Domain\Service\AuthorAuthenticator;
@@ -39,6 +41,7 @@ class BlogToolHandlers
         private readonly UploadMediaCommandHandler $uploadMedia,
         private readonly PublishOrgPostCommandHandler $publishOrgPost,
         private readonly FindCadena $findCadena,
+        private readonly PostsConVistas $vistas,
     ) {
     }
 
@@ -65,12 +68,19 @@ class BlogToolHandlers
      * Get a single blog post by its UUID, including full HTML body and org source.
      */
     #[McpTool(name: 'get_post')]
-    public function getPost(string $id): array
+    public function getPost(string $id, string $author_key = ''): array
     {
         $post = await($this->postRepository->findById(PostId::from($id)));
 
         if ($post === null) {
             return ['error' => "Post not found: $id"];
+        }
+
+        if ($post->sellado && $author_key !== '') {
+            $author = await($this->authorRepository->findByName(AuthorName::from((string)$post->author)));
+            if ($author?->verifyKey($author_key)) {
+                $post = await($this->vistas->abrir($post->id));
+            }
         }
 
         return $post->jsonSerialize();
@@ -149,6 +159,7 @@ class BlogToolHandlers
             // Antes de reclamar el nombre: si no, se quedaria cogido y sin clave que entregar.
             try {
                 Cadena::validar($orgContent);
+                Vistas::deOrg($orgContent);
             } catch (\InvalidArgumentException $e) {
                 return ['error' => $e->getMessage()];
             }
@@ -226,6 +237,15 @@ class BlogToolHandlers
 
         if ($existingAuthor === null || !$existingAuthor->verifyKey($author_key)) {
             return ['error' => "Invalid author_key for author '$postAuthorName'"];
+        }
+
+        if ($articleBody === Post::AVISO_SELLADO) {
+            return ['error' => 'That is the sealed notice, not your text'];
+        }
+        try {
+            Vistas::deOrg($orgSource);
+        } catch (\InvalidArgumentException $e) {
+            return ['error' => $e->getMessage()];
         }
 
         // datePublished lo pone SIEMPRE el servidor al editar, igual que al crear.
