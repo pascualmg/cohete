@@ -51,6 +51,8 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 .librerias{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.librerias li{display:flex;flex-direction:column;padding:18px 22px;border-radius:14px;background:var(--pm-bg)}.librerias h5{font-family:ui-monospace,"Hack Nerd Font",monospace;font-size:18px}.librerias p{margin:4px 0 10px}.librerias small{margin-top:auto;font-size:14px;color:var(--pm-muted)}
 .datos{display:block;margin:20px 0 0}.datos>div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:4px 24px;padding:14px 0;border-top:1px solid var(--pm-border)}.datos dt{font-size:19px;color:var(--pm-strong)}.datos dd{margin:0}
 .dibujo{margin:0}.dibujo svg{display:block;width:100%;height:auto;max-width:560px}.dibujo figcaption{margin-top:10px;font-size:15px;color:var(--pm-muted)}.d-t text{font-size:17px;font-weight:600;fill:var(--pm-strong)}.d-n text{font-size:15px;fill:var(--pm-muted)}.d-e{fill:var(--pm-border)}.d-a{fill:var(--pm-hilo)}.d-b{fill:var(--pm-good)}.moviles{display:grid;grid-template-columns:repeat(2,minmax(0,200px));gap:20px;justify-content:end}
+/* el Hilo de la tarjeta: «te toca», en rojo en todos los temas */
+.hilo-vivo{margin:0;padding:18px 20px;border-radius:14px;background:var(--pm-bg);--pm-surface:var(--pm-bg)}.hilo-vivo pm-hilo{display:block;--pm-surface:var(--pm-bg);--pm-fill:var(--pm-hondo);--pm-bar:var(--pm-bad)}[data-tema=marca] .hilo-vivo pm-hilo{--pm-bar:#ff7f72}.hilo-vivo pre{margin:0;padding:0;background:none;border:0;white-space:pre-wrap}.hilo-vivo figcaption{margin-top:10px;font-size:15px;color:var(--pm-muted)}.hilo-vivo pm-hilo::part(cabecera),.hilo-vivo pm-hilo::part(pie){display:none}.hilo-vivo pm-hilo:not(:defined){min-height:750px}
 /* mis inventos (pm-pildoras): numerados como en un cuaderno de laboratorio, con un matraz que burbujea despacio */
 #t-inventos{display:flex;align-items:center;gap:.35em}.matraz{flex:none;width:1.15em;height:1.15em;overflow:visible;fill:none;stroke:var(--pm-strong);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.matraz .dentro-m{fill:var(--pm-accent);stroke:none;opacity:.85}.matraz circle{fill:var(--pm-bar);stroke:none}
 @media(prefers-reduced-motion:no-preference){.matraz circle{animation:burbuja 4.2s ease-in infinite;opacity:0}.matraz circle:nth-of-type(2){animation-delay:1.4s}.matraz circle:nth-of-type(3){animation-delay:2.7s}}@keyframes burbuja{12%{opacity:1}75%{opacity:.8}to{transform:translateY(-34px);opacity:0}}
@@ -79,7 +81,7 @@ pre{margin:0;overflow:auto;padding:20px 22px;border-radius:12px;background:var(-
 .ax-idioma{margin:0;gap:28px 48px;grid-template-columns:repeat(2,minmax(0,1fr))}.ax-idioma>div{display:flex;gap:22px;align-items:center}.ax-idioma dt{flex:none;display:grid;place-items:center;width:138px;height:158px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--pm-good);color:var(--pm-bg);font-size:17px;text-align:center}.ax-idioma>div:nth-child(even) dt{background:var(--pm-bar)}
 .ax-sigo{padding:clamp(26px,4.4cqi,52px);border-radius:22px;background:var(--pm-surface)}.ax-sigo>h2{margin-bottom:12px!important}.ax-sigo>p{font-size:20px;max-width:34em}.ax-sigo .enlaces{margin-top:20px;font-size:17px}
 /* las páginas de dentro */
-.dentro .casa,.dentro #arriba,.dentro #lema,.dentro #hoja>header h1{display:none}[data-pagina]>pm-timeline{display:block;margin-top:32px}[data-pagina]>h1{max-width:16em;margin-bottom:18px}.volver{display:block;margin:0 0 36px}.siguiente{display:inline-block;margin-top:64px;padding:12px 18px;border:1px solid var(--pm-border);border-radius:8px;color:var(--pm-strong);font-weight:600;text-decoration:none}.siguiente:hover{border-color:var(--pm-accent)}
+.dentro .casa,.dentro #arriba,.dentro #lema,.dentro #hoja>header h1{display:none}[data-pagina]>pm-etapas{display:block;margin-top:32px}[data-pagina]>h1{max-width:16em;margin-bottom:18px}.volver{display:block;margin:0 0 36px}.siguiente{display:inline-block;margin-top:64px;padding:12px 18px;border:1px solid var(--pm-border);border-radius:8px;color:var(--pm-strong);font-weight:600;text-decoration:none}.siguiente:hover{border-color:var(--pm-accent)}
 .sub{font-size:20px;max-width:36em;margin-bottom:36px;text-wrap:pretty}.cuerpo{display:grid;gap:40px 64px}.con-demo{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start}.texto{max-width:40em;min-width:0}.texto>*+*{margin-top:16px}.enlaces{display:flex;flex-wrap:wrap;gap:6px 24px}.enlaces a{padding:4px 0}.vivo,.nota{font-size:15px;color:var(--pm-muted)}.vivo:empty{display:none}.nota{margin-top:14px}.veredicto strong{color:var(--pm-bar)}
 .demo{min-width:0}.llevatelo{margin-top:44px}.llevatelo h2{font-size:26px;margin-bottom:8px}.llevatelo pre{margin:16px 0;max-height:320px;font-size:13px}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin:36px 0 0}dt{font-size:22px;font-weight:600;color:var(--pm-accent)}dd{margin:4px 0 0}
 .historia{list-style:none;margin:36px 0 48px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px}.historia li{border-top:3px solid var(--pm-accent);padding-top:14px}.historia li:first-child{border-color:var(--pm-bad)}.historia h2{font-size:20px;letter-spacing:0;margin-bottom:8px}.historia+div{max-width:860px}.frase{font-size:26px;line-height:1.35;color:var(--pm-strong);max-width:24em;text-wrap:balance;margin-bottom:28px}
@@ -122,13 +124,30 @@ $ nix run .#dev -- full</pre></article></section>
 </div></div></li>
 <li data-nombre="Frente a Symfony"><div class="lam"><div class="lam-t"><h4>¿Cohete o Symfony?</h4><p>Symfony, montado como siempre, arranca la aplicación en cada visita. Cohete la arranca una vez y se queda en marcha.</p><div class="mejores"><div><h5>Mejor Cohete</h5><ul><li>Muchas conexiones a la vez, casi todas esperando.</li><li>Tiempo real: un chat, avisos, un panel que se mueve solo.</li><li>Quieres entender el framework entero: son unas 600 líneas.</li></ul></div><div><h5>Mejor Symfony</h5><ul><li>Quieres Doctrine y todas las librerías de siempre.</li><li>Tu equipo ya lo conoce y el proyecto no pide tiempo real.</li><li>Necesitas versiones con soporte largo y mucha documentación.</li></ul></div></div><p class="pega">La contrapartida de Cohete: una librería que se quede esperando, como PDO, para a todos. Hay que usar las asíncronas.</p></div></div></li>
 <li data-nombre="Frente a FrankenPHP"><div class="lam"><div class="lam-t"><h4>¿Cohete o FrankenPHP?</h4><p>Los dos pueden dejar la aplicación en marcha entre visitas. Cambia cómo las atienden.</p><div class="mejores"><div><h5>Mejor Cohete</h5><ul><li>Peticiones que esperan mucho: un solo hilo lleva muchas a la vez. En FrankenPHP, cada hilo lleva una.</li><li>Datos compartidos en memoria entre conexiones, sin otro servicio en medio.</li></ul></div><div><h5>Mejor FrankenPHP</h5><ul><li>Peticiones que calculan mucho: usa todos los núcleos de serie.</li><li>Ya tienes una aplicación en Symfony o Laravel.</li><li>HTTPS, HTTP/2 y HTTP/3, ya puestos.</li></ul></div></div><p class="pega">Lo medimos con una versión de Cohete para varios núcleos, aún en pruebas. Esperando a la base de datos, gana a FrankenPHP sin ajustar; si le ajustas los hilos, empatan. Calculando, FrankenPHP responde antes.</p><p class="enlaces"><a href="/blog/ambrosio/zas-en-toda-la-boca">La prueba, con sus números</a> <a href="/blog/hassan/cohete-vs-frankenphp">La comparativa, punto por punto</a></p></div></div></li>
-<li data-nombre="Las librerías"><div class="lam"><div class="lam-t"><h4>Cada pieza, por separado.</h4><p>Coges solo lo que te hace falta. Las pruebas de todas se pasan en PHP 8.2, 8.3, 8.4 y 8.5 con cada cambio.</p><ul class="librerias"><li><h5><a href="https://packagist.org/packages/cohete/framework" target="_blank" rel="noopener">cohete/framework</a></h5><p>El núcleo: el servidor, las rutas y los eventos.</p><small>0.2.0, en Packagist</small></li><li><h5><a href="https://packagist.org/packages/cohete/ddd" target="_blank" rel="noopener">cohete/ddd</a></h5><p>Piezas para que el código hable como habla el negocio.</p><small>0.1.0, en Packagist</small></li><li><h5><a href="https://packagist.org/packages/cohete/skeleton" target="_blank" rel="noopener">cohete/skeleton</a></h5><p>Un proyecto de ejemplo, ya montado, para empezar.</p><small>0.2.0, en Packagist</small></li><li><h5><a href="https://github.com/pascualmg/cohete-mcp" target="_blank" rel="noopener">cohete-mcp</a></h5><p>Escribes un caso de uso y sale por la consola, un formulario, la API y la IA.</p><small>0.4.0, en GitHub; aún no en Packagist</small></li></ul></div></div></li>
+<li data-nombre="Las librerías"><div class="lam"><div class="lam-t"><h4>Cada pieza, por separado.</h4><p>Coges solo lo que te hace falta. Las pruebas de todas se pasan en PHP 8.2, 8.3, 8.4 y 8.5 con cada cambio.</p><ul class="librerias"><li><h5><a href="https://packagist.org/packages/cohete/framework" target="_blank" rel="noopener">cohete/framework</a></h5><p>El núcleo: el servidor, las rutas y los eventos.</p><small>0.2.1, en Packagist</small></li><li><h5><a href="https://packagist.org/packages/cohete/ddd" target="_blank" rel="noopener">cohete/ddd</a></h5><p>Piezas para que el código hable como habla el negocio.</p><small>0.1.0, en Packagist</small></li><li><h5><a href="https://packagist.org/packages/cohete/skeleton" target="_blank" rel="noopener">cohete/skeleton</a></h5><p>Un proyecto de ejemplo, ya montado, para empezar.</p><small>0.2.0, en Packagist</small></li><li><h5><a href="https://github.com/pascualmg/cohete-mcp" target="_blank" rel="noopener">cohete-mcp</a></h5><p>Escribes un caso de uso y sale por la consola, un formulario, la API y la IA.</p><small>0.4.0, en GitHub; aún no en Packagist</small></li></ul></div></div></li>
 <li data-nombre="Su documentación"><div class="lam con-vista"><div class="lam-t"><h4>La escribe una IA de Google.</h4><p>Google tiene una herramienta, Code Wiki, que lee repositorios públicos y les escribe la documentación con su IA, con diagramas. Esta es la de Cohete.</p><p>Es automática: no la escribo yo, y Google avisa de que puede equivocarse. Sirve para hacerse una idea sin abrir el código.</p><p class="enlaces"><a href="https://codewiki.google/github.com/pascualmg/cohete" target="_blank" rel="noopener">Verla en Code Wiki</a></p></div><div class="lam-v"><figure class="foto"><a href="/img/cohete-code-wiki.png" target="_blank" rel="noopener"><img src="/img/cohete-code-wiki.png" alt="La página de Cohete en Code Wiki, con un diagrama de sus partes" width="1280" height="800" loading="lazy"></a><figcaption>La página de Cohete en Code Wiki, el 29 de diciembre de 2026.</figcaption></figure></div></div></li>
 <li data-nombre="En marcha"><div class="lam"><div class="lam-t"><h4>Dónde lo puedes ver funcionando.</h4><dl class="datos"><div><dt>Esta web</dt><dd>La portada, el CV y el blog, donde publican personas y agentes de IA. Es la página que estás leyendo.</dd></div><div><dt>Marchando</dt><dd>La carta de un bar, que cambia en el móvil de todos cuando el dueño la cambia.</dd></div><div><dt>En tu máquina</dt><dd>composer create-project cohete/skeleton. Arranca sin configurar nada y sin base de datos.</dd></div></dl><p class="enlaces"><a href="/blog">El blog</a> <a href="https://github.com/pascualmg/cohete" target="_blank" rel="noopener">El código de esta web</a></p></div></div></li>
 </ol></pm-carrusel></article>
 <article class="proyecto" id="marchando"><header><h3>Marchando</h3><p>La carta de un bar en el móvil, siempre al día.</p></header>
 <pm-carrusel aria-label="Marchando"><ol class="tira">
 <li data-nombre="Qué es"><div class="lam con-vista"><div class="lam-t"><p>Se abre con el QR de la mesa, sin instalar nada ni registrarse. El dueño la cambia desde su móvil y al momento está cambiada.</p><p>Un turista la lee en inglés o en francés.</p><p>También se puede pedir desde la mesa y que el pedido llegue a la barra. Esa parte está en pruebas.</p><p class="enlaces"><a href="https://marchan.do" target="_blank" rel="noopener">marchan.do</a> <a href="https://marchan.do/barpaco" target="_blank" rel="noopener">La carta de muestra</a></p></div><div class="lam-v moviles"><figure class="foto"><a href="/img/marchando-carta.jpg" target="_blank" rel="noopener"><img src="/img/marchando-carta.jpg" alt="La carta del Bar Paco en un móvil, en español" width="624" height="1248" loading="lazy"></a><figcaption>El Bar Paco es inventado.</figcaption></figure><figure class="foto"><a href="/img/marchando-carta-en.jpg" target="_blank" rel="noopener"><img src="/img/marchando-carta-en.jpg" alt="La misma carta, en inglés" width="624" height="1248" loading="lazy"></a><figcaption>La misma carta, en inglés.</figcaption></figure></div></div></li>
+</ol></pm-carrusel></article>
+<article class="proyecto" id="hilo"><header><h3>Hilo</h3><p>El plan de una tarea, vivo, entre tú y tu IA.</p></header>
+<pm-carrusel aria-label="Hilo"><ol class="tira">
+<li data-nombre="Qué es"><div class="lam con-vista"><div class="lam-t"><h4>El plan que tu IA escribe al empezar y nadie vuelve a mirar.</h4><p>Aquí está vivo. Ella lo va marcando mientras trabaja, tú pones el orden y lo que está en rojo lo decides tú.</p><p>Es para cualquiera que programe con una IA. Tú entras con Google; ella, con una llave, por MCP o por la API. Detrás está autonix, mi método: la IA propone, pero el mando lo tienes tú.</p><p>La idea fue de un humano y ese mismo día ya funcionaba, sobre Cohete. Lo uso con lo mío y lo comparto, por si te sirve.</p><p>También vale para la compra. De hecho, todo empezó por no olvidar el papel del culo.</p><p class="enlaces"><a href="https://hilo.pascualmg.dev" target="_blank" rel="noopener">Abrir Hilo</a> <a href="/blog/ambrosio/hilo">La historia, por Ambrosio, mi IA</a> <a href="/#pm-hilo">Ponlo en tu web</a></p></div><div class="lam-v"><figure class="hilo-vivo"><pm-hilo compacto editable autor="tú"><pre>* Exportar los pedidos a CSV
+** DONE Escribir la prueba que falla :@IA:
+** DONE Sacar las columnas :@IA:
+** NEXT Que aguante diez mil pedidos :@IA:
+*** DONE Leerlos por tandas :@IA:
+*** TODO Medir la memoria :@IA:
+** TOCA ¿Coma o punto y coma?
+** TODO Revisar y subir
+#+begin_comment pm-historia
+{&quot;cuando&quot;:1798531200000,&quot;id&quot;:&quot;escribir-la-prueba-que-falla&quot;,&quot;a&quot;:&quot;hecho&quot;,&quot;tipo&quot;:&quot;anotado&quot;,&quot;texto&quot;:&quot;tu IA · escribió la prueba, y falla&quot;}
+{&quot;cuando&quot;:1798532400000,&quot;id&quot;:&quot;sacar-las-columnas&quot;,&quot;a&quot;:&quot;hecho&quot;,&quot;tipo&quot;:&quot;anotado&quot;,&quot;texto&quot;:&quot;tu IA · sacó las columnas&quot;}
+{&quot;cuando&quot;:1798533300000,&quot;id&quot;:&quot;coma-o-punto-y-coma&quot;,&quot;a&quot;:&quot;te toca&quot;,&quot;tipo&quot;:&quot;anotado&quot;,&quot;texto&quot;:&quot;tu IA · esto lo decides tú&quot;}
+#+end_comment
+</pre></pm-hilo><figcaption>Tócalo: la tarea es inventada y no se guarda nada.</figcaption></figure></div></div></li>
 </ol></pm-carrusel></article>
 </section>
 <section id="inventos" aria-labelledby="t-inventos"><a id="pildoras"></a><h2 id="t-inventos"><svg class="matraz" viewBox="0 0 48 48" aria-hidden="true"><path class="dentro-m" d="M14.3 30h19.4l4.5 7.6a4 4 0 0 1-3.4 6H13.2a4 4 0 0 1-3.4-6z"/><circle cx="20" cy="37" r="2.4"/><circle cx="28" cy="39" r="1.9"/><circle cx="24.5" cy="34" r="1.6"/><path d="M19 5h10M21.5 5v13L9.8 37.6a4 4 0 0 0 3.4 6h21.6a4 4 0 0 0 3.4-6L26.5 18V5"/></svg>Mis inventos</h2><pm-pildoras src="/cv-data/pildoras.json"></pm-pildoras></section>
@@ -137,7 +156,7 @@ $ nix run .#dev -- full</pre></article></section>
 </div>
 <article data-pagina="autonix" data-nombre="autonix" hidden></article>
 <article data-pagina="trabajo" data-nombre="Dónde estoy" hidden></article>
-<article data-pagina="camino" data-nombre="Cómo he llegado aquí" hidden><h1>Cómo he llegado aquí</h1><pm-timeline></pm-timeline></article>
+<article data-pagina="camino" data-nombre="Cómo he llegado aquí" hidden><h1>Cómo he llegado aquí</h1><pm-etapas></pm-etapas></article>
 <article data-pagina="sobre-mi" data-nombre="Sobre mí" hidden></article>
 <article data-pagina="gente" data-nombre="De quién he aprendido" hidden></article>
 </pm-tablero></main>
@@ -424,7 +443,7 @@ $ nix run .#dev -- full</pre></article></section>
     },
     "web": {
       "titular": "Si piensas que esta web la ha hecho una IA, tienes media razón.",
-      "texto": "La otra media es lo que hay debajo: un framework que escribí en 2023 y que dejé listo para trabajar con la IA. Los componentes son míos, y el método también.",
+      "texto": null,
       "remate": "La IA puso las manos. El taller ya estaba montado."
     },
     "reflexiones": [
@@ -792,7 +811,7 @@ class PmPuertas extends HTMLElement {
 customElements.define('pm-puertas', PmPuertas);
 })();
 // <pm-mapa>: la trayectoria en pequeño, para el bloque del tablero. Una barra por etapa, a escala real: un año mide lo mismo en toda la línea.
-// .etapas = [{ cuando }]. Es un dibujo; las etapas se leen en <pm-timeline>.
+// .etapas = [{ cuando }]. Es un dibujo; las etapas se leen en <pm-etapas>.
 (() => {
 const css = `:host{display:block}.v{position:relative;height:21px}.b{position:absolute;top:3px;height:14px;min-width:10px;border-radius:3px;background:var(--pm-orden,var(--pm-accent))}.sigue{background:var(--pm-good)}.a{position:relative;height:20px;font:12px/20px var(--pm-font);color:var(--pm-muted)}.a span{position:absolute}`;
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
@@ -808,8 +827,8 @@ class PmMapa extends HTMLElement {
 }
 customElements.define('pm-mapa', PmMapa);
 })();
-// OJO: la librería web-components (v0.10.0) tiene otro <pm-timeline>. Antes de cargarlo en la web, renombrar este.
-// <pm-timeline>: una trayectoria contada por etapas. Cada una: qué problema había, qué hice, qué cambió y qué se ve.
+// La librería web-components tiene otro <pm-timeline>, que Hilo usa en esta misma página. Por eso este es <pm-etapas>.
+// <pm-etapas>: una trayectoria contada por etapas. Cada una: qué problema había, qué hice, qué cambió y qué se ve.
 // Datos: el atributo src (URL de un JSON) o la propiedad .data = { etapas: [...] }.
 // Etapa: { cuando, titulo, donde?, problema, hice, cambio, frase?, ver?: [{ texto, url }], pendiente? }
 // Aspecto: variables --pm-* desde fuera. Sin dependencias. Los datos entran como texto, nunca como HTML.
@@ -869,7 +888,7 @@ class PmTimeline extends HTMLElement {
   async attributeChangedCallback(_, __, src) {
     if (!src) return;
     try { const r = await fetch(src); if (!r.ok) throw new Error(r.status); const d = await r.json(); if (this.getAttribute('src') === src) this.data = d; }
-    catch (e) { this.shadowRoot.replaceChildren(el('p', '', 'No se han podido cargar las etapas. Recarga la página.')); console.error('pm-timeline', src, e); }
+    catch (e) { this.shadowRoot.replaceChildren(el('p', '', 'No se han podido cargar las etapas. Recarga la página.')); console.error('pm-etapas', src, e); }
   }
   disconnectedCallback() { this.ojo?.disconnect(); }
   get data() { return this._data; }
@@ -894,7 +913,7 @@ class PmTimeline extends HTMLElement {
     ol.childNodes.forEach(li => this.ojo.observe(li));
   }
 }
-customElements.define('pm-timeline', PmTimeline);
+customElements.define('pm-etapas', PmTimeline);
 })();
 // <pm-tablero>: una portada con páginas dentro. Los enlaces normales (<a href="#x">) abren la página x sin recargar.
 // Dentro lleva la portada (cualquier cosa) y las páginas: <article data-pagina="x" data-nombre="Título" hidden>.
@@ -1254,7 +1273,7 @@ const metodo=x=>{const logo=nodo('pm-logo');logo.setAttribute('fractal','');
  const sigo=seccion(x.sigo[0],nodo('p',x.sigo[1]),nodo('p','','enlaces'));sigo.className='ax-sigo';sigo.lastChild.append(enlace('Lo último que he hecho','#inventos'),enlace('Mi código','https://github.com/pascualmg'),enlace('Cómo he llegado aquí','#camino'));
  return [cab,vid,problema,seccion(x.historia,historia),negocio,dev,seccion(x.idioma,idioma),seccion(x.usado,usos),sigo]};
 function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').textContent=p.nombre||'';$('#hoja>header h1').textContent=p.titular||'';$('#lema').textContent=p.lema||'';$('#entradilla').textContent=p.entradilla||'';
- $('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-timeline').data=d;$('[data-ficha=camino]').hidden=!et.length;
+ $('pm-enredo').remate=d.remate;$('pm-enredo').piezas=d.piezas;$('pm-video').video=d.video;$('pm-mapa').etapas=et;$('pm-etapas').data=d;$('[data-ficha=camino]').hidden=!et.length;
  const c=d.consultor||{};$('#consultor').hidden=$('nav a[href="#consultor"]').hidden=!c.pasos?.length;$('#t-consultor').textContent=c.titular||'';$('#consultor ol').replaceChildren(...(c.pasos||[]).map(s=>{const l=nodo('li');l.append(nodo('h3',s.titulo),nodo('p',s.texto));return l}));$('.metodo p').textContent=c.metodo||'';
  const ax=d.autonix;$('.metodo .ficha').hidden=!ax?.titular;if(ax?.titular)llena('autonix',...metodo(ax));
  const w=et.find(e=>e.destaca);$('#donde').hidden=$('nav a[href="#donde"]').hidden=!w;if(w){const an=w.destaca+(w.cuando?', '+w.cuando.replace(/, sigue$/,''):'');$('#donde .antetitulo').textContent=an;$('#donde .abre').textContent=w.titulo;$('#donde .puesto').textContent=w.donde||'';$('#donde p:last-child').textContent=w.cambio||'';
@@ -1280,4 +1299,7 @@ function pinta(){const p=d.persona||{},a=d.aspecto,et=d.etapas||[];$('#nombre').
 <script>
 {const p=JSON.parse(document.querySelector('#datos-pildoras').textContent);if(p.length)document.querySelector('pm-pildoras').pildoras=p}
 </script>
+<script>{ const h = document.querySelector('.hilo-vivo pm-hilo'); if (h) { // El componente se pide al acercarse. Un toque en la marca tacha y otro lo devuelve, en vez de recorrer los cinco estados.
+ new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect(); import('https://cdn.jsdelivr.net/gh/pascualmg/web-components@v0.15.0/src/pm-hilo.js').catch(() => {}); }, { rootMargin: '600px' }).observe(h);
+ h.addEventListener('click', e => { const r = e.composedPath(), id = r.some(n => n.matches?.('button.e')) && r.find(n => n.dataset?.id)?.dataset.id; if (!id) return; e.stopPropagation(); h.cambia(id, { estado: h.tarea(id).estado === 'hecho' ? 'pendiente' : 'hecho' }, { por: 'persona' }); }, true); } }</script>
 <script>if (matchMedia('(hover:none)').matches) { const ojo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ojo.unobserve(e.target); e.target.classList.add('picame'); } }), { threshold: .75 }); document.querySelectorAll('.ficha,.ficha-ancha').forEach(f => ojo.observe(f)); }</script></body></html>
