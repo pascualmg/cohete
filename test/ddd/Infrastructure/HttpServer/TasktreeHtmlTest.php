@@ -24,7 +24,7 @@ class TasktreeHtmlTest extends TestCase
         $body = HtmlSanitizer::sanitize('<pre class="tasktree"><code>* La compra' . "\n" . '** Leche</code></pre>');
 
         self::assertStringContainsString('** Leche', $body);
-        self::assertStringContainsString("import(V + p + '.js')", TasktreeHtml::guion($body, 'es'));
+        self::assertStringContainsString("pm-hilo.js", TasktreeHtml::guion($body, 'es'));
     }
 
     public function test_the_text_of_the_list_never_reaches_the_script(): void
