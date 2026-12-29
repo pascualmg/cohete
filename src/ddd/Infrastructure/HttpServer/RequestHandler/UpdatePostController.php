@@ -79,7 +79,7 @@ class UpdatePostController implements HttpRequestHandler
                                 $payload['articleBody'],
                                 $payload['author'] ?? $authorName,
                                 $datePublished,
-                                $payload['orgSource'] ?? $post->autodestruccion()?->comoLinea(),
+                                $payload['orgSource'] ?? $post->cabeceraQueSeConserva(),
                                 $slug,
                             )
                         );

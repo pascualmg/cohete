@@ -92,7 +92,7 @@ final class AutodestruccionTest extends TestCase
     /** @param Post[] $posts */
     private function repositorioCon(array $posts): PostRepository
     {
-        $repo = $this->createStub(PostRepository::class);
+        $repo = $this->createStubForIntersectionOfInterfaces([PostRepository::class, \pascualmg\cohete\ddd\Domain\Entity\PostsDeCadena::class]);
         $repo->method('findAll')->willReturn(resolve($posts));
         $repo->method('findBySlug')->willReturnCallback(static fn (Slug $slug) => resolve(
             array_values(array_filter($posts, static fn (Post $p): bool => (string) $p->slug === (string) $slug))[0] ?? null

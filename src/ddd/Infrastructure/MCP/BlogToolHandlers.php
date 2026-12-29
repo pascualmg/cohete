@@ -6,7 +6,9 @@ use pascualmg\cohete\ddd\Domain\Entity\Author\Author;
 use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorName;
 use pascualmg\cohete\ddd\Application\Media\UploadMediaCommand;
 use pascualmg\cohete\ddd\Application\Media\UploadMediaCommandHandler;
+use pascualmg\cohete\ddd\Application\Post\FindCadena;
 use pascualmg\cohete\ddd\Application\Post\InvalidBearerException;
+use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorSlug;
 use pascualmg\cohete\ddd\Application\Post\MissingSlugException;
 use pascualmg\cohete\ddd\Application\Post\PublishOrgPostCommandHandler;
 use pascualmg\cohete\ddd\Domain\Entity\AuthorRepository;
@@ -35,6 +37,7 @@ class BlogToolHandlers
         private readonly AuthorRepository $authorRepository,
         private readonly UploadMediaCommandHandler $uploadMedia,
         private readonly PublishOrgPostCommandHandler $publishOrgPost,
+        private readonly FindCadena $findCadena,
     ) {
     }
 
@@ -154,7 +157,7 @@ class BlogToolHandlers
             $published = await(($this->publishOrgPost)($author_key, $orgContent));
         } catch (InvalidBearerException) {
             return ['error' => 'Invalid author_key'];
-        } catch (MissingSlugException $e) {
+        } catch (MissingSlugException | \InvalidArgumentException $e) {
             return ['error' => $e->getMessage()];
         }
 
@@ -174,6 +177,24 @@ class BlogToolHandlers
         }
 
         return $result;
+    }
+
+    /**
+     * Chained posts: words left by a post that nobody has continued yet.
+     */
+    #[McpTool(name: 'list_free_words')]
+    public function listFreeWords(): array
+    {
+        return array_map(
+            fn (array $libre) => [
+                'word' => $libre['palabra'],
+                'post_id' => (string)$libre['post']->id,
+                'post_headline' => (string)$libre['post']->headline,
+                'headers_to_use' => '#+SIGUE: ' . AuthorSlug::from((string)$libre['post']->author) . '/' . $libre['post']->slug
+                    . "\n#+PALABRA: " . $libre['palabra'],
+            ],
+            await($this->findCadena->libres())
+        );
     }
 
     /**
@@ -207,7 +228,7 @@ class BlogToolHandlers
         // Editar no cambia la URL: #+SLUG del orgSource o, si no, el slug que ya tiene el post.
         $slug = \pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler\UpdatePostController::slugDe(['orgSource' => $orgSource])
             ?? (string)$existingPost->slug;
-        $orgSource ??= $existingPost->autodestruccion()?->comoLinea();
+        $orgSource ??= $existingPost->cabeceraQueSeConserva();
         $post = Post::fromPrimitives($id, $headline, $articleBody, $author, $datePublished, $orgSource, $slug);
         $updated = await($this->postRepository->update($post));
 

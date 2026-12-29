@@ -16,6 +16,7 @@ use pascualmg\cohete\ddd\Application\Media\UploadMediaCommandHandler;
 use pascualmg\cohete\ddd\Domain\Entity\Media\MediaRepository;
 use pascualmg\cohete\ddd\Domain\Entity\Media\ValueObject\Bucket;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
+use pascualmg\cohete\ddd\Domain\Entity\PostsDeCadena;
 use pascualmg\cohete\ddd\Domain\ReadModel\PostActivity\PostActivityReadModel;
 use pascualmg\cohete\ddd\Domain\ReadModel\PostActivity\PostActivitySource;
 use pascualmg\cohete\ddd\Infrastructure\ReadModel\PostActivity\MysqlPostActivityReadModel;
@@ -58,6 +59,7 @@ return [
     ),
 
     PostRepository::class => static fn (ContainerInterface $c) => new PostRepositoryConAutodestruccion($c->get(ObservableMysqlPostRepository::class)),
+    PostsDeCadena::class => static fn (ContainerInterface $c) => $c->get(PostRepository::class),
     AuthorRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlAuthorRepository::class),
     CommentRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlCommentRepository::class),
     ChatMessageRepository::class => static fn (ContainerInterface $c) => $c->get(ObservableMysqlChatMessageRepository::class),

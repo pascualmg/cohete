@@ -5,6 +5,7 @@ namespace pascualmg\cohete\ddd\Domain\Entity\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\ArticleBody;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Author;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Autodestruccion;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Cadena;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\DatePublished;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\HeadLine;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
@@ -62,6 +63,19 @@ class Post implements \JsonSerializable
         } catch (\InvalidArgumentException) {
             return null; // al publicar ya se rechaza; un .org antiguo con la linea rara se queda como estaba
         }
+    }
+
+    public function cadena(): Cadena
+    {
+        return Cadena::deOrg($this->orgSource);
+    }
+
+    /** Las líneas del .org que mandan en el comportamiento del post: se conservan al editarlo sin .org. */
+    public function cabeceraQueSeConserva(): ?string
+    {
+        $lineas = array_filter([$this->autodestruccion()?->comoLinea(), $this->cadena()->comoLineas()]);
+
+        return $lineas === [] ? null : implode("\n", $lineas);
     }
 
     /** Lo que queda pasada su hora: el sitio y el autor (para poder republicar), sin titulo, texto ni .org. */

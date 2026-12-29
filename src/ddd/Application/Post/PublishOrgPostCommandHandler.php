@@ -7,6 +7,7 @@ use pascualmg\cohete\ddd\Domain\Entity\Author\Author;
 use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorSlug;
 use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Autodestruccion;
+use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Cadena;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
 use pascualmg\cohete\ddd\Domain\Service\AuthorAuthenticator;
@@ -80,6 +81,7 @@ readonly class PublishOrgPostCommandHandler
 
         // Una linea de autodestruccion mal escrita no se publica: seria creer que se borra y que no se borre.
         Autodestruccion::deOrg($orgContent, new \DateTimeImmutable());
+        Cadena::validar($orgContent);
 
         return [
             'authorName' => (string) $author->name,

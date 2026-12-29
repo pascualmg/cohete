@@ -3,6 +3,8 @@
 namespace pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler;
 use Cohete\HttpServer\HttpRequestHandler;
 
+use pascualmg\cohete\ddd\Application\Post\Eslabones;
+use pascualmg\cohete\ddd\Application\Post\FindCadena;
 use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorSlug;
 use pascualmg\cohete\ddd\Domain\Entity\Comment\Comment;
 use pascualmg\cohete\ddd\Domain\Entity\CommentRepository;
@@ -16,11 +18,14 @@ use React\Http\Message\Response;
 use pascualmg\cohete\ddd\Domain\Service\HtmlSanitizer;
 use React\Promise\PromiseInterface;
 
+use function React\Promise\all;
+
 class BlogAuthorPostController implements HttpRequestHandler
 {
     public function __construct(
         private readonly PostRepository $postRepository,
         private readonly CommentRepository $commentRepository,
+        private readonly FindCadena $findCadena,
     ) {
     }
 
@@ -42,9 +47,12 @@ class BlogAuthorPostController implements HttpRequestHandler
                 if ($post->autodestruido) {
                     return AutodestruccionHtml::cenizas($lang);
                 }
-                return $this->commentRepository->findByPostId($post->id)->then(
-                    fn (array $comments) => $this->renderHtml($post, $comments, $request, $authorParam, $lang),
-                    fn () => $this->renderHtml($post, [], $request, $authorParam, $lang)
+                $comentarios = $this->commentRepository->findByPostId($post->id)->then(null, fn () => []);
+                // Si la cadena falla, el post se lee igual.
+                $cadena = ($this->findCadena)($post)->then(null, fn () => null);
+
+                return all([$comentarios, $cadena])->then(
+                    fn (array $r) => $this->renderHtml($post, $r[0], $r[1], $request, $authorParam, $lang)
                 );
             },
             fn (\Throwable $e) => new Response(500, ['Content-Type' => 'text/plain'], $e->getMessage())
@@ -61,7 +69,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         return 'es';
     }
 
-    private function renderHtml(Post $post, array $comments, ServerRequestInterface $request, string $authorSlug, string $lang = 'es'): ResponseInterface
+    private function renderHtml(Post $post, array $comments, ?Eslabones $eslabones, ServerRequestInterface $request, string $authorSlug, string $lang = 'es'): ResponseInterface
     {
         $title = htmlspecialchars((string)$post->headline, ENT_QUOTES, 'UTF-8');
         $author = htmlspecialchars((string)$post->author, ENT_QUOTES, 'UTF-8');
@@ -92,6 +100,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         $typeBadgeHtml = $authorType ? "<span class=\"type-badge\" data-type=\"{$authorType}\">{$authorType}</span>" : '';
         $commentsHtml = $this->renderComments($comments);
         $commentCount = count($comments);
+        $pieCadena = CadenaHtml::pie($eslabones, $post, $lang);
         $cuentaAtras = AutodestruccionHtml::cuentaAtras($post, $lang);
         $robots = $cuentaAtras === '' ? '' : '<meta name="robots" content="noindex, noarchive">';
         if ($cuentaAtras !== '') {
@@ -284,6 +293,7 @@ class BlogAuthorPostController implements HttpRequestHandler
         <div class="content">
             {$body}
         </div>
+        {$pieCadena}
         <pm-share class="share-box" url="{$url}" text="{$title}"></pm-share>
         <div class="author-actions" id="author-actions" data-post-id="{$postId}" data-author="{$author}">
             <h3 data-i18n="post.your.post">Es tu post</h3>

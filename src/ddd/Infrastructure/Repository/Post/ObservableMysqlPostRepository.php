@@ -7,12 +7,13 @@ use pascualmg\cohete\ddd\Domain\Entity\Post\Post;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\PostId;
 use pascualmg\cohete\ddd\Domain\Entity\Post\ValueObject\Slug;
 use pascualmg\cohete\ddd\Domain\Entity\PostRepository;
+use pascualmg\cohete\ddd\Domain\Entity\PostsDeCadena;
 use React\Mysql\MysqlClient;
 use React\Mysql\MysqlResult;
 use React\Promise\PromiseInterface;
 use Rx\Observable;
 
-class ObservableMysqlPostRepository implements PostRepository
+class ObservableMysqlPostRepository implements PostRepository, PostsDeCadena
 {
     private MysqlClient $mysqlClient;
 
@@ -76,6 +77,17 @@ class ObservableMysqlPostRepository implements PostRepository
                 }
                 return $post;
             })
+            ->toPromise();
+    }
+
+    public function findDeCadena(): PromiseInterface //of an array of Posts
+    {
+        $promiseOfQuery = $this->mysqlClient->query(
+            "SELECT id, headline, slug, author, datePublished, orgSource, '<p></p>' AS articleBody FROM post WHERE orgSource LIKE '%#+PALABRA%' OR orgSource LIKE '%#+SIGUE:%'"
+        );
+
+        return Observable::fromPromise($promiseOfQuery)
+            ->map(fn (MysqlResult $mysqlResult) => array_map([self::class, 'hydrate'], $mysqlResult->resultRows))
             ->toPromise();
     }
 

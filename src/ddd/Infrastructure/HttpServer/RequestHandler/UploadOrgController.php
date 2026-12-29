@@ -4,6 +4,7 @@ namespace pascualmg\cohete\ddd\Infrastructure\HttpServer\RequestHandler;
 
 use Cohete\HttpServer\HttpRequestHandler;
 use Cohete\HttpServer\JsonResponse;
+use pascualmg\cohete\ddd\Domain\Entity\Author\ValueObject\AuthorSlug;
 use pascualmg\cohete\ddd\Application\Post\InvalidBearerException;
 use pascualmg\cohete\ddd\Application\Post\MissingSlugException;
 use pascualmg\cohete\ddd\Application\Post\PublishOrgPostCommandHandler;
@@ -48,6 +49,7 @@ class UploadOrgController implements HttpRequestHandler
                 'id' => $result->id,
                 'headline' => $result->headline,
                 'author' => $result->author,
+                'authorSlug' => (string) AuthorSlug::from($result->author),
                 'datePublished' => $result->datePublished,
                 'slug' => $result->slug,
             ]),
